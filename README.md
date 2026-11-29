@@ -85,6 +85,9 @@ headless Chromium at 1440px and 390px, exercise the calculator, and save screens
 2. The AdSense blocks in the hub and the calculator are labelled empty placeholders. Paste the ad
    unit code inside `.ad-slot` after approval; keep the surrounding markup unchanged.
 3. Update `lastmod` in both sitemaps when content changes.
+4. Assets are requested with a version query (`styles.css?v=2`, `calc.js?v=2`, `app.js?v=2`).
+   Bump that number on the pages you changed; GitHub Pages caches files for 10 minutes and a
+   returning visitor would otherwise keep the old script.
 
 ## Sources behind the EV calculator
 
