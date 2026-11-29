@@ -38,7 +38,7 @@ desc = soup.find("meta", attrs={"name": "description"})["content"]
 check(60 <= len(desc) <= 200, f"hub: meta description length ({len(desc)})")
 check(soup.find("link", rel="canonical")["href"] == "https://naekisa.github.io/", "hub: canonical")
 check(len(soup.find_all("h1")) == 1, "hub: exactly one h1")
-check(soup.find("link", rel="stylesheet", href="styles.css") is not None, "hub: stylesheet link")
+check(soup.find("link", rel="stylesheet", href=re.compile(r"^styles\.css")) is not None, "hub: stylesheet link")
 
 # the app card must point at the app folder
 card_links = [a["href"] for a in soup.select(".card__title a, .card__cta")]

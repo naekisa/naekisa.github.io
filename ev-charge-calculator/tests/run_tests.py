@@ -320,7 +320,7 @@ def static_checks():
         check(desc is not None and 60 <= len(desc.get("content", "")) <= 200,
               f"{page}: meta description length")
         check(soup.find("link", rel="canonical") is not None, f"{page}: canonical link")
-        check(soup.find("link", rel="stylesheet", href="styles.css") is not None,
+        check(soup.find("link", rel="stylesheet", href=re.compile(r"^styles\.css")) is not None,
               f"{page}: links styles.css")
 
         h1s = soup.find_all("h1")
