@@ -23,8 +23,14 @@ def check(ok, name, detail=""):
     checks.append((bool(ok), name, str(detail)))
 
 
+# Chromium needs a few system libraries that some sandboxes keep in a sysroot.
+SYSROOT = "/workspace/.libs/sysroot/usr/lib/x86_64-linux-gnu"
+LAUNCH_ENV = dict(os.environ)
+if os.path.isdir(SYSROOT):
+    LAUNCH_ENV["LD_LIBRARY_PATH"] = SYSROOT
+
 with sync_playwright() as p:
-    browser = p.chromium.launch(args=["--no-sandbox"])
+    browser = p.chromium.launch(args=["--no-sandbox"], env=LAUNCH_ENV)
 
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     page = ctx.new_page()
@@ -36,6 +42,9 @@ with sync_playwright() as p:
     check(r.status == 200, "hub: HTTP 200", r.status)
     check("Naekisa Tools" in page.title(), "hub: title", page.title())
     check(page.locator(".card__title a").first.is_visible(), "hub: tool card visible")
+    cards = page.locator(".card__title a").count()
+    check(cards == 4, "hub: four tool cards", cards)
+    check("4 live" in page.content(), "hub: live counter")
     check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 0,
           "hub desktop: no horizontal overflow")
     cols = page.evaluate("getComputedStyle(document.querySelector('.cards')).gridTemplateColumns")
@@ -53,7 +62,7 @@ with sync_playwright() as p:
     page.goto(BASE, wait_until="networkidle")
 
     ctx2 = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
-                               is_mobile=True, has_touch=True)
+                               has_touch=True)
     m = ctx2.new_page()
     merr = []
     m.on("pageerror", lambda e: merr.append(str(e)))

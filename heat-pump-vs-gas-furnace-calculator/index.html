@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heat Pump vs. Gas Furnace Calculator — Heating Cost &amp; Payback</title>
+<meta name="description" content="Free calculator comparing a heat pump and a gas furnace: annual heating cost from home size, climate, AFUE and HSPF2, installed cost after incentives, payback and the break-even electricity price." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Heat Cost Math" />
+<meta property="og:title" content="Heat Pump vs. Gas Furnace Calculator — Heating Cost &amp; Payback" />
+<meta property="og:description" content="What does it cost to heat this house with a heat pump instead of a gas furnace? Enter the house, the climate and the equipment to see the yearly cost and the payback." />
+<meta property="og:url" content="https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Heat Pump vs. Gas Furnace Calculator" />
+<meta name="twitter:description" content="Annual heating cost, payback and the break-even electricity price for a heat pump against a gas furnace." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 18c10 12 16 19 16 28a16 16 0 0 1-32 0c0-9 6-16 16-28Z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/#app",
+      "name": "Heat Pump vs. Gas Furnace Heating Cost Calculator",
+      "url": "https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compare the annual heating cost and total cost of ownership of a heat pump and a gas furnace, using house size, climate, AFUE, HSPF2, fuel and electricity prices, incentives and price escalation.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Annual heating demand from floor area and climate",
+        "Gas furnace cost from AFUE and price per therm",
+        "Heat pump cost from HSPF2 and price per kWh",
+        "Installed cost after incentives for both",
+        "Payback of the extra installed cost",
+        "Break-even electricity and gas prices",
+        "Cumulative cost chart over the horizon"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a heat pump cheaper to run than a gas furnace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends almost entirely on the two prices, not on the equipment. A heat pump moving heat at a seasonal COP of 2.5 delivers 2.5 units of heat per unit of electricity; a 96% furnace delivers 0.96 per unit of gas. Divide the price per kWh by 2.5 and the price per therm by 10 then by 0.96 and compare the two. In much of the US that makes gas cheaper to run, but where electricity is below about 10 cents per kWh or gas is above about 2 dollars a therm, the heat pump wins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What HSPF2 rating should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HSPF2 is the seasonal efficiency rating for heat pumps in BTU of heat per watt-hour of electricity. Divide it by 3.412 to get a seasonal COP. A standard heat pump rates around 7.5 to 8.5 HSPF2, which is a COP of roughly 2.2 to 2.5; a cold-climate model rates 9 to 10, or a COP near 2.6 to 2.9. Use the number on the equipment you were quoted, not the best model on the market."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the payback calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The difference in installed cost after incentives is divided by the difference in running cost, added year by year with each fuel rising at its own escalation rate. If the heat pump costs more up front but less to run, the payback year is where the cumulative totals meet. If it costs more up front and more to run, there is no payback, and the calculator says so instead of inventing a number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a heat pump also cool the house?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, an air-source heat pump is an air conditioner that runs in reverse, so it replaces both the furnace and the air conditioner. If your air conditioner is near the end of its life, the fair comparison is a heat pump against a furnace plus a new air conditioner, which changes the arithmetic considerably. This calculator compares heating only, and does not credit the cooling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does this calculator leave out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cooling value, ductwork changes, electrical panel upgrades, the cost of a backup heat strip in cold weather, maintenance contracts, equipment life and replacement, and any tax credit above the percentage you enter. It also assumes the house's heat demand stays constant, that the quoted efficiency is achieved in practice, and that fuel prices move at the escalation rates you choose rather than jumping."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Heat Cost Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.6 5 5.9 5 8.6a5 5 0 0 1-10 0C7 8.9 9 6.6 12 3Z"/></svg>
+      </span>
+      <span class="brand__text">Heat Cost Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Heat pump vs. gas furnace: what it costs to heat this house</h1>
+      <p class="hero__lede">
+        A heat pump is more efficient than a furnace and usually costs more to install. Whether it costs less
+        to run depends on two numbers — what you pay for electricity and what you pay for gas. Enter both, the
+        house and the equipment, and see the yearly cost, the payback and the price at which the answer flips.
+      </p>
+      <ul class="hero__facts">
+        <li>AFUE and HSPF2 inputs</li>
+        <li>Incentives on both systems</li>
+        <li>Break-even electricity price</li>
+        <li>15 to 25 year horizon</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The house</legend>
+
+          <div class="field">
+            <label for="homeSize">Heated floor area</label>
+            <div class="input-wrap input-wrap--dual">
+              <input id="homeSize" name="homeSize" type="number" inputmode="decimal" min="0" step="50" value="2000" />
+              <select id="sizeUnitValue" aria-label="Area unit">
+                <option value="sqft" selected>sq ft</option>
+                <option value="sqm">m²</option>
+              </select>
+            </div>
+            <p class="hint">Conditioned area only — not the garage or an unfinished basement.</p>
+          </div>
+
+          <div class="field">
+            <label for="climate">Climate</label>
+            <div class="input-wrap">
+              <select id="climate" name="climate">
+                <option value="warm">Warm — 18,000 BTU per sq ft a year</option>
+                <option value="mixed" selected>Mixed — 26,000 BTU per sq ft a year</option>
+                <option value="cold">Cold — 36,000 BTU per sq ft a year</option>
+                <option value="verycold">Very cold — 48,000 BTU per sq ft a year</option>
+              </select>
+            </div>
+            <p class="hint">A rough way to get the annual heating load. If you know your own gas use, pick the preset that matches it.</p>
+          </div>
+
+          <div class="field">
+            <label for="horizonYears">Compare over</label>
+            <div class="input-wrap">
+              <select id="horizonYears" name="horizonYears">
+                <option value="10">10 years</option>
+                <option value="15" selected>15 years</option>
+                <option value="20">20 years</option>
+                <option value="25">25 years</option>
+              </select>
+            </div>
+            <p class="hint">A furnace lasts 15–20 years, a heat pump 12–15. A longer horizon flatters whichever system is cheaper to run.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Gas furnace</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="gasPrice">Gas price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="gasPrice" name="gasPrice" type="number" inputmode="decimal" min="0" step="0.05" value="1.20" />
+                <span class="unit">/ therm</span>
+              </div>
+              <p class="hint">All-in delivered price from a winter bill: supply plus delivery charges.</p>
+            </div>
+            <div class="field">
+              <label for="gasAfue">Furnace efficiency (AFUE)</label>
+              <div class="input-wrap">
+                <input id="gasAfue" name="gasAfue" type="number" inputmode="decimal" min="40" max="100" step="1" value="96" />
+                <span class="unit">%</span>
+              </div>
+              <p class="hint">80% for an older furnace, 90–98% for a condensing model.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="gasInstall">Installed cost</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="gasInstall" name="gasInstall" type="number" inputmode="decimal" min="0" step="500" value="8000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="gasIncentive">Incentive</label>
+              <div class="input-wrap">
+                <input id="gasIncentive" name="gasIncentive" type="number" inputmode="decimal" min="0" max="100" step="1" value="0" />
+                <span class="unit">% of cost</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gasEscalation">Gas price rise</label>
+            <div class="input-wrap">
+              <input id="gasEscalation" name="gasEscalation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3" />
+              <span class="unit">% a year</span>
+            </div>
+            <p class="hint">US natural gas prices have been volatile but trended up about 3% a year.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Heat pump</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="elecRate">Electricity price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="elecRate" name="elecRate" type="number" inputmode="decimal" min="0" step="0.01" value="0.17" />
+                <span class="unit">/ kWh</span>
+              </div>
+              <p class="hint">Your all-in residential rate, from a real bill.</p>
+            </div>
+            <div class="field">
+              <label for="hpHspf2">Heat pump efficiency (HSPF2)</label>
+              <div class="input-wrap">
+                <input id="hpHspf2" name="hpHspf2" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="8.5" />
+                <span class="unit">HSPF2</span>
+              </div>
+              <p class="hint">8.5 is a standard model; 9–10 is cold-climate. The seasonal COP is shown in the results.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hpInstall">Installed cost</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="hpInstall" name="hpInstall" type="number" inputmode="decimal" min="0" step="500" value="14000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="hpIncentive">Incentive</label>
+              <div class="input-wrap">
+                <input id="hpIncentive" name="hpIncentive" type="number" inputmode="decimal" min="0" max="100" step="1" value="30" />
+                <span class="unit">% of cost</span>
+              </div>
+              <p class="hint">Federal credit plus any state or utility rebate.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="elecEscalation">Electricity price rise</label>
+            <div class="input-wrap">
+              <input id="elecEscalation" name="elecEscalation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.5" />
+              <span class="unit">% a year</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Cheaper to run and own</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the house and the equipment to compare.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Furnace — running a year</span>
+            <span class="kpi__value" id="statGasYear">—</span>
+            <span class="kpi__sub" id="statGasYearSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Heat pump — running a year</span>
+            <span class="kpi__value" id="statHpYear">—</span>
+            <span class="kpi__sub" id="statHpYearSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Difference a year</span>
+            <span class="kpi__value" id="statDiff">—</span>
+            <span class="kpi__sub" id="statDiffSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Furnace to install</span>
+            <span class="kpi__value" id="statGasInstall">—</span>
+            <span class="kpi__sub" id="statGasInstallSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Heat pump to install</span>
+            <span class="kpi__value" id="statHpInstall">—</span>
+            <span class="kpi__sub" id="statHpInstallSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Heat pump payback</span>
+            <span class="kpi__value" id="statPayback">—</span>
+            <span class="kpi__sub" id="statPaybackSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Break-even electricity price</span>
+            <span class="kpi__value" id="statBreakeven">—</span>
+            <span class="kpi__sub" id="statBreakevenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cost per MMBtu of heat</span>
+            <span class="kpi__value" id="statPerMmb">—</span>
+            <span class="kpi__sub" id="statPerMmbSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Installed cost, running cost and the total over the horizon</p>
+        <div class="opts-wrap" role="region" aria-label="System comparison" tabindex="0">
+        <table class="opts opts--heat" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">System</th>
+              <th scope="col">Installed</th>
+              <th scope="col">Running / yr</th>
+              <th scope="col">$/MMBtu</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Gas furnace</th><td>—</td><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Heating demand</dt><dd id="detailDemand">—</dd></div>
+          <div><dt>House and climate</dt><dd id="detailClimate">—</dd></div>
+          <div><dt>Heat pump efficiency</dt><dd id="detailCop">—</dd></div>
+          <div><dt>Furnace efficiency</dt><dd id="detailAfue">—</dd></div>
+          <div><dt>Price rises</dt><dd id="detailEscalation">—</dd></div>
+          <div><dt>Totals over the horizon</dt><dd id="detailTotals">—</dd></div>
+        </dl>
+
+        <p class="payback" id="breakevenNote" hidden></p>
+        <p class="disclaimer">
+          Estimate only. Excludes cooling, ductwork and electrical work, backup heat and maintenance.
+          Not a quote or advice — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Total cost of ownership, year by year</h2>
+    <p class="section__lede">
+      The installed cost lands at year zero; each year adds that year's fuel. Where the lines cross is the
+      payback on the heat pump's extra installed cost — if they cross at all.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--furnace" aria-hidden="true"></span>Gas furnace</li>
+        <li class="legend__item"><span class="legend__key legend__key--heatpump" aria-hidden="true"></span>Heat pump</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Both systems are asked to deliver the same heat to the same house. What differs is how much fuel each
+      needs to do it, what that fuel costs, and what the equipment costs to install.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Heating demand</p>
+        <p class="formula__math">floor area (sq ft) × BTU per sq ft per year</p>
+        <p class="formula__alt">A rough load from the climate preset: 18,000 to 48,000 BTU per sq ft a year.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Gas used</p>
+        <p class="formula__math">demand ÷ AFUE ÷ 100,000 BTU per therm</p>
+        <p class="formula__alt">A 96% furnace needs 1 ÷ 0.96 = 1.04 therms for every therm of heat it delivers.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Electricity used</p>
+        <p class="formula__math">demand ÷ (seasonal COP × 3,412 BTU per kWh)</p>
+        <p class="formula__alt">Seasonal COP = HSPF2 ÷ 3.412. An 8.5 HSPF2 unit is a COP of about 2.49.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Running cost</p>
+        <p class="formula__math">fuel used × price, rising each year at its own rate</p>
+        <p class="formula__alt">Gas and electricity are escalated separately, because they do not move together.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Total and payback</p>
+        <p class="formula__math">installed after incentives + running cost, added year by year</p>
+        <p class="formula__alt">Payback is where the two cumulative totals meet. If they never meet, none is reported.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      A 2,000 sq ft house in a mixed climate needs about 52 MMBtu of heat a year. A 96% furnace burns about
+      542 therms, which at $1.20 a therm is <strong>$650</strong>. An 8.5 HSPF2 heat pump at a seasonal COP of
+      2.49 uses about 6,118 kWh, which at $0.17 a kWh is <strong>$1,040</strong> — nearly 60% more to run.
+    </p>
+    <p>
+      The heat pump costs $9,800 after a 30% incentive against $8,000 for the furnace, so it is more expensive
+      both up front and every year: there is no payback. The break-even electricity price is about
+      <strong>10.6 cents</strong> per kWh. At that price the heat pump's running cost would match this
+      furnace's, and with the running-cost gap closed the $1,800 extra installed cost would be repaid in a
+      few years.
+    </p>
+    <p>
+      That is the honest answer for much of the United States, where gas is cheap and electricity is not.
+      It flips quickly in the other direction: a heat pump in a province with 8-cent hydro power, a house
+      replacing a $1.90-a-therm delivered gas supply, or a cold-climate unit rated 10 HSPF2 with a large
+      utility rebate.
+    </p>
+
+    <h3>Why the COP is not the whole story</h3>
+    <p>
+      The seasonal COP is an average over a heating season, and a heat pump's efficiency falls as the outdoor
+      air gets colder. In a very cold climate the unit spends more hours at a lower COP, and below its balance
+      point it may call on electric resistance backup, which is a COP of 1. The HSPF2 rating accounts for some
+      of this, but a real house with poor insulation, an undersized unit or a cold snap can do worse than the
+      rating suggests. If you are in the "very cold" climate preset, treat the heat pump's running cost as a
+      floor rather than an estimate.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>The cooling a heat pump provides, which can replace an air conditioner worth several thousand dollars.</li>
+      <li>Ductwork changes, electrical panel upgrades and any refrigerant line work.</li>
+      <li>Backup electric heat, maintenance contracts and equipment replacement inside the horizon.</li>
+      <li>Tax credits beyond the percentage you enter, and any income limits on them.</li>
+      <li>Changes in how the house is used — a new addition, a heat pump water heater, or a switch to an electric vehicle.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is a heat pump cheaper to run than a gas furnace?</summary>
+      <p>
+        It depends almost entirely on the two prices, not on the equipment. Divide the price per kWh by the
+        seasonal COP and the price per therm by 10 then by the AFUE, and compare the two. In much of the US
+        that makes gas cheaper to run; where electricity is below about 10 cents a kWh or gas above about
+        $2 a therm, the heat pump wins.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What HSPF2 rating should I use?</summary>
+      <p>
+        HSPF2 is the seasonal efficiency rating in BTU of heat per watt-hour of electricity; divide it by
+        3.412 for a seasonal COP. A standard heat pump rates about 7.5 to 8.5 HSPF2, a cold-climate model 9 to
+        10. Use the number for the equipment you were quoted, not the best model available.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How is the payback calculated?</summary>
+      <p>
+        The difference in installed cost after incentives is measured against the difference in running cost,
+        added year by year with each fuel rising at its own rate. If the heat pump costs more up front but
+        less to run, payback is where the cumulative totals meet. If it costs more up front and more to run,
+        there is no payback and the calculator says so instead of inventing a number.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does a heat pump also cool the house?</summary>
+      <p>
+        Yes — an air-source heat pump is an air conditioner that runs in reverse, so it replaces both the
+        furnace and the air conditioner. If your air conditioner is near the end of its life, the fair
+        comparison is a heat pump against a furnace plus a new air conditioner, which changes the arithmetic
+        considerably. This calculator compares heating only.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What does this calculator leave out?</summary>
+      <p>
+        Cooling value, ductwork changes, electrical panel upgrades, backup heat strips, maintenance, equipment
+        replacement, and any tax credit above the percentage you enter. It also assumes the heat demand stays
+        constant, that the rated efficiency is achieved in practice, and that fuel prices move at the
+        escalation rates you choose rather than jumping.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>1 kWh = 3,412.14 BTU; 1 therm = 100,000 BTU; HSPF2 ÷ 3.412 = seasonal COP.</li>
+      <li>AFUE is the annual fuel utilisation efficiency printed on a furnace; 80% for older units, up to 98% for condensing models.</li>
+      <li>Heating intensities of 18,000 to 48,000 BTU per sq ft a year span the common US climate zones; your own winter bills are a better source.</li>
+      <li>Default prices: $0.17 per kWh and $1.20 per therm, both near recent US residential averages.</li>
+      <li>Escalation: gas 3% and electricity 2.5% a year, in line with long-run trends.</li>
+    </ul>
+    <p class="muted">
+      This site is for general information and does not constitute engineering, financial or tax advice.
+      A load calculation by a qualified contractor is the only reliable way to size equipment for a
+      particular house.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.6 5 5.9 5 8.6a5 5 0 0 1-10 0C7 8.9 9 6.6 12 3Z"/></svg>
+        </span>
+        <span class="brand__text">Heat Cost Math</span>
+      </p>
+      <p class="muted">Independent calculators for home heating decisions. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Heat Cost Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

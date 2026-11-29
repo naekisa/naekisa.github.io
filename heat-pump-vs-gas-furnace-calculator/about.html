@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Heat Cost Math</title>
+<meta name="description" content="What the heat pump vs gas furnace calculator does, how the heating cost comparison is built, which assumptions the defaults make, and what it leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Heat Cost Math" />
+<meta property="og:url" content="https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 18c10 12 16 19 16 28a16 16 0 0 1-32 0c0-9 6-16 16-28Z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Heat Cost Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.6 5 5.9 5 8.6a5 5 0 0 1-10 0C7 8.9 9 6.6 12 3Z"/></svg>
+      </span>
+      <span class="brand__text">Heat Cost Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>The furnace is efficient; the question is what the fuel costs</h1>
+    <p class="hero__lede">
+      Heat Cost Math compares a heat pump and a gas furnace on the only basis that decides the question: the same heat for the same house, priced with the electricity and gas rates you actually pay.
+    </p>
+  </section>
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It answers one question — for this house, in this climate, at these fuel prices, is a heat pump or a gas
+      furnace cheaper to own over the next fifteen years? You enter the floor area, a climate preset, the
+      furnace's AFUE and gas price, the heat pump's HSPF2 and electricity price, and the installed cost of each
+      after incentives. The calculator returns annual running cost, cost per MMBtu of delivered heat, the
+      total over the horizon, and the price at which the answer flips.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      Both systems are asked to deliver the same amount of heat. The difference is how much fuel each needs and
+      what that fuel costs. The five steps are printed on the
+      <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Demand:</strong> floor area × a climate intensity of 18,000 to 48,000 BTU per sq ft a year.</li>
+      <li><strong>Gas:</strong> demand ÷ AFUE ÷ 100,000 BTU per therm, priced per therm.</li>
+      <li><strong>Electricity:</strong> demand ÷ (seasonal COP × 3,412 BTU per kWh), priced per kWh.</li>
+      <li><strong>Escalation:</strong> each fuel rises at its own annual rate over the horizon.</li>
+      <li><strong>Totals:</strong> installed cost after incentives plus the running cost.</li>
+    </ul>
+    <p>
+      The seasonal COP is derived from HSPF2 — the US efficiency rating in BTU of heat per watt-hour — by
+      dividing by 3.412. That is why an 8.5 HSPF2 unit behaves like a COP of 2.49 rather than the 3 or 4 quoted
+      for a mild day.
+    </p>
+
+    <h2>Why the answer is often "gas"</h2>
+    <p>
+      A heat pump is more efficient in energy terms; that does not make it cheaper to run. With electricity at
+      17 cents a kWh and a seasonal COP of 2.49, a MMBtu of heat costs about $20. A 96% furnace at $1.20 a therm
+      delivers the same MMBtu for about $12.50. The heat pump would need electricity near 10.6 cents to match.
+      This site says so plainly rather than assuming a flattering case.
+    </p>
+    <p>
+      The result flips where the prices differ: cheap hydro or nuclear electricity, expensive delivered gas,
+      a cold-climate heat pump rated 9–10 HSPF2, or a generous rebate that closes the installed-cost gap. Those
+      are the inputs worth changing one at a time.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> the cooling a heat pump provides, ductwork and electrical
+      upgrades, backup heat strips, maintenance contracts, equipment replacement inside the horizon, and any
+      tax credit above the percentage you enter.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>House:</strong> 2,000 sq ft in a mixed climate, about 52 MMBtu of heat a year.</li>
+      <li><strong>Furnace:</strong> 96% AFUE, $1.20 per therm delivered, $8,000 installed.</li>
+      <li><strong>Heat pump:</strong> 8.5 HSPF2, $0.17 per kWh, $14,000 installed before a 30% incentive.</li>
+      <li><strong>Escalation:</strong> gas 3% and electricity 2.5% a year.</li>
+    </ul>
+    <p>
+      These are typical US numbers, not a recommendation for any region. Your own winter bills are a better
+      source for both the heat demand and the delivered fuel price.
+    </p>
+
+    <h2>One caution about load estimates</h2>
+    <p>
+      The climate preset is a rough proxy for a Manual J load calculation, not a substitute for one. A house
+      with poor insulation, large windows or a finished basement can need far more heat than its floor area
+      suggests. If you compare the calculator's demand estimate with your own winter gas use and they disagree,
+      trust your bills: choose the climate preset whose demand matches them.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any manufacturer, contractor or utility, and no company pays for a
+      favourable result. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a conversion, rating or default looks wrong, write with the figure and a source. The content of this
+      calculator was checked in November 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.6 5 5.9 5 8.6a5 5 0 0 1-10 0C7 8.9 9 6.6 12 3Z"/></svg>
+        </span>
+        <span class="brand__text">Heat Cost Math</span>
+      </p>
+      <p class="muted">Independent calculators for home heating decisions. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Heat Cost Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

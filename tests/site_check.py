@@ -40,12 +40,24 @@ check(soup.find("link", rel="canonical")["href"] == "https://naekisa.github.io/"
 check(len(soup.find_all("h1")) == 1, "hub: exactly one h1")
 check(soup.find("link", rel="stylesheet", href=re.compile(r"^styles\.css")) is not None, "hub: stylesheet link")
 
-# the app card must point at the app folder
+# every tool card must point at its app folder
+APPS = [
+    "ev-charge-calculator",
+    "car-buy-vs-lease-calculator",
+    "solar-battery-payback-calculator",
+    "heat-pump-vs-gas-furnace-calculator",
+]
 card_links = [a["href"] for a in soup.select(".card__title a, .card__cta")]
-check(any(href.startswith("ev-charge-calculator/") for href in card_links),
-      "hub: tool card links to ev-charge-calculator/", str(card_links))
-check(os.path.exists(os.path.join(ROOT, "ev-charge-calculator", "index.html")),
-      "hub: app folder contains index.html")
+for slug in APPS:
+    check(any(href.startswith(slug + "/") for href in card_links),
+          f"hub: tool card links to {slug}/", str(card_links))
+    check(os.path.exists(os.path.join(ROOT, slug, "index.html")),
+          f"hub: {slug}/ contains index.html")
+    check(os.path.exists(os.path.join(ROOT, slug, "sitemap.xml")),
+          f"hub: {slug}/ has a sitemap")
+    check(os.path.exists(os.path.join(ROOT, slug, "styles.css")),
+          f"hub: {slug}/ has its stylesheet")
+check("4 live" in soup.get_text(" "), "hub: live counter says four")
 
 # every local link resolves to a file or directory
 broken = []
@@ -69,10 +81,11 @@ ld = json.loads(soup.find("script", type="application/ld+json").string)
 nodes = ld.get("@graph", [])
 check(any(n.get("@type") == "WebSite" for n in nodes), "hub: WebSite JSON-LD")
 items = next((n for n in nodes if n.get("@type") == "ItemList"), None)
-check(items is not None and len(items.get("itemListElement", [])) >= 1, "hub: ItemList JSON-LD")
+check(items is not None and len(items.get("itemListElement", [])) == 4, "hub: ItemList JSON-LD with four tools")
 if items:
-    app_url = items["itemListElement"][0]["item"]["url"]
-    check(app_url == "https://naekisa.github.io/ev-charge-calculator/", "hub: ItemList URL", app_url)
+    urls = [e["item"]["url"] for e in items["itemListElement"]]
+    for slug in APPS:
+        check(f"https://naekisa.github.io/{slug}/" in urls, f"hub: ItemList lists {slug}", str(urls))
 
 # sitemap and robots
 tree = ET.parse(os.path.join(ROOT, "sitemap.xml"))
@@ -81,20 +94,29 @@ locs = [loc.text for loc in tree.getroot().findall("sm:url/sm:loc", ns)]
 check("https://naekisa.github.io/" in locs, "root sitemap: hub URL")
 check("https://naekisa.github.io/ev-charge-calculator/" in locs, "root sitemap: app URL")
 check(len(locs) == 5, f"root sitemap: five URLs ({len(locs)})")
+for slug in APPS:
+    check(f"https://naekisa.github.io/{slug}/" in locs, f"root sitemap: {slug}", str(locs))
 
 robots = read("robots.txt")
 check("Sitemap: https://naekisa.github.io/sitemap.xml" in robots, "robots: root sitemap listed")
-check("Sitemap: https://naekisa.github.io/ev-charge-calculator/sitemap.xml" in robots, "robots: app sitemap listed")
+for slug in APPS:
+    check(f"Sitemap: https://naekisa.github.io/{slug}/sitemap.xml" in robots,
+          f"robots: {slug} sitemap listed")
 
-# the app's own canonical URLs must stay under its folder
-for page in ("index.html", "about.html", "privacy.html", "contact.html"):
-    app = BeautifulSoup(read(os.path.join("ev-charge-calculator", page)), "html.parser")
-    canonical = app.find("link", rel="canonical")["href"]
-    check(canonical.startswith("https://naekisa.github.io/ev-charge-calculator/"),
-          f"app {page}: canonical under app folder", canonical)
-    og = app.find("meta", property="og:url")
-    check(og is not None and og["content"].startswith("https://naekisa.github.io/ev-charge-calculator/"),
-          f"app {page}: og:url under app folder", og["content"] if og else None)
+# every app's canonical URLs must stay under its own folder
+for slug in APPS:
+    base = f"https://naekisa.github.io/{slug}/"
+    for page in ("index.html", "about.html", "privacy.html", "contact.html"):
+        app = BeautifulSoup(read(os.path.join(slug, page)), "html.parser")
+        canonical = app.find("link", rel="canonical")
+        check(canonical is not None and canonical["href"].startswith(base),
+              f"{slug}/{page}: canonical under app folder",
+              canonical["href"] if canonical else None)
+        og = app.find("meta", property="og:url")
+        check(og is not None and og["content"].startswith(base),
+              f"{slug}/{page}: og:url under app folder", og["content"] if og else None)
+        check(app.find("script", type="application/ld+json") is not None or page != "index.html",
+              f"{slug}/{page}: JSON-LD on the calculator page")
 
 for name in CHECKS:
     print(f"  ✓ {name}")

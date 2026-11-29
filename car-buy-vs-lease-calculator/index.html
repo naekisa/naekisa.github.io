@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Car Buy vs. Lease vs. Cash Calculator — True Cost Comparison</title>
+<meta name="description" content="Free calculator that compares paying cash, taking an auto loan and leasing a car over the same period: total paid, loan balance, resale value, opportunity cost and net cost per month and mile." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/car-buy-vs-lease-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Car Deal Math" />
+<meta property="og:title" content="Car Buy vs. Lease vs. Cash Calculator — True Cost Comparison" />
+<meta property="og:description" content="Compare the real cost of buying cash, financing or leasing the same car, including the loan balance, resale value and the opportunity cost of your money." />
+<meta property="og:url" content="https://naekisa.github.io/car-buy-vs-lease-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Car Buy vs. Lease vs. Cash Calculator" />
+<meta name="twitter:description" content="Which really costs less — cash, a loan or a lease? Enter the numbers and see it month by month." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M20 64V52l9-15h42l9 15v12' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='34' cy='66' r='7' fill='%23fff'/%3E%3Ccircle cx='66' cy='66' r='7' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/car-buy-vs-lease-calculator/#app",
+      "name": "Auto Loan vs. Lease vs. Cash True Cost Calculator",
+      "url": "https://naekisa.github.io/car-buy-vs-lease-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compare paying cash, financing with an auto loan and leasing the same car over one period, including total paid, remaining loan balance, resale value, opportunity cost and net cost per month and per mile.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Cash, loan and lease compared over the same months",
+        "Loan amortisation with the remaining balance counted",
+        "Resale value and expected depreciation",
+        "Opportunity cost of money spent early",
+        "Lease mileage limits, excess-mileage charges and end-of-lease fees",
+        "Lease buyout at the end of the term",
+        "Cumulative net-cost chart"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/car-buy-vs-lease-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it cheaper to lease a car or buy it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Over one lease term, leasing usually costs less in cash than buying the same car, because you pay for only the depreciation during the term plus a money factor. Buying keeps whatever the car is worth at the end, so the comparison depends on resale value. Run both through the calculator with your own quote: if the car holds its value well, buying and keeping it for six to eight years is usually the cheaper route per year, while leasing keeps the monthly payment low and the risk of resale value on the lessor's side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I pay cash or take a loan for a car?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paying cash avoids interest entirely, but it ties up money that might earn more elsewhere. Compare the loan's APR with the return you would realistically earn on that cash: if the loan costs 6.9% and your savings earn 4%, paying cash is the better deal. This calculator shows the opportunity cost of each option at the return you enter, so you can see both sides instead of only the interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a lease really cost at the end?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beyond the monthly payment and the amount due at signing, a lease can end with a disposition fee, excess-mileage charges at roughly 25 cents a mile, charges for wear beyond normal use, and the cost of the next lease if you keep leasing. If you drive more than the contracted allowance, add the overage here; it is often the difference between a lease looking cheap and not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the remaining loan balance added to the cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 60-month loan compared over 36 months is only two-thirds paid. If you sold the car at month 36 you would have to clear the remaining balance first, so the balance is a real cost at that point. The calculator adds it and subtracts the car's market value, which is why a long loan can look cheap monthly yet expensive over a shorter period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator include insurance, fuel or maintenance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It compares only the cost of getting the car and keeping it for the period: price, sales tax, fees, financing, lease payments, mileage charges, resale value and the opportunity cost of money. Insurance, fuel or charging, maintenance, tyres and registration are similar across the three options for the same car, so they are left out; where they differ, for example higher lease insurance requirements, add the difference yourself."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Car Deal Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-4h12l2 4v4"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>
+      </span>
+      <span class="brand__text">Car Deal Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Car buy vs. lease vs. cash: the true cost over the same months</h1>
+      <p class="hero__lede">
+        The monthly payment hides almost everything. This calculator lines up paying cash, financing with a
+        loan and leasing the same car over one comparison period, then counts what each really leaves you
+        with: the loan you still owe, the car you still own, and what the money would have earned if you
+        had kept it.
+      </p>
+      <ul class="hero__facts">
+        <li>USD or your currency</li>
+        <li>Miles or kilometres</li>
+        <li>Remaining loan balance counted</li>
+        <li>Opportunity cost included</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The car and the period</legend>
+
+          <div class="field">
+            <label for="price">Vehicle price</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="price" name="price" type="number" inputmode="decimal" min="0" step="500" value="40000" />
+            </div>
+            <p class="hint">The negotiated price before tax, not the sticker price. Use the same price in all three cases.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="salesTaxPct">Sales tax</label>
+              <div class="input-wrap">
+                <input id="salesTaxPct" name="salesTaxPct" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="6.5" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fees">Title &amp; dealer fees</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="fees" name="fees" type="number" inputmode="decimal" min="0" step="50" value="1200" />
+              </div>
+            </div>
+          </div>
+          <p class="hint">Tax is charged on the price for a purchase. Most leases tax the monthly payment instead, so enter your quoted lease payment as written.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="horizonMonths">Compare over</label>
+              <div class="input-wrap">
+                <select id="horizonMonths" name="horizonMonths">
+                  <option value="24">24 months</option>
+                  <option value="36" selected>36 months</option>
+                  <option value="48">48 months</option>
+                  <option value="60">60 months</option>
+                  <option value="72">72 months</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="milesPerYear">Driving per year</label>
+              <div class="input-wrap input-wrap--dual">
+                <input id="milesPerYear" name="milesPerYear" type="number" inputmode="decimal" min="0" step="500" value="12000" />
+                <select id="distanceUnit" aria-label="Distance unit">
+                  <option value="mi" selected>mi / year</option>
+                  <option value="km">km / year</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="hint">Lease mileage limits are set per year, so this also decides any excess-mileage charge.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Cash purchase and resale</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="depreciationPct">Value lost per year</label>
+              <div class="input-wrap">
+                <input id="depreciationPct" name="depreciationPct" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="12" />
+                <span class="unit">% a year</span>
+              </div>
+              <p class="hint">New cars typically lose 10–20% a year at first, then less.</p>
+            </div>
+            <div class="field">
+              <label for="investReturnPct">What your money earns</label>
+              <div class="input-wrap">
+                <input id="investReturnPct" name="investReturnPct" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="4" />
+                <span class="unit">% a year</span>
+              </div>
+              <p class="hint">Opportunity cost. Use a savings or index-fund return you would actually get; 0 turns it off.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+            <p class="hint">Only changes how amounts are displayed; your inputs stay the same.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Auto loan</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="loanDown">Down payment</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="loanDown" name="loanDown" type="number" inputmode="decimal" min="0" step="500" value="5000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="loanApr">Interest rate (APR)</label>
+              <div class="input-wrap">
+                <input id="loanApr" name="loanApr" type="number" inputmode="decimal" min="0" max="35" step="0.1" value="6.9" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loanTerm">Loan term</label>
+            <div class="input-wrap">
+              <select id="loanTerm" name="loanTerm">
+                <option value="24">24 months</option>
+                <option value="36">36 months</option>
+                <option value="48">48 months</option>
+                <option value="60" selected>60 months</option>
+                <option value="72">72 months</option>
+                <option value="84">84 months</option>
+              </select>
+            </div>
+            <p class="hint">Tax and fees are financed with the car, less the down payment. Compare with 36 or 48 months to see the balance effect.</p>
+          </div>
+        </fieldset>
+
+        <details class="more" open>
+          <summary>Lease terms</summary>
+          <div class="more__body">
+            <div class="field-row">
+              <div class="field">
+                <label for="leaseMonthly">Monthly payment</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="leaseMonthly" name="leaseMonthly" type="number" inputmode="decimal" min="0" step="10" value="399" />
+                </div>
+                <p class="hint">As quoted, including tax where tax applies to lease payments.</p>
+              </div>
+              <div class="field">
+                <label for="leaseDue">Due at signing</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="leaseDue" name="leaseDue" type="number" inputmode="decimal" min="0" step="100" value="3500" />
+                </div>
+                <p class="hint">Down payment plus acquisition and document fees, excluding the monthly payment.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="leaseTerm">Lease term</label>
+                <div class="input-wrap">
+                  <select id="leaseTerm" name="leaseTerm">
+                    <option value="24">24 months</option>
+                    <option value="36" selected>36 months</option>
+                    <option value="39">39 months</option>
+                    <option value="48">48 months</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="leaseResidual">Residual value</label>
+                <div class="input-wrap">
+                  <input id="leaseResidual" name="leaseResidual" type="number" inputmode="decimal" min="0" max="100" step="1" value="55" />
+                  <span class="unit">% of price</span>
+                </div>
+                <p class="hint">From the lease contract; the buyout price if you keep the car.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="leaseMiles">Miles allowed</label>
+                <div class="input-wrap input-wrap--dual">
+                  <input id="leaseMiles" name="leaseMiles" type="number" inputmode="decimal" min="0" step="500" value="12000" />
+                  <span class="unit" id="leaseMilesUnit">mi / year</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="leasePenalty">Excess mileage charge</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="leasePenalty" name="leasePenalty" type="number" inputmode="decimal" min="0" step="0.05" value="0.25" />
+                  <span class="unit">/ mile</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="leaseDisposition">End-of-lease fee</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="leaseDisposition" name="leaseDisposition" type="number" inputmode="decimal" min="0" step="25" value="395" />
+              </div>
+              <p class="hint">Usually called a disposition or turn-in fee. Waived when you buy the car instead.</p>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="leaseBuyout" />
+              <span>I plan to buy the car at the end of the lease</span>
+            </label>
+            <p class="hint">Adds the residual value as a payment and counts the car you keep at the end.</p>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Cheapest way to pay</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter your numbers to compare the three options.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Cash — net cost</span>
+            <span class="kpi__value" id="statCash">—</span>
+            <span class="kpi__sub" id="statCashSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Loan — net cost</span>
+            <span class="kpi__value" id="statLoan">—</span>
+            <span class="kpi__sub" id="statLoanSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Lease — net cost</span>
+            <span class="kpi__value" id="statLease">—</span>
+            <span class="kpi__sub" id="statLeaseSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cheapest per month</span>
+            <span class="kpi__value" id="statMonthly">—</span>
+            <span class="kpi__sub" id="statMonthlySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cheapest per mile</span>
+            <span class="kpi__value" id="statPerMile">—</span>
+            <span class="kpi__sub" id="statPerMileSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Car value at the end</span>
+            <span class="kpi__value" id="statResale">—</span>
+            <span class="kpi__sub" id="statResaleSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Spread between options</span>
+            <span class="kpi__value" id="statSpread">—</span>
+            <span class="kpi__sub" id="statSpreadSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Where each option's money goes — net cost is paid + owed + opportunity − car value</p>
+        <div class="opts-wrap" role="region" aria-label="Comparison table" tabindex="0">
+        <table class="opts opts--car" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Paid</th>
+              <th scope="col">Owed</th>
+              <th scope="col">Value</th>
+              <th scope="col">Opp.</th>
+              <th scope="col">Net cost</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Pay cash</th><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Tax and fees on a purchase</dt><dd id="detailTax">—</dd></div>
+          <div><dt>Loan payment</dt><dd id="detailLoanPayment">—</dd></div>
+          <div><dt>Amount financed</dt><dd id="detailLoanAmount">—</dd></div>
+          <div><dt>Balance still owed at month end</dt><dd id="detailLoanBalance">—</dd></div>
+          <div><dt>Lease due at signing</dt><dd id="detailLeaseDue">—</dd></div>
+          <div><dt>Lease residual</dt><dd id="detailResidual">—</dd></div>
+          <div><dt>Excess mileage</dt><dd id="detailExcess">—</dd></div>
+        </dl>
+
+        <p class="payback" id="leaseNote" hidden></p>
+        <p class="disclaimer">
+          Estimate only. Excludes insurance, fuel or charging, maintenance, tyres and registration.
+          Not financial advice — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Net cost to date, month by month</h2>
+    <p class="section__lede">
+      Each line adds up everything that option has cost you so far — payments made, plus what that money
+      would have earned, plus any loan still owed — and subtracts the car you could sell at that moment.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--cash" aria-hidden="true"></span>Pay cash</li>
+        <li class="legend__item"><span class="legend__key legend__key--loan" aria-hidden="true"></span>Auto loan</li>
+        <li class="legend__item"><span class="legend__key legend__key--lease" aria-hidden="true"></span>Lease</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the three options are compared</h2>
+    <p>
+      A monthly payment is not a cost. What matters over a chosen period is the money that leaves you, the
+      money you still owe, the car you still own and the return you gave up by spending early. This
+      calculator puts all three options into that one frame, so the numbers can be compared directly.
+    </p>
+
+    <h3>The five numbers behind every result</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Paid</p>
+        <p class="formula__math">price + tax + fees ± down payment, or lease payments + due at signing</p>
+        <p class="formula__alt">Only payments made inside the comparison period count.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Still owed</p>
+        <p class="formula__math">financed × (1+i)^k − payment × ((1+i)^k − 1) ÷ i</p>
+        <p class="formula__alt">The loan balance after k payments, with i = APR ÷ 12. Zero once the loan is paid off.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Car value</p>
+        <p class="formula__math">price × (1 − depreciation)^(months ÷ 12)</p>
+        <p class="formula__alt">For a lease you keep nothing at the end, unless you buy it out at the residual value.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Opportunity cost</p>
+        <p class="formula__math">each payment × ((1 + r)^(months left ÷ 12) − 1)</p>
+        <p class="formula__alt">What every payment would have grown to had it stayed invested at r. Set r to 0 to ignore it.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Net cost</p>
+        <p class="formula__math">paid + still owed + opportunity cost − car value</p>
+        <p class="formula__alt">This is the line the verdict ranks. Lower is cheaper for the same car and the same period.</p>
+      </div>
+    </div>
+
+    <h3>A worked example</h3>
+    <p>
+      A $40,000 car, 6.5% tax and $1,200 of fees, driven 12,000 miles a year for 36 months, losing 12% of
+      its value a year, with money that could earn 4%.
+    </p>
+    <ul class="plain-list">
+      <li><strong>Cash:</strong> $43,800 leaves your account on day one and the car is worth about $27,260 after three years, so the net cost is roughly $16,500 plus about $5,470 of foregone growth.</li>
+      <li><strong>Loan at 6.9% for 60 months:</strong> $5,000 down, then about $766 a month. After 36 payments you still owe around $17,100, which is why the net cost comes out near $22,500 — the short comparison catches the unpaid balance.</li>
+      <li><strong>Lease at $399 with $3,500 down:</strong> about $18,260 all in including the turn-in fee, and nothing left at the end.</li>
+    </ul>
+    <p>
+      Change one thing at a time and watch which line moves. A longer loan lowers the monthly payment and
+      raises the net cost. A car that holds its value makes buying look better. A lease with a low residual
+      makes the buyout look tempting and the return look cheap — both are in the model.
+    </p>
+
+    <h3>The part most comparisons leave out</h3>
+    <p>
+      Dealers quote leases with a "money factor" instead of an interest rate, and quote loans by the month
+      rather than by the total. Neither number tells you whether the deal is good. What matters here is that
+      all three options are measured the same way over the same months, with the same car, the same mileage
+      and the same opportunity cost.
+    </p>
+    <p>
+      One honest limitation: this model assumes you would invest the money you did not spend on a car, and
+      that the car's value follows a smooth depreciation curve. Real resale values move with the market, and
+      most people do not invest every freed-up dollar. Treat the opportunity-cost line as a sensitivity
+      check, not a promise.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Insurance, which is often higher on a leased car because of the coverage the lessor requires.</li>
+      <li>Fuel, charging, maintenance, tyres and registration.</li>
+      <li>Lease wear-and-tear charges, security deposits and any early-termination penalty.</li>
+      <li>Dealer incentives, loyalty rebates and negotiated discounts beyond the price you enter.</li>
+      <li>Tax treatment of a trade-in, which varies by state and country.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is it cheaper to lease a car or buy it?</summary>
+      <p>
+        Over one lease term, leasing usually costs less in cash than buying the same car, because you pay
+        only for the depreciation during the term plus a money factor. Buying keeps whatever the car is worth
+        at the end, so the answer depends on resale value. If the car holds its value well and you keep it
+        six to eight years, buying is usually cheaper per year; leasing keeps the monthly payment low and
+        leaves the resale risk with the lessor.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Should I pay cash or take a loan for a car?</summary>
+      <p>
+        Compare the loan's APR with the return that cash would realistically earn. If the loan costs 6.9% and
+        your savings earn 4%, paying cash wins; if you can earn more than the loan costs, the loan can be
+        cheaper in real terms. This calculator shows the opportunity cost of each option at the return you
+        enter, so both sides of the decision are visible instead of only the interest.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What does a lease really cost at the end?</summary>
+      <p>
+        Beyond the monthly payment and the amount due at signing, a lease can end with a disposition fee,
+        excess-mileage charges at roughly 25 cents a mile, charges for wear beyond normal use, and the cost
+        of the next lease if you keep leasing. Driving over the contracted allowance is often the difference
+        between a lease looking cheap and not, which is why the mileage allowance and penalty are inputs here.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is the remaining loan balance added to the cost?</summary>
+      <p>
+        A 60-month loan compared over 36 months is only partly paid. Selling the car at month 36 means
+        clearing the balance first, so the balance is a real cost at that point. Adding it and subtracting the
+        car's market value is what makes a long loan look cheap monthly yet expensive over a shorter period.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does this calculator include insurance, fuel or maintenance?</summary>
+      <p>
+        No. It compares only the cost of getting the car and keeping it for the period: price, tax, fees,
+        financing, lease payments, mileage charges, resale value and opportunity cost. Insurance, fuel or
+        charging, maintenance, tyres and registration are broadly similar across the three options for the
+        same car, so they are left out; where they differ — for example higher lease insurance requirements —
+        add the difference yourself.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Loan payments use the standard amortisation formula with monthly compounding; there is no balloon payment and no prepayment penalty.</li>
+      <li>Sales tax is applied to the purchase price once; lease quotes are entered as paid, because states differ on how they tax leases.</li>
+      <li>Depreciation is a smooth annual rate you choose. Typical three-year retained values run from about 45% to 70% depending on the model, which is 10% to 20% a year.</li>
+      <li>Excess-mileage charges on mainstream US leases commonly run from $0.15 to $0.30 per mile; 25 cents is used as the default.</li>
+      <li>Opportunity cost compounds monthly at the annual return you enter; 0% turns the line off.</li>
+    </ul>
+    <p class="muted">
+      This site is for general information and does not constitute financial, tax or legal advice. A lease
+      contract and a loan agreement are legally binding documents; read them, and ask the dealer for the
+      full breakdown in writing.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-4h12l2 4v4"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>
+        </span>
+        <span class="brand__text">Car Deal Math</span>
+      </p>
+      <p class="muted">Independent calculators for the real cost of a car deal. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Car Deal Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

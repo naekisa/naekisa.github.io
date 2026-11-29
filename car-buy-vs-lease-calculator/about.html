@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Car Deal Math</title>
+<meta name="description" content="What the buy vs. lease vs. cash calculator does, how the net-cost comparison is built, which assumptions it makes, and what it deliberately leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/car-buy-vs-lease-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Car Deal Math" />
+<meta property="og:url" content="https://naekisa.github.io/car-buy-vs-lease-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M20 64V52l9-15h42l9 15v12' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='34' cy='66' r='7' fill='%23fff'/%3E%3Ccircle cx='66' cy='66' r='7' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Car Deal Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-4h12l2 4v4"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>
+      </span>
+      <span class="brand__text">Car Deal Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A car deal is three deals in one, and only one of them is the price</h1>
+    <p class="hero__lede">
+      Car Deal Math exists because the monthly payment is the least informative number in an auto deal. This calculator puts cash, a loan and a lease on one footing and shows what each leaves you with after the same number of months.
+    </p>
+  </section>
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It answers one question: for the same car, driven the same distance over the same period, which way of
+      paying costs you least — and by how much. You enter the negotiated price, tax and fees, the loan terms,
+      the lease quote, how much value the car loses and what your money would otherwise earn. The calculator
+      returns the net cost of each option, the same figure per month and per mile, and a month-by-month chart
+      of the cost accumulated so far.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      Every option uses the same five-part framework, printed in full on the
+      <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Paid</strong> — every payment made inside the comparison period.</li>
+      <li><strong>Still owed</strong> — the loan balance after the last payment inside the period.</li>
+      <li><strong>Car value</strong> — the price depreciated at the annual rate you choose, or nothing if you hand the car back.</li>
+      <li><strong>Opportunity cost</strong> — what each payment would have grown to if it had stayed invested.</li>
+      <li><strong>Net cost</strong> — paid plus still owed plus opportunity cost, minus car value.</li>
+    </ul>
+    <p>
+      Loan payments use standard monthly amortisation: payment = principal × i × (1+i)<sup>n</sup> ÷ ((1+i)<sup>n</sup> − 1),
+      with i = APR ÷ 12. The remaining balance uses the same formula rearranged. No balloon payment, no
+      prepayment penalty, no dealer reserve and no money factor are assumed; whatever the quote costs you is
+      entered directly.
+    </p>
+
+    <h2>Defaults and why they are what they are</h2>
+    <ul>
+      <li><strong>Price:</strong> $40,000 — a mid-range new car, before tax.</li>
+      <li><strong>Tax and fees:</strong> 6.5% sales tax and $1,200 of title and dealer fees, both typical for a US purchase.</li>
+      <li><strong>Depreciation:</strong> 12% a year, which leaves about 68% of the price after three years and 53% after five. New cars commonly retain between 45% and 70% at three years.</li>
+      <li><strong>Loan:</strong> $5,000 down, 6.9% APR, 60 months — deliberately longer than the comparison period, so the balance effect is visible.</li>
+      <li><strong>Lease:</strong> $399 a month, $3,500 at signing, 36 months, 12,000 miles a year, 55% residual, $395 turn-in fee, 25 cents a mile over the allowance.</li>
+      <li><strong>Opportunity cost:</strong> 4% a year, roughly a decent savings rate. Set it to 0 if you would not have invested the difference.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> insurance, fuel or charging, maintenance, tyres,
+      registration, lease wear-and-tear charges, security deposits, early-termination penalties, trade-in tax
+      treatment, incentives and any negotiated discount beyond the price you enter.
+    </div>
+
+    <h2>On the honesty of a comparison</h2>
+    <p>
+      A lease can win this comparison without being the better decision. It wins when the car loses value
+      faster than the lease's residual assumes, when the money you keep earns a decent return, and when you
+      would not keep the car long. Buying wins when you keep the car past the loan and the depreciation
+      flattens out — the model shows that too, if you set a longer comparison period.
+    </p>
+    <p>
+      The calculator does not know your insurance premium, your tax situation, or whether the dealer will
+      actually honour the quote. It also assumes a smooth depreciation curve rather than a market. Treat the
+      result as a way to see the shape of the deal, then check the paperwork.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any dealer, lender, lessor or manufacturer. No company pays for a
+      favourable result, and there are no sponsored comparisons. Advertising funds the hosting; ads are
+      labelled and kept out of the calculator itself.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula disagrees with a source you trust, or a default looks wrong for your market, write with
+      the figure and the source. The content of this calculator was checked in November 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-4h12l2 4v4"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>
+        </span>
+        <span class="brand__text">Car Deal Math</span>
+      </p>
+      <p class="muted">Independent calculators for the real cost of a car deal. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Car Deal Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

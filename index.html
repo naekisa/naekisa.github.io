@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Naekisa Tools — free calculators for everyday money decisions</title>
-<meta name="description" content="Small, fast, free calculators that answer one money question well. First up: an EV charging cost and gas savings calculator for the US and metric world." />
+<meta name="description" content="Small, fast, free calculators that answer one money question well: EV charging, car buy vs lease vs cash, solar and battery payback, heat pump vs gas furnace." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://naekisa.github.io/" />
 
@@ -17,7 +17,7 @@
 
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M52 16 30 54h14l-4 30 24-40H49z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=2" />
+<link rel="stylesheet" href="styles.css?v=3" />
 
 <script type="application/ld+json">
 {
@@ -46,6 +46,42 @@
             "operatingSystem": "Any (runs in the browser)",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Auto Loan vs. Lease vs. Cash True Cost Calculator",
+            "url": "https://naekisa.github.io/car-buy-vs-lease-calculator/",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Solar + Home Battery Payback & Bill Offset Calculator",
+            "url": "https://naekisa.github.io/solar-battery-payback-calculator/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Heat Pump vs. Gas Furnace Heating Cost Calculator",
+            "url": "https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
         }
       ]
     }
@@ -67,7 +103,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="#tools">Tools</a>
       <a href="#about">About</a>
-      <a href="ev-charge-calculator/contact.html">Contact</a>
+      <a href="car-buy-vs-lease-calculator/contact.html">Contact</a>
     </nav>
   </div>
 </header>
@@ -93,7 +129,7 @@
   <section class="wrap section" id="tools" aria-labelledby="tools-title">
     <div class="section__head">
       <h2 id="tools-title">Tools</h2>
-      <p class="section__count">1 live</p>
+      <p class="section__count">4 live</p>
     </div>
 
     <div class="cards">
@@ -119,16 +155,70 @@
         <a class="card__cta" href="ev-charge-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="card card--soon" aria-label="Where new tools appear">
+      <article class="card">
         <div class="card__top">
-          <span class="tag tag--muted">Next</span>
+          <span class="tag">Car · Buy or lease</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
         </div>
-        <h3 class="card__title card__title--muted">A new tool lands here when it is finished and checked.</h3>
+        <h3 class="card__title">
+          <a href="car-buy-vs-lease-calculator/">Auto Loan vs. Lease vs. Cash True Cost Calculator</a>
+        </h3>
         <p class="card__desc">
-          Nothing is listed until it works, so every card above is a tool you can use right now.
-          If you have a question a small calculator could settle, send it over.
+          The monthly payment hides almost everything. Compare paying cash, financing and leasing the
+          same car over the same months, counting the loan you still owe, the car you still own and the
+          return you gave up on the money.
         </p>
-        <a class="card__cta card__cta--muted" href="ev-charge-calculator/contact.html">Suggest a calculator <span aria-hidden="true">→</span></a>
+        <ul class="card__list">
+          <li>Net cost, per month and per mile, for all three options</li>
+          <li>Remaining loan balance counted when the loan outlives the period</li>
+          <li>Lease mileage limits, excess-mileage charges and the turn-in fee</li>
+          <li>Optional buyout at lease end, with a month-by-month chart</li>
+        </ul>
+        <a class="card__cta" href="car-buy-vs-lease-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <span class="tag">Home · Solar</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <h3 class="card__title">
+          <a href="solar-battery-payback-calculator/">Solar + Home Battery Payback &amp; Bill Offset Calculator</a>
+        </h3>
+        <p class="card__desc">
+          What does a solar quote really pay back, and does the battery earn its keep? Enter the system,
+          your bill and the export rate to see the break-even year, the bill after solar and 25 years of
+          cumulative savings.
+        </p>
+        <ul class="card__list">
+          <li>Net cost after a percentage incentive</li>
+          <li>Self-consumption, export credits and round-trip battery losses</li>
+          <li>Payback with escalating electricity prices</li>
+          <li>Battery payback calculated on its own</li>
+        </ul>
+        <a class="card__cta" href="solar-battery-payback-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <span class="tag">Home · Heating</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <h3 class="card__title">
+          <a href="heat-pump-vs-gas-furnace-calculator/">Heat Pump vs. Gas Furnace Heating Cost Calculator</a>
+        </h3>
+        <p class="card__desc">
+          An efficient heat pump is not automatically a cheaper one. Compare the two systems on the same
+          house and climate, at the electricity and gas prices you actually pay, with the payback and the
+          price at which the answer flips.
+        </p>
+        <ul class="card__list">
+          <li>AFUE and HSPF2 converted into real delivered-heat costs</li>
+          <li>Cost per MMBtu for each system, side by side</li>
+          <li>Installed cost after incentives and the payback year</li>
+          <li>Break-even electricity and gas prices</li>
+        </ul>
+        <a class="card__cta" href="heat-pump-vs-gas-furnace-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </section>
@@ -139,8 +229,8 @@
         <h2 id="about-title">About this site</h2>
         <p>
           Naekisa Tools is a small, independent collection of calculators for decisions that come up
-          in ordinary life: what a car costs to run, what a subscription really adds up to, whether a
-          cheaper option is cheaper once the details are counted.
+          in ordinary life: what a car costs to run, what a lease really costs, whether solar pays back,
+          whether a heat pump beats a furnace once the fuel is priced.
         </p>
         <p>
           Every tool is a static page. The maths happens in your browser, the formulas are printed on
@@ -158,8 +248,8 @@
           One question per tool, answered properly, instead of a dashboard nobody finishes.
         </li>
         <li>
-          <strong>Stay independent.</strong>
-          Ads pay for hosting. No brand reviews the results, and no advertiser can change a figure.
+          <strong>Say when the answer is "no".</strong>
+          If a battery never pays back or a heat pump costs more to run, the calculator says so.
         </li>
       </ul>
     </div>
@@ -175,7 +265,7 @@
       <h2>Spotted a wrong number?</h2>
       <p class="muted">Corrections are the most useful mail this site gets. Include the page and a source.</p>
     </div>
-    <a class="btn" href="ev-charge-calculator/contact.html">Contact</a>
+    <a class="btn" href="car-buy-vs-lease-calculator/contact.html">Contact</a>
   </section>
 </main>
 
@@ -191,10 +281,11 @@
       <p class="muted">Free calculators for everyday money decisions. Estimates only, no warranty.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="ev-charge-calculator/">EV calculator</a>
-      <a href="ev-charge-calculator/about.html">About</a>
-      <a href="ev-charge-calculator/privacy.html">Privacy</a>
-      <a href="ev-charge-calculator/contact.html">Contact</a>
+      <a href="ev-charge-calculator/">EV charging</a>
+      <a href="car-buy-vs-lease-calculator/">Buy vs lease</a>
+      <a href="solar-battery-payback-calculator/">Solar payback</a>
+      <a href="heat-pump-vs-gas-furnace-calculator/">Heat pump</a>
+      <a href="car-buy-vs-lease-calculator/privacy.html">Privacy</a>
     </nav>
   </div>
   <div class="wrap">

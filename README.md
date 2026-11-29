@@ -4,7 +4,10 @@ The GitHub Pages user site: a small hub of free, independent calculators, plus e
 its own folder so more can be added without touching the others.
 
 - Hub: https://naekisa.github.io/
-- First app: https://naekisa.github.io/ev-charge-calculator/
+- EV charging cost: https://naekisa.github.io/ev-charge-calculator/
+- Car buy vs lease vs cash: https://naekisa.github.io/car-buy-vs-lease-calculator/
+- Solar + battery payback: https://naekisa.github.io/solar-battery-payback-calculator/
+- Heat pump vs gas furnace: https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/
 
 Everything is plain static HTML/CSS/JS. No build step, no backend, no CDN, no analytics, no
 tracking of calculator inputs.
@@ -15,9 +18,12 @@ tracking of calculator inputs.
 /
 ├── index.html                 hub page (tool cards)
 ├── styles.css                 hub styles
-├── robots.txt                 allow all + both sitemaps
-├── sitemap.xml                hub and app URLs
+├── robots.txt                 allow all + every sitemap
+├── sitemap.xml                hub and the four app URLs
 ├── ev-charge-calculator/      app 1 — EV charging cost & gas savings
+├── car-buy-vs-lease-calculator/    app 2 — cash vs loan vs lease true cost
+├── solar-battery-payback-calculator/ app 3 — solar + battery payback
+├── heat-pump-vs-gas-furnace-calculator/ app 4 — heat pump vs gas furnace
 │   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
 │   ├── styles.css
 │   ├── calc.js                pure calculation core (no DOM)
@@ -51,8 +57,11 @@ Stop the server with Ctrl+C when finished.
 pip install --user quickjs esprima playwright   # one-time
 python3 -m playwright install chromium
 
-# app: unit + model + UI + static checks
-(cd ev-charge-calculator && python3 tests/run_tests.py)
+# every app: unit + model + UI + static checks
+for app in ev-charge-calculator car-buy-vs-lease-calculator \
+           solar-battery-payback-calculator heat-pump-vs-gas-furnace-calculator; do
+  (cd "$app" && python3 tests/run_tests.py)
+done
 
 # hub and cross-links
 python3 tests/site_check.py
@@ -87,6 +96,15 @@ headless Chromium at 1440px and 390px, exercise the calculator, and save screens
 4. Assets are requested with a version query (`styles.css?v=2`, `calc.js?v=2`, `app.js?v=2`).
    Bump that number on the pages you changed; GitHub Pages caches files for 10 minutes and a
    returning visitor would otherwise keep the old script.
+
+## Sources behind the new calculators
+
+- Car: standard monthly amortisation, sales tax on the purchase price, 12%/yr depreciation default,
+  4%/yr opportunity cost, 25 cents/mile excess lease mileage.
+- Solar: 1,400 kWh per kW per year, 0.5%/yr degradation, 3.5%/yr electricity escalation,
+  $0.08/kWh export credit, 90% battery round trip.
+- Heating: 3,412.14 BTU per kWh, 100,000 BTU per therm, seasonal COP = HSPF2 ÷ 3.412, climate
+  presets from 18,000 to 48,000 BTU per sq ft a year.
 
 ## Sources behind the EV calculator
 

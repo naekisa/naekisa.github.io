@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Solar Payback Math</title>
+<meta name="description" content="What the solar and battery payback calculator does, how the year-by-year model is built, which sources set the defaults, and what it deliberately leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/solar-battery-payback-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Solar Payback Math" />
+<meta property="og:url" content="https://naekisa.github.io/solar-battery-payback-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23fff'/%3E%3Cg stroke='%23fff' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M50 12v10M50 78v10M12 50h10M78 50h10M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Solar Payback Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+      </span>
+      <span class="brand__text">Solar Payback Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A payback number is only as good as the assumptions under it</h1>
+    <p class="hero__lede">
+      Solar Payback Math turns a quote and a utility bill into a break-even year, then shows which assumption moves it most — including whether the battery in the quote earns back its own cost.
+    </p>
+  </section>
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It calculates what a solar system — with or without a home battery — saves you each year, how long it
+      takes to pay for itself, and what it leaves you ahead after 25 years. You enter the system size, the
+      installed cost, the incentive you expect, your own bill and usage, the share of production you use at
+      home, and what exported energy is worth. Nothing about your utility is assumed beyond those numbers.
+    </p>
+    <p>
+      The second question it answers is the one quotes rarely address: if a battery is added, does it pay
+      back on its own? The battery's payback is calculated separately from the solar system's, so a combined
+      figure cannot hide a battery that never earns its cost.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      Every year is calculated in the same five steps shown on the
+      <a href="index.html#how-it-works">main page</a>: production falls by the degradation rate; the
+      electricity price rises by the escalation rate; self-consumed energy is valued at the retail rate and
+      exported energy at the export rate; maintenance is subtracted; and the running total is compared with
+      the net cost after incentives. Payback is the year that total crosses zero, interpolated between year
+      ends rather than rounded up.
+    </p>
+    <p>
+      The battery's extra energy passes through a round-trip efficiency you set, and the losses are charged
+      at that year's retail rate, because energy lost in the round trip is energy you have to buy back.
+    </p>
+
+    <h2>Where the defaults come from</h2>
+    <ul>
+      <li><strong>Production:</strong> 1,400 kWh per kW per year, mid-range for the continental US.</li>
+      <li><strong>Degradation:</strong> 0.5% a year, the middle of the 0.3–0.6% range quoted for modern panels.</li>
+      <li><strong>Cost:</strong> $24,000 installed for 8 kW, roughly $3.00 per watt before incentives.</li>
+      <li><strong>Incentive:</strong> 30% as a single percentage, which covers the federal residential credit; state and utility rebates can be added to it.</li>
+      <li><strong>Bill and usage:</strong> $180 a month for 900 kWh, an average price of $0.20 per kWh.</li>
+      <li><strong>Escalation:</strong> 3.5% a year, close to the long-run rise in US residential rates.</li>
+      <li><strong>Export credit:</strong> $0.08 per kWh, a common avoided-cost rate. Full retail net metering is worth more; newer tariffs often pay less.</li>
+      <li><strong>Battery:</strong> 13.5 kWh usable for $9,000, 90% round trip, raising self-consumption from 60% to 85%.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> loan interest and financing fees, leases and power
+      purchase agreements, tax treatment beyond a percentage incentive, the time value of money, utility
+      fixed and demand charges, inverter replacement, panel soiling, net-metering rule changes, backup power
+      during outages, and any increase in the resale value of the house.
+    </div>
+
+    <h2>How to read the result honestly</h2>
+    <p>
+      A payback of nine years is not a promise of a nine-year payback. Change the export rate from eight
+      cents to three and the same system can take fifteen years. Change self-consumption from 60% to 40% —
+      a household that is out all day — and it lengthens again. The point of the chart is to see which line
+      you are on, not to pick the most flattering one.
+    </p>
+    <p>
+      Nor does this calculator discount future savings to present value. A dollar saved in year 20 is worth
+      less than a dollar saved today, so a simple payback slightly flatters long horizons. For a comparison of
+      two systems with similar lives it does not change the ranking much.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any panel manufacturer, installer, battery maker or utility. No company
+      pays for a favourable result. Advertising funds the hosting, is labelled, and never appears inside the
+      calculator's numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula disagrees with a source you trust, or a default looks wrong for your market, write with
+      the figure and the source. The content of this calculator was checked in November 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+        </span>
+        <span class="brand__text">Solar Payback Math</span>
+      </p>
+      <p class="muted">Independent calculators for solar and home energy decisions. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Solar Payback Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
