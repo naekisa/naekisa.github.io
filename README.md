@@ -1,87 +1,92 @@
-# EV Charge Math — EV charging cost & gas vs. electric savings calculator
+# naekisa.github.io — Naekisa Tools
 
-A static, dependency-free English calculator for the cost of driving electric versus gasoline.
-No build step, no backend, no external CDN, no tracking of user inputs. It runs entirely in the
-browser and is served by GitHub Pages.
+The GitHub Pages user site: a small hub of free, independent calculators, plus each calculator in
+its own folder so more can be added without touching the others.
 
-Live: https://naekisa.github.io/ev-charge-calculator/
+- Hub: https://naekisa.github.io/
+- First app: https://naekisa.github.io/ev-charge-calculator/
 
-## What it calculates
+Everything is plain static HTML/CSS/JS. No build step, no backend, no CDN, no analytics, no
+tracking of calculator inputs.
 
-- Monthly electricity cost from miles/km, EV efficiency (mi/kWh, kWh/100 mi, kWh/100 km) and price per kWh
-- Monthly gasoline cost from MPG or L/100 km and price per gallon or liter
-- Savings per month, per year and over five years, plus cost per mile and per 100 miles
-- Time-of-use blend (off-peak / on-peak price and off-peak share)
-- Home vs. public/fast charging mix
-- Level 1, Level 2 and DC fast charging time for a chosen battery size and state-of-charge window
-- CO₂ avoided per month and per year
-- Optional EV price-premium payback period
+## Structure
 
-## Files
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | Calculator, results, five-year chart, explanation, formulas, FAQ, JSON-LD |
-| `styles.css` | All styling, responsive layout, dark mode, print styles |
-| `calc.js` | Pure calculation core (no DOM). Also loaded by the tests |
-| `app.js` | Form reading, formatting, rendering, SVG chart, unit switching |
-| `about.html`, `privacy.html`, `contact.html` | AdSense-required policy and information pages |
-| `robots.txt`, `sitemap.xml` | Crawling and indexing |
-| `tests/` | QuickJS + DOM-stub test suite and static validators |
+```
+/
+├── index.html                 hub page (tool cards)
+├── styles.css                 hub styles
+├── robots.txt                 allow all + both sitemaps
+├── sitemap.xml                hub and app URLs
+├── ev-charge-calculator/      app 1 — EV charging cost & gas savings
+│   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
+│   ├── styles.css
+│   ├── calc.js                pure calculation core (no DOM)
+│   ├── app.js                 form parsing, formatting, rendering, SVG chart
+│   ├── about.html
+│   ├── privacy.html
+│   ├── contact.html
+│   ├── sitemap.xml            the app's own sitemap
+│   └── tests/                 QuickJS unit tests, DOM-stub UI tests, render checks
+└── tests/
+    ├── site_check.py          static checks for the hub and cross-page links
+    └── hub_render.py          Playwright render check + screenshots for the hub
+```
 
 ## Run locally
 
+Serve the repository root (not the app folder) so both the hub and `/ev-charge-calculator/`
+resolve:
+
 ```bash
-cd projects/ev-charge-calc
 python3 -m http.server 8000
-# open http://localhost:8000/
+# http://localhost:8000/            → hub
+# http://localhost:8000/ev-charge-calculator/  → calculator
 ```
 
 Stop the server with Ctrl+C when finished.
 
-## Run the tests
+## Tests
 
 ```bash
-pip install --user quickjs esprima    # one-time
-python3 tests/run_tests.py
+pip install --user quickjs esprima playwright   # one-time
+python3 -m playwright install chromium
+
+# app: unit + model + UI + static checks
+(cd ev-charge-calculator && python3 tests/run_tests.py)
+
+# hub and cross-links
+python3 tests/site_check.py
+
+# rendering (start the local server first)
+python3 tests/hub_render.py http://127.0.0.1:8000/
+python3 ev-charge-calculator/tests/render_check.py http://127.0.0.1:8000/ev-charge-calculator/
 ```
 
-The suite covers unit conversions, the cost model, TOU blending, charging time, CO₂, payback,
-250 randomised scenarios checked against an independent Python implementation, an end-to-end
-DOM-stub run of the UI (defaults, unit switching, currency, warnings, reset, copy), and static
-checks on every page (ids, labels, links, meta tags, JSON-LD, sitemap, class coverage).
+The app suite covers unit conversions, the cost model, TOU blending, charging time, CO₂, payback,
+250 randomised scenarios compared with an independent Python implementation, an end-to-end
+DOM-stub run of the UI, and static checks on every page. The render checks load the real pages in
+headless Chromium at 1440px and 390px, exercise the calculator, and save screenshots to
+`screenshots/` (git-ignored).
+
+## Adding another calculator
+
+1. Create `/<slug>/` with its own `index.html`, assets, policy pages if it needs them, and
+   `sitemap.xml`.
+2. Add a card to the `cards` grid in the root `index.html`, and an `ItemList` entry to its JSON-LD.
+3. Add the URLs to the root `sitemap.xml`, and the app's sitemap to the `Sitemap:` lines in
+   `robots.txt`.
+4. Give every page an absolute canonical URL `https://naekisa.github.io/<slug>/…`.
 
 ## Before publishing changes
 
-1. `contact.html` still uses the placeholder address `hello@example.com`. Replace it with a real
-   inbox — AdSense reviewers and privacy requests need a working contact route.
-2. The AdSense slot on `index.html` is an empty, labelled placeholder. Paste the ad unit code
-   inside the `.ad-slot` block after approval; do not change the calculator markup around it.
-3. Update `lastmod` in `sitemap.xml` when page content changes.
-4. If the repository is renamed or moved to a custom domain, update the canonical and `og:url`
-   tags in all four HTML pages, the `Sitemap:` line in `robots.txt`, and every `<loc>` in
-   `sitemap.xml`.
+1. `ev-charge-calculator/contact.html` still uses the placeholder address `hello@example.com`.
+   Replace it with a real inbox — AdSense reviewers and privacy requests need a working contact
+   route. No personal address is published until the owner chooses one.
+2. The AdSense blocks in the hub and the calculator are labelled empty placeholders. Paste the ad
+   unit code inside `.ad-slot` after approval; keep the surrounding markup unchanged.
+3. Update `lastmod` in both sitemaps when content changes.
 
-## Deploying
-
-The site is plain static files. GitHub Pages serves the repository root from the `main` branch:
-
-```bash
-git add .
-git commit -m "Update calculator"
-git push origin main
-```
-
-Pages rebuilds automatically within a minute or two.
-
-## Editing defaults
-
-Default inputs live in two places and should stay in sync:
-
-- `calc.js` → `DEFAULTS` (used by tests and the reset button)
-- `index.html` → the `value` attributes and `selected` options of the form
-
-## Attribution and sources
+## Sources behind the EV calculator
 
 - Gasoline CO₂: 8.887 kg per gallon, U.S. EPA greenhouse gas equivalencies
 - Grid intensity default: 0.386 kg CO₂/kWh (U.S. average starting point, editable)

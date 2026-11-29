@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EV Charging Cost Calculator — Gas vs. Electric Savings</title>
+<meta name="description" content="Free EV charging cost calculator: compare electricity and gasoline per mile, month, year and five years, with Level 1, 2 and DC fast charging times and time-of-use rates." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/ev-charge-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="EV Charge Math" />
+<meta property="og:title" content="EV Charging Cost Calculator — Gas vs. Electric Savings" />
+<meta property="og:description" content="Work out what it really costs to charge an EV, what you save against gasoline, and how long each charging stop takes." />
+<meta property="og:url" content="https://naekisa.github.io/ev-charge-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="EV Charging Cost Calculator — Gas vs. Electric Savings" />
+<meta name="twitter:description" content="Compare EV charging costs with gasoline, month by month and over five years." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M56 10 27 57h17l-5 33 30-48H52z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/ev-charge-calculator/#app",
+      "name": "EV Charging Cost & Gas vs. Electric Savings Calculator",
+      "url": "https://naekisa.github.io/ev-charge-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate EV charging cost per mile, month and year, compare it with gasoline, and estimate Level 1, Level 2 and DC fast charging times.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Electricity vs. gasoline cost per mile and per month",
+        "Annual and five-year savings",
+        "Time-of-use (off-peak / on-peak) electricity rates",
+        "Home and public charging mix",
+        "Level 1, Level 2 and DC fast charging time",
+        "CO2 avoided"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/ev-charge-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does it cost to charge an electric car at home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the electricity you use by your price per kWh. A 75 kWh battery charged from 20% to 80% needs about 45 kWh in the battery, or roughly 50 kWh from the wall once charging losses are included. At $0.17 per kWh that is about $8.50. Your monthly cost is simply the distance you drive divided by your EV's efficiency (miles per kWh) multiplied by your electricity price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is charging an EV cheaper than buying gasoline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, yes, when most charging happens at home on a standard residential rate. At $0.17 per kWh and 3.5 miles per kWh, an EV costs about 5 cents per mile. At $3.20 per gallon and 28 MPG, a gasoline car costs about 11 cents per mile. Public DC fast charging is much more expensive and can narrow or erase the gap, which is why this calculator lets you set the share of public charging."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to charge an EV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Charging time equals the energy you need divided by the charger's power. A Level 1 household outlet (1.4 kW) adds roughly 4 to 5 miles of range per hour; a Level 2 home charger (7.7 kW) adds roughly 25 to 30 miles per hour and takes most cars from 20% to 80% in six to eight hours; a 150 kW DC fast charger can do the same 20% to 80% window in about 20 to 30 minutes, though real cars taper the charging speed above roughly 80%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do time-of-use electricity rates really save money on EV charging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can. If your utility offers an off-peak rate of $0.10 per kWh between late evening and early morning and an on-peak rate of $0.32, charging 75% of your energy off-peak gives a blended price of about $0.155 per kWh. The saving depends on how much charging you can move into the cheap window. Watch for fixed monthly fees, demand charges, and plans where the peak rate rises enough to cost more than a flat rate would."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my real charging cost different from the calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Real-world efficiency drops in cold weather, at highway speed, and with cabin heating or air conditioning, which can raise consumption by 10% to 30%. Charging has losses of roughly 5% to 15% between the wall and the battery. Electricity and gasoline prices vary by region and season, and this calculator does not include purchase price, insurance, maintenance, tires, registration, home charger installation, or battery degradation."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./index.html" aria-label="EV Charge Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      </span>
+      <span class="brand__text">EV Charge Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>EV charging cost &amp; gas vs. electric savings calculator</h1>
+      <p class="hero__lede">
+        Find out what it actually costs to charge an electric car, what you save against a gasoline car
+        each month and over five years, and how long a charge really takes on Level&nbsp;1, Level&nbsp;2
+        and DC fast chargers.
+      </p>
+      <ul class="hero__facts">
+        <li><strong>mi/kWh</strong> or <strong>kWh/100&nbsp;km</strong></li>
+        <li><strong>MPG</strong> or <strong>L/100&nbsp;km</strong></li>
+        <li>Time-of-use rates</li>
+        <li>Home + public charging</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+          <div class="segmented" role="group" aria-label="Unit system">
+            <button type="button" class="seg is-active" data-units="us" aria-pressed="true">US</button>
+            <button type="button" class="seg" data-units="metric" aria-pressed="false">Metric</button>
+          </div>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Driving &amp; vehicles</legend>
+
+          <div class="field">
+            <label for="distance">Distance driven per month</label>
+            <div class="input-wrap">
+              <input id="distance" name="distance" type="number" inputmode="decimal" min="0" step="10" value="1200" />
+              <span class="unit" id="distanceUnit">mi</span>
+            </div>
+            <p class="hint" id="distanceHint">The average U.S. driver covers about 1,100–1,200 miles a month.</p>
+          </div>
+
+          <div class="field">
+            <label for="evEfficiency">EV efficiency</label>
+            <div class="input-wrap input-wrap--dual">
+              <input id="evEfficiency" name="evEfficiency" type="number" inputmode="decimal" min="0" step="0.1" value="3.5" />
+              <select id="evEfficiencyUnit" aria-label="EV efficiency unit">
+                <option value="mi_per_kwh" selected>mi/kWh</option>
+                <option value="kwh_per_100mi">kWh/100 mi</option>
+                <option value="kwh_per_100km">kWh/100 km</option>
+              </select>
+            </div>
+            <p class="hint">Typical modern EVs: 3–4 mi/kWh, or 18–25 kWh/100&nbsp;km.</p>
+          </div>
+
+          <div class="field">
+            <label for="gasEfficiency">Gasoline car efficiency</label>
+            <div class="input-wrap input-wrap--dual">
+              <input id="gasEfficiency" name="gasEfficiency" type="number" inputmode="decimal" min="0" step="0.1" value="28" />
+              <select id="gasEfficiencyUnit" aria-label="Gasoline efficiency unit">
+                <option value="mpg" selected>MPG (US)</option>
+                <option value="l_per_100km">L/100 km</option>
+              </select>
+            </div>
+            <p class="hint">Use the combined (city + highway) rating on the window sticker.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Prices</legend>
+
+          <div class="field">
+            <label for="elecRate">Electricity price</label>
+            <div class="input-wrap">
+              <span class="prefix" id="currencyPrefix">$</span>
+              <input id="elecRate" name="elecRate" type="number" inputmode="decimal" min="0" step="0.001" value="0.17" />
+              <span class="unit">/ kWh</span>
+            </div>
+            <p class="hint">Your all-in residential rate. Check a recent bill, not just the supply charge.</p>
+          </div>
+
+          <div class="field">
+            <label for="gasPrice">Gasoline price</label>
+            <div class="input-wrap input-wrap--dual">
+              <span class="prefix" id="currencyPrefixGas">$</span>
+              <input id="gasPrice" name="gasPrice" type="number" inputmode="decimal" min="0" step="0.01" value="3.2" />
+              <select id="gasPriceUnit" aria-label="Gasoline price unit">
+                <option value="per_gallon" selected>/ gal (US)</option>
+                <option value="per_liter">/ liter</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+            <p class="hint">Only changes how amounts are displayed; your inputs stay the same.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Battery &amp; charging</legend>
+
+          <div class="field">
+            <label for="battery">Usable battery capacity</label>
+            <div class="input-wrap">
+              <input id="battery" name="battery" type="number" inputmode="decimal" min="0" step="1" value="75" />
+              <span class="unit">kWh</span>
+            </div>
+            <p class="hint">The usable figure, not the marketing gross size (typically 3–8% smaller).</p>
+          </div>
+
+          <div class="field">
+            <label for="charger">Charger</label>
+            <div class="input-wrap">
+              <select id="charger">
+                <option value="1.2">Level 1 — 120&nbsp;V, 12&nbsp;A (1.2 kW)</option>
+                <option value="1.4">Level 1 — 120&nbsp;V, 12&nbsp;A (1.4 kW)</option>
+                <option value="7.2">Level 2 — 32&nbsp;A (7.2 kW)</option>
+                <option value="7.7" selected>Level 2 — 32&nbsp;A (7.7 kW)</option>
+                <option value="9.6">Level 2 — 40&nbsp;A (9.6 kW)</option>
+                <option value="11.5">Level 2 — 48&nbsp;A (11.5 kW)</option>
+                <option value="19.2">Level 2 — 80&nbsp;A (19.2 kW)</option>
+                <option value="50">DC fast — 50 kW</option>
+                <option value="150">DC fast — 150 kW</option>
+                <option value="250">DC fast — 250 kW</option>
+                <option value="350">DC fast — 350 kW</option>
+              </select>
+            </div>
+            <p class="hint">Home charging is almost always Level 1 or Level 2; public fast chargers are DC.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="socStart">Start charge</label>
+              <div class="input-wrap">
+                <input id="socStart" name="socStart" type="number" inputmode="numeric" min="0" max="100" step="5" value="20" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="socEnd">Target charge</label>
+              <div class="input-wrap">
+                <input id="socEnd" name="socEnd" type="number" inputmode="numeric" min="0" max="100" step="5" value="80" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">80% is the usual everyday target for fast charging; many owners charge to 80–90% at home.</p>
+        </fieldset>
+
+        <details class="more">
+          <summary>Advanced: time-of-use rates, public charging, CO₂, price premium</summary>
+
+          <div class="more__body">
+            <label class="check">
+              <input type="checkbox" id="touEnabled" />
+              <span>I have time-of-use (off-peak / on-peak) electricity pricing</span>
+            </label>
+
+            <div class="field-row" id="touFields" hidden>
+              <div class="field">
+                <label for="offPeakRate">Off-peak price</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="offPeakRate" type="number" inputmode="decimal" min="0" step="0.001" value="0.10" />
+                  <span class="unit">/ kWh</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="peakRate">On-peak price</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="peakRate" type="number" inputmode="decimal" min="0" step="0.001" value="0.32" />
+                  <span class="unit">/ kWh</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" id="touShareField" hidden>
+              <label for="offPeakShare">Share of energy charged off-peak — <output id="offPeakShareOut" for="offPeakShare">75%</output></label>
+              <input id="offPeakShare" type="range" min="0" max="100" step="5" value="75" />
+              <p class="hint">Overnight home charging is usually close to 100%. Work or daytime charging lowers this.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="publicShare">Public / fast charging share</label>
+                <div class="input-wrap">
+                  <input id="publicShare" type="number" inputmode="numeric" min="0" max="100" step="5" value="0" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="publicRate">Public charging price</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="publicRate" type="number" inputmode="decimal" min="0" step="0.01" value="0.45" />
+                  <span class="unit">/ kWh</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="gridIntensity">Grid carbon intensity</label>
+                <div class="input-wrap">
+                  <input id="gridIntensity" type="number" inputmode="decimal" min="0" step="0.01" value="0.386" />
+                  <span class="unit">kg CO₂/kWh</span>
+                </div>
+                <p class="hint">U.S. average is about 0.37–0.39; low-carbon grids are far lower.</p>
+              </div>
+              <div class="field">
+                <label for="pricePremium">EV price premium <span class="muted">(optional)</span></label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="pricePremium" type="number" inputmode="decimal" min="0" step="500" value="0" />
+                </div>
+                <p class="hint">Extra you paid for the EV over a comparable gas car. Leave 0 to skip payback.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Estimated monthly savings</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter your numbers to see the comparison.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">EV electricity / month</span>
+            <span class="kpi__value" id="statEvMonth">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Gasoline / month</span>
+            <span class="kpi__value" id="statGasMonth">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">EV cost per mile</span>
+            <span class="kpi__value" id="statEvPerMile">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Gas cost per mile</span>
+            <span class="kpi__value" id="statGasPerMile">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Saved per year</span>
+            <span class="kpi__value" id="statAnnual">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Saved in 5 years</span>
+            <span class="kpi__value" id="statFiveYear">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">CO₂ avoided / year</span>
+            <span class="kpi__value" id="statCo2">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Charge time</span>
+            <span class="kpi__value" id="statChargeTime">—</span>
+            <span class="kpi__sub" id="statChargeSub">—</span>
+          </div>
+        </div>
+
+        <div class="barchart" aria-hidden="true">
+          <div class="barchart__row">
+            <span class="barchart__key"><span class="dot dot--ev"></span>Electric</span>
+            <div class="barchart__track"><div class="barchart__fill barchart__fill--ev" id="barEvFill"></div></div>
+            <span class="barchart__val" id="barEvAmount">—</span>
+          </div>
+          <div class="barchart__row">
+            <span class="barchart__key"><span class="dot dot--gas"></span>Gasoline</span>
+            <div class="barchart__track"><div class="barchart__fill barchart__fill--gas" id="barGasFill"></div></div>
+            <span class="barchart__val" id="barGasAmount">—</span>
+          </div>
+          <p class="barchart__caption">Monthly running cost for the distance you entered.</p>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Electricity used</dt><dd id="detailKwh">—</dd></div>
+          <div><dt>Blended electricity price</dt><dd id="detailRate">—</dd></div>
+          <div><dt>Gasoline used</dt><dd id="detailGal">—</dd></div>
+          <div><dt>Energy per charging session</dt><dd id="detailSession">—</dd></div>
+          <div><dt>Range added per charging hour</dt><dd id="detailRange">—</dd></div>
+          <div><dt>CO₂ per month (EV / gas)</dt><dd id="detailCo2">—</dd></div>
+        </dl>
+
+        <p class="payback" id="payback" hidden></p>
+        <p class="disclaimer">
+          Estimate only. Excludes purchase price, maintenance, insurance, home charger installation and
+          battery degradation. See <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="savings-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Your savings over five years</h2>
+    <p class="section__lede">
+      Cumulative difference between fueling with gasoline and charging with electricity, at the numbers
+      you entered. Prices are held constant — no inflation, no change in driving habits.
+    </p>
+    <div class="panel chart-panel">
+      <div id="savingsChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the EV vs. gasoline comparison works</h2>
+    <p>
+      An electric car and a gasoline car are compared on one thing: the cost of the energy that moves them
+      the same distance. Everything else — purchase price, insurance, servicing, tires — is left out unless
+      you add an optional price premium for the payback estimate.
+    </p>
+
+    <h3>The four formulas this calculator uses</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Monthly electricity cost</p>
+        <p class="formula__math">miles ÷ (mi/kWh) × price per kWh</p>
+        <p class="formula__alt">If your figure is kWh/100&nbsp;km: kWh/100&nbsp;km ÷ 100 × 1.609 × miles × price</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Monthly gasoline cost</p>
+        <p class="formula__math">miles ÷ MPG × price per gallon</p>
+        <p class="formula__alt">If your figure is L/100&nbsp;km: L/100&nbsp;km × km ÷ 100 × price per liter</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Charging time</p>
+        <p class="formula__math">battery kWh × (target % − start %) ÷ 100 ÷ charger kW ÷ charging efficiency</p>
+        <p class="formula__alt">A 10% wall-to-battery loss is assumed, which is typical for Level 1 and Level 2 charging.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">CO₂ avoided</p>
+        <p class="formula__math">(gallons × 8.887 kg) − (kWh × grid kg/kWh)</p>
+        <p class="formula__alt">8.887 kg is the U.S. EPA figure for CO₂ from burning one gallon of gasoline.</p>
+      </div>
+    </div>
+
+    <h3>A worked example</h3>
+    <p>
+      Drive 1,200 miles a month in an EV that uses 3.5&nbsp;mi/kWh, with electricity at $0.17 per kWh:
+      1,200 ÷ 3.5 = 343&nbsp;kWh, which costs about <strong>$58</strong>. The same distance in a 28&nbsp;MPG
+      car at $3.20 per gallon burns 42.9 gallons, or about <strong>$137</strong>. The difference is roughly
+      <strong>$79 a month</strong>, $950 a year, and nearly $4,740 over five years — before any maintenance
+      difference is counted.
+    </p>
+
+    <h3>Where the comparison gets interesting</h3>
+    <p>
+      The headline saving depends far more on <em>where</em> you charge than on the car. Home charging on a
+      standard or off-peak rate is usually the cheapest energy available to a driver. Public DC fast charging
+      is priced for speed, often at $0.35–$0.60 per kWh in the United States, which can make a road-trip mile
+      cost as much as gasoline. Set the public-charging share to something realistic — 10–25% is common for
+      drivers without a home charger or with regular long trips — and the estimate stops flattering you.
+    </p>
+    <p>
+      Efficiency swings too. Cold weather, headwinds, highway speeds and cabin heating can add 10–30% to
+      consumption, and towing can double it. If you want a conservative figure, lower your mi/kWh by 15%
+      (raise kWh/100&nbsp;km by the same share) and compare again.
+    </p>
+
+    <h3>What this calculator deliberately leaves out</h3>
+    <ul class="plain-list">
+      <li>Purchase price, financing, taxes and registration — except the optional premium payback line.</li>
+      <li>Maintenance: EVs usually need less, but tires wear faster and repairs can cost more.</li>
+      <li>Insurance, which is often higher for EVs.</li>
+      <li>Home charger hardware and installation, typically a few hundred to a couple of thousand.</li>
+      <li>Fixed utility charges, demand charges and solar net metering rules.</li>
+      <li>Battery degradation, resale value and time spent charging.</li>
+    </ul>
+
+    <h3>Charging levels, briefly</h3>
+    <p>
+      <strong>Level 1</strong> is an ordinary household outlet: about 1.2–1.4&nbsp;kW, or 4–5 miles of range
+      per hour. It is fine for low-mileage drivers and plug-in hybrids. <strong>Level 2</strong> is a 240&nbsp;V
+      (or 230&nbsp;V) home or workplace charger at 7–19&nbsp;kW, adding roughly 25–60 miles per hour and
+      filling most cars overnight. <strong>DC fast charging</strong> runs at 50–350&nbsp;kW and is for
+      journeys, not daily filling: cars taper the rate above roughly 80% state of charge, and in cold weather
+      the battery may accept far less than the charger's rating.
+    </p>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>How much does it cost to charge an electric car at home?</summary>
+      <p>
+        Multiply the electricity used by your price per kWh. A 75&nbsp;kWh battery charged from 20% to 80%
+        holds about 45&nbsp;kWh, and after roughly 10% charging loss it draws about 50&nbsp;kWh from the wall.
+        At $0.17 per kWh that is about $8.50 for roughly 210 miles of range in a car that does 3.5&nbsp;mi/kWh.
+        Your monthly cost is the distance you drive divided by mi/kWh, multiplied by your rate.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is charging an EV cheaper than buying gasoline?</summary>
+      <p>
+        Nearly always at home, and not always on public fast chargers. At $0.17 per kWh and 3.5&nbsp;mi/kWh an
+        EV costs about 5 cents a mile; at $3.20 a gallon and 28&nbsp;MPG a gasoline car costs about 11 cents.
+        At $0.45 per kWh on a public charger the EV cost rises to about 13 cents a mile, which is why the home
+        / public split matters more than most buyers expect.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How long does it take to charge an EV?</summary>
+      <p>
+        Energy needed divided by charger power. Level 1 at 1.4&nbsp;kW adds around 4–5 miles per hour; Level 2
+        at 7.7&nbsp;kW adds 25–30 miles per hour and typically takes six to eight hours for 20–80%; a 150&nbsp;kW
+        DC fast charger does the same window in roughly 20–30 minutes when the battery is warm and the car can
+        accept that rate. Above 80% the car slows down deliberately to protect the battery.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do time-of-use electricity rates really save money on EV charging?</summary>
+      <p>
+        They can, if you can move charging into the cheap window. With $0.10 off-peak and $0.32 on-peak, and
+        75% of energy charged off-peak, the blended price is about $0.155 per kWh — roughly 9% below a flat
+        $0.17 rate. The bigger the off-peak share and the wider the price gap, the bigger the saving. Check
+        the plan's fixed monthly fee and whether the peak rate would raise your household's daytime costs.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is my real charging cost different from the calculator?</summary>
+      <p>
+        Weather, speed, heating and air conditioning can change consumption by 10–30%, charging loses 5–15%
+        between the wall and the battery, and prices differ by region, season and plan. Preconditioning while
+        plugged in, driving more gently and charging off-peak all move the number in your favour. This tool
+        also excludes purchase price, insurance, maintenance, home charger installation and battery
+        degradation.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Gasoline CO₂: 8.887&nbsp;kg per gallon, U.S. Environmental Protection Agency greenhouse gas equivalencies.</li>
+      <li>Grid carbon intensity default: 0.386&nbsp;kg CO₂/kWh, a commonly cited U.S. average — replace it with your own grid or utility figure.</li>
+      <li>Charging efficiency: 90% wall-to-battery, adjustable in the models above. Real values range from about 85% to 95%.</li>
+      <li>Charging power figures are nameplate ratings; actual power depends on the car's onboard charger and the charger's shared-load behaviour.</li>
+    </ul>
+    <p class="muted">
+      This site is for general information and does not constitute financial, tax or purchasing advice.
+      Prices and efficiency vary; verify with your utility bill and the vehicle's own consumption display.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+        </span>
+        <span class="brand__text">EV Charge Math</span>
+      </p>
+      <p class="muted">Independent calculators for the cost of driving electric. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> EV Charge Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

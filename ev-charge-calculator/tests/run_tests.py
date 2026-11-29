@@ -299,7 +299,7 @@ def compare_model():
 # --------------------------------------------------------------------------
 
 REQUIRED_FILES = ["index.html", "styles.css", "calc.js", "app.js", "about.html",
-                  "privacy.html", "contact.html", "robots.txt", "sitemap.xml"]
+                  "privacy.html", "contact.html", "sitemap.xml"]
 
 
 def static_checks():
@@ -432,8 +432,9 @@ def static_checks():
     except Exception as exc:  # noqa: BLE001
         check(False, "sitemap.xml parses", str(exc))
 
-    robots = read("robots.txt")
-    check("Sitemap:" in robots and "Allow: /" in robots, "robots.txt: allow + sitemap")
+    host_robots = open(os.path.join(ROOT, "..", "robots.txt"), encoding="utf-8").read()
+    check("Allow: /" in host_robots and "ev-charge-calculator/sitemap.xml" in host_robots,
+          "host robots.txt covers the app sitemap")
 
     # JS syntax
     try:
@@ -461,7 +462,7 @@ def static_checks():
 
     # placeholders that must be replaced before publishing (reported, not failed)
     placeholders = []
-    for name in ["index.html", "about.html", "privacy.html", "contact.html", "robots.txt", "sitemap.xml"]:
+    for name in ["index.html", "about.html", "privacy.html", "contact.html", "sitemap.xml"]:
         body = read(name)
         if "example.com" in body:
             placeholders.append(name)
