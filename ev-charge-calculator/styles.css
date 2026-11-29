@@ -879,6 +879,7 @@ a.btn { text-decoration: none; display: inline-block; }
   .site-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { white-space: nowrap; padding: 7px 6px; font-size: 0.82rem; }
+  .site-nav .nav-sm-hide { display: none; }
   .panel { padding: 18px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .barchart__row { grid-template-columns: 64px minmax(0, 1fr) auto; }

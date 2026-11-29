@@ -142,6 +142,8 @@ with sync_playwright() as p:
 
     header_h = m.evaluate("document.querySelector('.site-header').getBoundingClientRect().height")
     check(header_h <= 70, "mobile: compact single-row header", round(header_h))
+    nav_fits = m.evaluate("(() => { const n = document.querySelector('.site-nav'); return n.scrollWidth <= n.clientWidth + 1; })()")
+    check(nav_fits, "mobile: navigation fits without clipping")
 
     m.goto(BASE + "#calculator", wait_until="networkidle")
     m.wait_for_timeout(400)
