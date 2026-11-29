@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — EV Charge Math</title>
+<meta name="description" content="What EV Charge Math does, how the electricity-versus-gasoline comparison is built, which sources it relies on, and what the calculator deliberately leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/ev-charge-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — EV Charge Math" />
+<meta property="og:description" content="How the EV charging cost and gasoline comparison is calculated, and what it leaves out." />
+<meta property="og:url" content="https://naekisa.github.io/ev-charge-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M56 10 27 57h17l-5 33 30-48H52z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./index.html" aria-label="EV Charge Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      </span>
+      <span class="brand__text">EV Charge Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A straight answer to “what does driving electric actually cost?”</h1>
+    <p class="hero__lede">
+      EV Charge Math is an independent, advertising-supported calculator. It exists because most
+      “EV savings” numbers you see are either a single optimistic example or a marketing claim with no
+      visible arithmetic.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It compares the energy cost of driving an electric car with the energy cost of driving a gasoline car
+      over the same distance. You enter your own electricity price, your own fuel price, your own efficiency
+      figures and the distance you actually drive. The calculator returns cost per mile, monthly cost,
+      annual and five-year totals, CO₂ avoided, and how long a charging session takes at the charging level
+      you select. Nothing is pre-decided for you: home charging, public fast charging, flat rates and
+      time-of-use rates are all inputs.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      Every result comes from four pieces of arithmetic, all of which are shown on the
+      <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li>Monthly electricity = miles ÷ miles per kWh × price per kWh.</li>
+      <li>Monthly gasoline = miles ÷ MPG × price per gallon.</li>
+      <li>Charging time = battery kWh × state-of-charge change ÷ charger kW ÷ charging efficiency.</li>
+      <li>CO₂ = kWh × grid intensity, against gallons × 8.887 kg.</li>
+    </ul>
+    <p>
+      Unit conversions use exact definitions: 1 mile = 1.609344 km, 1 US gallon = 3.785411784 L, and
+      235.214583 as the MPG ↔ L/100 km constant. Switching between US and metric units in the interface
+      converts the numbers rather than reinterpreting them.
+    </p>
+
+    <h2>Sources and defaults</h2>
+    <ul>
+      <li><strong>Gasoline CO₂:</strong> 8.887 kg per gallon, from the U.S. EPA greenhouse gas equivalencies.</li>
+      <li><strong>Grid carbon intensity:</strong> 0.386 kg CO₂/kWh as a U.S. average starting point, editable so you can use your own utility or regional figure.</li>
+      <li><strong>Efficiency defaults:</strong> 3.5 mi/kWh for the EV and 28 MPG for the gasoline car — mid-range values for current vehicles, not best-case figures.</li>
+      <li><strong>Charging power:</strong> nameplate ratings for common Level 1, Level 2 and DC fast equipment.</li>
+      <li><strong>Charging efficiency:</strong> 90% wall-to-battery, within the 85–95% range usually reported for AC charging.</li>
+    </ul>
+    <p>
+      The calculator holds prices constant over the five-year projection. It does not forecast electricity
+      or fuel prices, and it does not model inflation. Treat the five-year figure as “at today's prices”,
+      not as a prediction.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> purchase price and financing (except the optional
+      premium-payback line), insurance, maintenance and tires, registration and taxes, home charger hardware
+      and installation, fixed utility charges and demand charges, battery degradation, resale value, and the
+      value of your time spent charging.
+    </div>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any automaker, charger network or utility. No company pays for a
+      favourable result, and there are no sponsored comparisons. Advertising — including Google AdSense —
+      funds the hosting; advertisements are labelled and kept out of the calculator itself, so no ad can
+      change a number you see.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      Vehicle efficiency, charging equipment and utility tariffs change constantly. If a default looks wrong
+      for your region, or a formula disagrees with a source you trust, write to us with the figure and the
+      source and we will check it. Pages are reviewed periodically; the current version of the calculator's
+      content was checked in November 2026.
+    </p>
+
+    <p>
+      <a class="btn" href="index.html">Open the calculator</a>
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+        </span>
+        <span class="brand__text">EV Charge Math</span>
+      </p>
+      <p class="muted">Independent calculators for the cost of driving electric. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> EV Charge Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
