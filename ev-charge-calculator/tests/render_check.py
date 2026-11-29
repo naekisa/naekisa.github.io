@@ -16,7 +16,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOTS = os.path.join(ROOT, "screenshots")
+SHOTS = os.path.join(ROOT, "..", "screenshots")
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765/"
 
 os.makedirs(SHOTS, exist_ok=True)
@@ -140,6 +140,20 @@ with sync_playwright() as p:
     cols = m.evaluate("getComputedStyle(document.querySelector('.calc-grid')).gridTemplateColumns")
     check(len(cols.split()) == 1, "mobile: single-column layout", cols)
 
+    header_h = m.evaluate("document.querySelector('.site-header').getBoundingClientRect().height")
+    check(header_h <= 70, "mobile: compact single-row header", round(header_h))
+
+    m.goto(BASE + "#calculator", wait_until="networkidle")
+    m.wait_for_timeout(400)
+    gap = m.evaluate("""() => {
+      const h = document.querySelector('.site-header').getBoundingClientRect().height;
+      const t = document.querySelector('#calc-title').getBoundingClientRect().top;
+      return Math.round(t - h);
+    }""")
+    check(gap >= -2, "mobile: anchored section clears the sticky header", gap)
+
+    m.goto(BASE, wait_until="networkidle")
+    m.wait_for_timeout(200)
     check(m.locator("#verdictValue").inner_text() == "$78.86", "mobile: results rendered")
     check(m.locator("#statEvMonth").is_visible(), "mobile: KPI visible")
 

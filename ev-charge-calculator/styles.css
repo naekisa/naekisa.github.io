@@ -220,6 +220,9 @@ a:hover { color: var(--teal-2); }
 
 /* -------------------------------- layout -------------------------------- */
 
+/* keep anchored sections clear of the sticky header */
+section[id], [id="calculator"] { scroll-margin-top: 84px; }
+
 .calc-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -871,8 +874,11 @@ a.btn { text-decoration: none; display: inline-block; }
 }
 
 @media (max-width: 640px) {
-  .site-nav a { padding: 8px 8px; font-size: 0.86rem; }
-  .brand__text { font-size: 0.95rem; }
+  .site-header__inner { min-height: 56px; gap: 8px; }
+  .brand__text { font-size: 0.9rem; white-space: nowrap; }
+  .site-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { white-space: nowrap; padding: 7px 6px; font-size: 0.82rem; }
   .panel { padding: 18px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .barchart__row { grid-template-columns: 64px minmax(0, 1fr) auto; }

@@ -278,8 +278,11 @@ a:hover { color: var(--teal-2); }
 .footer-nav a:hover { color: var(--teal); text-decoration: underline; }
 
 @media (max-width: 640px) {
-  .site-nav a { padding: 8px; font-size: 0.86rem; }
-  .brand__text { font-size: 0.95rem; }
+  .site-header__inner { min-height: 56px; gap: 8px; }
+  .brand__text { font-size: 0.9rem; white-space: nowrap; }
+  .site-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { white-space: nowrap; padding: 7px 6px; font-size: 0.82rem; }
   .hero { padding: 38px 0 12px; }
   .card { padding: 20px; }
   .contact-strip { align-items: flex-start; }
