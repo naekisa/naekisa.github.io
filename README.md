@@ -79,9 +79,8 @@ headless Chromium at 1440px and 390px, exercise the calculator, and save screens
 
 ## Before publishing changes
 
-1. `ev-charge-calculator/contact.html` still uses the placeholder address `hello@example.com`.
-   Replace it with a real inbox — AdSense reviewers and privacy requests need a working contact
-   route. No personal address is published until the owner chooses one.
+1. The site contact address is `naekisa@gmail.com` (`ev-charge-calculator/contact.html`). Change it
+   there if the inbox moves — AdSense reviewers and privacy requests need a working contact route.
 2. The AdSense blocks in the hub and the calculator are labelled empty placeholders. Paste the ad
    unit code inside `.ad-slot` after approval; keep the surrounding markup unchanged.
 3. Update `lastmod` in both sitemaps when content changes.
