@@ -36,6 +36,7 @@
 
   function money(value, digits) {
     if (value === null || value === undefined || !isFinite(value)) return "—";
+    if (Math.abs(value) < 1e-9) value = 0; // avoid "-$0" on chart ticks
     var d = digits === undefined ? currencyDigits() : digits;
     try {
       return new Intl.NumberFormat("en-US", {
