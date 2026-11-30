@@ -210,6 +210,187 @@ for _ in range(40):
     else:
         close(r["breakEvenNights"], p["breakEvenNights"], 0.02, "rental break-even nights")
 
+
+# ---------------------------------------------------------------- car TCO (app 8)
+def py_tco(d):
+    horizon = int(round(min(10, max(1, d["horizonYears"]))))
+    miles = max(0, d["annualMiles"])
+
+    def side(price, dep_pct, ownership, cost_per_mile, esc_pct):
+        price = max(0, price)
+        rate = min(50, max(0, dep_pct)) / 100
+        ownership = max(0, ownership)
+        factor = sum((1 + esc_pct / 100) ** (y - 1) for y in range(1, horizon + 1))
+        resale = price * (1 - rate) ** horizon
+        dep = price - resale
+        energy_y1 = miles * cost_per_mile
+        energy = energy_y1 * factor
+        own = ownership * horizon
+        return {
+            "resaleValue": resale,
+            "depreciationCost": dep,
+            "energyYear1": energy_y1,
+            "energyTotal": energy,
+            "ownershipTotal": own,
+            "total": dep + energy + own,
+            "fixedTotal": dep + own,
+        }
+
+    ev = d["ev"]
+    eff = max(0, ev["efficiency"])
+    loss = min(100, max(0, ev["chargingLossPct"])) / 100
+    ev_mile = (1 / eff / (1 - loss) * d["electricityRate"]) if eff > 0 and (1 - loss) > 0 else 0
+    hy_mile = d["gasPrice"] / max(0, d["hybrid"]["mpg"]) if d["hybrid"]["mpg"] > 0 else 0
+    ga_mile = d["gasPrice"] / max(0, d["gas"]["mpg"]) if d["gas"]["mpg"] > 0 else 0
+
+    v_ev = side(ev["price"], ev["depreciationPct"], ev["ownership"], ev_mile, d["elecEscalationPct"])
+    v_hy = side(d["hybrid"]["price"], d["hybrid"]["depreciationPct"], d["hybrid"]["ownership"], hy_mile, d["gasEscalationPct"])
+    v_ga = side(d["gas"]["price"], d["gas"]["depreciationPct"], d["gas"]["ownership"], ga_mile, d["gasEscalationPct"])
+
+    out = {}
+    for name, v in (("ev", v_ev), ("hybrid", v_hy), ("gas", v_ga)):
+        for field in ("resaleValue", "depreciationCost", "energyYear1", "energyTotal",
+                      "ownershipTotal", "total", "fixedTotal"):
+            out[f"{name}.{field}"] = v[field]
+    return out
+
+
+for _ in range(40):
+    d = {
+        "annualMiles": random.choice([5000, 10000, 12000, 15000, 25000]),
+        "horizonYears": random.choice([3, 5, 7, 10]),
+        "electricityRate": round(random.uniform(0.08, 0.45), 3),
+        "gasPrice": round(random.uniform(2.2, 5.5), 2),
+        "elecEscalationPct": round(random.uniform(0, 6), 2),
+        "gasEscalationPct": round(random.uniform(0, 6), 2),
+        "ev": {
+            "price": random.choice([25000, 32000, 38000, 52000]),
+            "efficiency": round(random.uniform(2.4, 4.5), 2),
+            "chargingLossPct": random.choice([0, 5, 10, 15]),
+            "ownership": random.choice([1000, 1300, 1700]),
+            "depreciationPct": round(random.uniform(8, 22), 1),
+        },
+        "hybrid": {
+            "price": random.choice([26000, 33000, 41000]),
+            "mpg": round(random.uniform(38, 58), 1),
+            "ownership": random.choice([1100, 1400, 1800]),
+            "depreciationPct": round(random.uniform(8, 18), 1),
+        },
+        "gas": {
+            "price": random.choice([20000, 28000, 36000]),
+            "mpg": round(random.uniform(22, 38), 1),
+            "ownership": random.choice([1300, 1550, 1900]),
+            "depreciationPct": round(random.uniform(8, 18), 1),
+        },
+    }
+    r = js("ev-vs-hybrid-tco-calculator/calc.js", "TcoCalc.compute(%s)" % json.dumps(d))
+    p = py_tco(d)
+    for path, expected in p.items():
+        node = r
+        for part in path.split("."):
+            node = node[part]
+        close(node, expected, 0.02, "tco " + path)
+
+
+# ---------------------------------------------------------------- water heater (app 9)
+def py_heater(d):
+    fuel = "electric" if d["fuelType"] == "electric" else "gas"
+    horizon = int(round(min(25, max(5, d["horizonYears"]))))
+    df = min(90, max(32, d["incomingTempF"]))
+    dt = max(0, min(160, max(90, d["targetTempF"])) - df)
+    rate = max(0, d["elecRate"] if fuel == "electric" else d["gasRate"])
+    esc = min(15, max(0, d["escalationPct"]))
+    annual = max(0, d["gallonsPerDay"]) * 8.33 * dt * 365
+
+    def factor(years):
+        r = esc / 100
+        return years if r == 0 else ((1 + r) ** years - 1) / r
+
+    def side(spec):
+        price = max(0, spec["price"])
+        life = max(1, int(round(spec["lifespan"])))
+        eff = max(0, spec["efficiency"])
+        maint = max(0, spec["maintenance"])
+        if eff <= 0:
+            fuel_year = 0
+        else:
+            fuel_year = annual / ((3412.14 if fuel == "electric" else 100000) * eff)
+        energy_y1 = fuel_year * rate
+        units = 1 + (horizon - 1) // life
+        return {
+            "fuel_year": fuel_year,
+            "energy_year1": energy_y1,
+            "energy_total": energy_y1 * factor(horizon),
+            "equipment_total": price * units,
+            "maintenance_total": maint * horizon,
+            "total": price * units + energy_y1 * factor(horizon) + maint * horizon,
+            "price": price,
+            "maint": maint,
+            "life": life,
+        }
+
+    tank = side(d["tank"])
+    tankless = side(d["tankless"])
+
+    def over(years):
+        f = factor(years)
+        t_units = 1 + (years - 1) // tank["life"]
+        l_units = 1 + (years - 1) // tankless["life"]
+        return (tank["price"] * t_units + tank["energy_year1"] * f + tank["maint"] * years,
+                tankless["price"] * l_units + tankless["energy_year1"] * f + tankless["maint"] * years)
+
+    ten = over(10)
+    fifteen = over(15)
+    peak = max(0, d["gallonsPerDay"]) * 0.35 / 10
+    return {
+        "deltaT": dt,
+        "tank.energyYear1": tank["energy_year1"],
+        "tank.total": tank["total"],
+        "tankless.energyYear1": tankless["energy_year1"],
+        "tankless.total": tankless["total"],
+        "difference": tankless["total"] - tank["total"],
+        "tenYear.tank": ten[0],
+        "tenYear.tankless": ten[1],
+        "fifteenYear.tank": fifteen[0],
+        "fifteenYear.tankless": fifteen[1],
+        "annualEnergySaving": tank["energy_year1"] - tankless["energy_year1"],
+        "peakGpm": peak,
+        "requiredBtuh": peak * 500 * dt,
+    }
+
+
+for _ in range(40):
+    d = {
+        "horizonYears": random.choice([10, 15, 20, 25]),
+        "household": random.choice([2, 3, 4, 5]),
+        "gallonsPerDay": random.choice([40, 60, 80, 100, 120]),
+        "incomingTempF": random.choice([40, 50, 58, 68]),
+        "targetTempF": random.choice([110, 120, 130, 140]),
+        "fuelType": random.choice(["gas", "electric"]),
+        "gasRate": round(random.uniform(0.8, 2.4), 2),
+        "elecRate": round(random.uniform(0.1, 0.35), 3),
+        "escalationPct": round(random.uniform(0, 6), 2),
+        "tank": {
+            "price": random.choice([1200, 1600, 2200]),
+            "lifespan": random.choice([8, 10, 12]),
+            "efficiency": random.choice([0.6, 0.64, 0.7, 0.9, 0.95]),
+            "maintenance": random.choice([0, 50, 100]),
+        },
+        "tankless": {
+            "price": random.choice([2000, 2600, 3200, 4000]),
+            "lifespan": random.choice([15, 20, 25]),
+            "efficiency": random.choice([0.82, 0.9, 0.96, 0.99]),
+            "maintenance": random.choice([0, 60, 120, 150]),
+        },
+    }
+    r = js("tankless-vs-tank-water-heater-calculator/calc.js", "HeaterCalc.compute(%s)" % json.dumps(d))
+    p = py_heater(d)
+    for path, expected in p.items():
+        node = r
+        for part in path.split("."):
+            node = node[part]
+        close(node, expected, 0.02, "heater " + path)
+
 print(f"{CHECKS[0] - len(FAILS)}/{CHECKS[0]} parity checks passed")
 for f in FAILS[:10]:
     print("  ✗", f)

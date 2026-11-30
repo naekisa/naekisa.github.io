@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Water Heater Math</title>
+<meta name="description" content="What the tankless vs tank water heater calculator does, how energy is derived from gallons and temperature rise, and which defaults it uses or leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Water Heater Math" />
+<meta property="og:url" content="https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 16c11 14 18 22 18 32a18 18 0 0 1-36 0c0-10 7-18 18-32Z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Water Heater Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.4 4.3 5.5 6.7 5.5 9.6a5.5 5.5 0 0 1-11 0C6.5 9.7 8.6 7.3 12 3Z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+      </span>
+      <span class="brand__text">Water Heater Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A tankless unit saves energy. That is not the same as saving money</h1>
+    <p class="hero__lede">
+      Water Heater Math takes your household's daily hot water and the temperature it has to be lifted through,
+      works out the energy each heater needs, and prices both over ten and fifteen years — including the
+      replacement a storage tank needs and the descaling a tankless unit does not escape.
+    </p>
+  </section>
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It answers one question — for this household, at these energy prices, with this equipment, is a tankless
+      water heater or a storage tank cheaper to own? You enter the gallons used a day, the incoming and target
+      water temperatures, the fuel (gas or electric) and its price, the installed cost, lifespan, efficiency
+      and annual upkeep of each heater. The result is the ten-year and fifteen-year cost of each, the annual
+      energy saving, the payback on the tankless premium, and the peak flow a tankless unit would have to
+      deliver.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The heat needed is physics, not opinion, and the five steps are printed on the
+      <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Heat:</strong> 8.33 lb of water a gallon, 1 BTU per lb per °F, so 8.33 × ΔT BTU a gallon.</li>
+      <li><strong>Year:</strong> daily gallons × those BTU × 365 days.</li>
+      <li><strong>Fuel:</strong> BTU ÷ (100,000 × UEF) therms, or BTU ÷ (3,412 × UEF) kWh.</li>
+      <li><strong>Cost:</strong> fuel × price, rising each year at the rate you enter.</li>
+      <li><strong>Total:</strong> equipment bought inside the horizon + energy + annual upkeep.</li>
+    </ul>
+    <p>
+      The efficiency figure matters and is easy to get wrong: UEF already includes the standby loss that a
+      storage tank suffers, which is why a tank rates 0.60–0.70 on gas while a tankless unit rates 0.82–0.96.
+      The gap is real, but it applies to a gas bill of a few hundred dollars a year, not to the whole cost of
+      the equipment.
+    </p>
+
+    <h2>Why the answer is often "keep the tank"</h2>
+    <p>
+      On the defaults — three people, 60 gallons a day, a 62 °F rise, $1.20 gas — the storage tank wins both
+      the ten-year and the fifteen-year comparison. The tankless unit saves $61 a year in gas, but it costs
+      $1,600 more installed and $100 a year more to descale, and the tank's own replacement at year ten is not
+      enough to close that. Fifteen-year totals: <strong>$7,753</strong> for the tank against
+      <strong>$8,154</strong> for the tankless.
+    </p>
+    <p>
+      The result flips where it should. A household at 100 gallons a day, gas at $1.60 a therm, a 0.96 UEF
+      tankless unit against a 0.60 tank, and the tankless repays in about four years and finishes $4,230
+      ahead over fifteen. Larger households with expensive gas are the case for tankless; small households with
+      cheap gas are the case against.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> venting, gas line and electrical panel upgrades, permits,
+      condensate handling, recirculation pumps, water softeners, rebates and tax credits, and the risk of a
+      tank leak. Any of these can move the decision by more than the energy saving does.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Use:</strong> 60 gallons a day for three people, about 20 gallons a person, the usual planning figure.</li>
+      <li><strong>Temperatures:</strong> 58 °F incoming, 120 °F delivered, a 62 °F rise.</li>
+      <li><strong>Storage tank:</strong> $1,600 installed, 0.64 UEF, ten-year life, $50 a year of upkeep.</li>
+      <li><strong>Tankless:</strong> $3,200 installed, 0.90 UEF, twenty-year life, $150 a year of descaling.</li>
+      <li><strong>Prices:</strong> $1.20 per therm or $0.17 per kWh, both near recent US residential averages.</li>
+    </ul>
+    <p>
+      Your own installed quotes and your own energy bill are better inputs than any of these. The point of the
+      defaults is to give a comparison you can then correct, not to describe your house.
+    </p>
+
+    <h2>One caution about peak flow</h2>
+    <p>
+      The flow estimate here is a planning figure, not a measurement: it assumes the busiest hour carries about
+      35% of the day's hot water and that the taps in that hour run for about ten minutes. A household that
+      runs two showers and a washing machine at once will need more, and a retired couple who shower at
+      different times will need less. If you are buying a tankless unit, size it against the fixtures you
+      actually run together, and add the ground water temperature in the coldest month rather than the annual
+      average.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any manufacturer, plumber or utility, and no company pays for a
+      favourable result. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a conversion, default or formula looks wrong, write with the figure and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.4 4.3 5.5 6.7 5.5 9.6a5.5 5.5 0 0 1-11 0C6.5 9.7 8.6 7.3 12 3Z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+        </span>
+        <span class="brand__text">Water Heater Math</span>
+      </p>
+      <p class="muted">Hot water costs, tank against tankless. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Water Heater Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

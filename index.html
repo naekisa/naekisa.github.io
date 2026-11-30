@@ -13,7 +13,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Naekisa Tools — free calculators for everyday money decisions</title>
-<meta name="description" content="Small, fast, free calculators that answer one money question well: EV charging, car buy vs lease, solar payback, heat pumps, commuting, backup power and rental break-even." />
+<meta name="description" content="Small, fast, free calculators that answer one money question well: EV charging, car buy vs lease, solar payback, heat pumps, commuting, backup power, rental break-even and water heating." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://naekisa.github.io/" />
 
@@ -127,6 +127,30 @@
             "operatingSystem": "Any (runs in the browser)",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "WebApplication",
+            "name": "EV vs. Hybrid vs. Gas 5-Year Total Cost of Ownership Calculator",
+            "url": "https://naekisa.github.io/ev-vs-hybrid-tco-calculator/",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Tankless vs. Tank Water Heater 10-Year Cost Calculator",
+            "url": "https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
         }
       ]
     }
@@ -174,7 +198,7 @@
   <section class="wrap section" id="tools" aria-labelledby="tools-title">
     <div class="section__head">
       <h2 id="tools-title">Tools</h2>
-      <p class="section__count">7 live</p>
+      <p class="section__count">9 live</p>
     </div>
 
     <div class="cards">
@@ -328,6 +352,49 @@
         </ul>
         <a class="card__cta" href="rental-break-even-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
       </article>
+
+      <article class="card">
+        <div class="card__top">
+          <span class="tag">Car · Total cost</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <h3 class="card__title">
+          <a href="ev-vs-hybrid-tco-calculator/">EV vs. Hybrid vs. Gas 5-Year Total Cost of Ownership Calculator</a>
+        </h3>
+        <p class="card__desc">
+          Fuel is not the whole bill. Put an electric car, a hybrid and a gas car on the same miles and the same
+          years, and add up what each one loses in value, burns per mile and costs to insure — then see the
+          mileage at which the answer flips.
+        </p>
+        <ul class="card__list">
+          <li>Purchase price less resale value after the horizon</li>
+          <li>Electricity per mile with charging losses, against MPG</li>
+          <li>Insurance, registration and maintenance per year</li>
+          <li>Break-even annual mileage between the three</li>
+        </ul>
+        <a class="card__cta" href="ev-vs-hybrid-tco-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <span class="tag">Home · Hot water</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <h3 class="card__title">
+          <a href="tankless-vs-tank-water-heater-calculator/">Tankless vs. Tank Water Heater 10-Year Cost Calculator</a>
+        </h3>
+        <p class="card__desc">
+          A tankless water heater saves energy. Whether it saves money depends on how much hot water you use and
+          what the temperature rise is. Price both over ten and fifteen years, with replacements and descaling.
+        </p>
+        <ul class="card__list">
+          <li>Energy from daily gallons and the incoming-to-target rise</li>
+          <li>Gas therms or electric kWh at your own rate</li>
+          <li>Ten-year and fifteen-year totals, replacements included</li>
+          <li>Payback, and the peak GPM, BTU/h and kW a tankless needs</li>
+        </ul>
+        <a class="card__cta" href="tankless-vs-tank-water-heater-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </section>
 
@@ -339,8 +406,9 @@
           Naekisa Tools is a small, independent collection of calculators for decisions that come up
           in ordinary life: what a car costs to run, what a lease really costs, whether solar pays back,
           whether a heat pump beats a furnace once the fuel is priced, what a commute takes from a year,
-          whether a battery or a generator is the cheaper backup, and how many nights a rental must be
-          booked to cover itself.
+          whether a battery or a generator is the cheaper backup, how many nights a rental must be booked to
+          cover itself, what a car costs to own once its resale value is counted, and what hot water costs
+          from a tank against a tankless unit.
         </p>
         <p>
           Every tool is a static page. The maths happens in your browser, the formulas are printed on
@@ -398,6 +466,8 @@
       <a href="commute-cost-calculator/">Commute</a>
       <a href="home-backup-power-calculator/">Backup power</a>
       <a href="rental-break-even-calculator/">Rental</a>
+      <a href="ev-vs-hybrid-tco-calculator/">Car TCO</a>
+      <a href="tankless-vs-tank-water-heater-calculator/">Water heater</a>
       <a href="car-buy-vs-lease-calculator/privacy.html">Privacy</a>
     </nav>
   </div>

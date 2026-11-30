@@ -11,6 +11,8 @@ its own folder so more can be added without touching the others.
 - Commute vs remote work: https://naekisa.github.io/commute-cost-calculator/
 - Battery backup vs gas generator: https://naekisa.github.io/home-backup-power-calculator/
 - Short-term rental break-even: https://naekisa.github.io/rental-break-even-calculator/
+- EV vs hybrid vs gas TCO: https://naekisa.github.io/ev-vs-hybrid-tco-calculator/
+- Tankless vs tank water heater: https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/
 
 Everything is plain static HTML/CSS/JS. No build step, no backend and no CDN. The only third-party
 script is the Google Analytics 4 tag (`G-G8QQCY7FJ4`) present on every page; calculator inputs are
@@ -23,7 +25,7 @@ never sent anywhere and nothing is stored about them.
 ├── index.html                 hub page (tool cards)
 ├── styles.css                 hub styles
 ├── robots.txt                 allow all + every sitemap
-├── sitemap.xml                hub and the seven app URLs
+├── sitemap.xml                hub and the nine app URLs
 ├── ev-charge-calculator/      app 1 — EV charging cost & gas savings
 ├── car-buy-vs-lease-calculator/    app 2 — cash vs loan vs lease true cost
 ├── solar-battery-payback-calculator/ app 3 — solar + battery payback
@@ -31,6 +33,8 @@ never sent anywhere and nothing is stored about them.
 ├── commute-cost-calculator/   app 5 — commute vs remote work cost & time
 ├── home-backup-power-calculator/  app 6 — battery backup vs gas generator
 ├── rental-break-even-calculator/  app 7 — short-term rental break-even
+├── ev-vs-hybrid-tco-calculator/   app 8 — EV vs hybrid vs gas 5-year total cost
+├── tankless-vs-tank-water-heater-calculator/  app 9 — tankless vs tank water heater
 │   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
 │   ├── styles.css
 │   ├── calc.js                pure calculation core (no DOM)
@@ -43,7 +47,7 @@ never sent anywhere and nothing is stored about them.
 └── tests/
     ├── site_check.py          static checks for the hub and cross-page links
     ├── hub_render.py          Playwright render check + screenshots for the hub
-    └── calc_parity.py         independent Python models vs calc.js (apps 5–7)
+    └── calc_parity.py         independent Python models vs calc.js (apps 5–9)
 ```
 
 ## Run locally
@@ -67,7 +71,10 @@ python3 -m playwright install chromium
 
 # every app: unit + model + UI + static checks
 for app in ev-charge-calculator car-buy-vs-lease-calculator \
-           solar-battery-payback-calculator heat-pump-vs-gas-furnace-calculator; do
+           solar-battery-payback-calculator heat-pump-vs-gas-furnace-calculator \
+           commute-cost-calculator home-backup-power-calculator \
+           rental-break-even-calculator ev-vs-hybrid-tco-calculator \
+           tankless-vs-tank-water-heater-calculator; do
   (cd "$app" && python3 tests/run_tests.py)
 done
 
@@ -113,6 +120,10 @@ headless Chromium at 1440px and 390px, exercise the calculator, and save screens
   $0.08/kWh export credit, 90% battery round trip.
 - Heating: 3,412.14 BTU per kWh, 100,000 BTU per therm, seasonal COP = HSPF2 ÷ 3.412, climate
   presets from 18,000 to 48,000 BTU per sq ft a year.
+- Car TCO: declining-balance depreciation (price × (1 − rate)^years), energy per mile from mi/kWh
+  with charging losses or from MPG, break-even mileage solved in closed form.
+- Hot water: 8.33 lb per gallon, 1 BTU per lb per °F, 1 kWh = 3,412.14 BTU, 1 therm = 100,000 BTU,
+  UEF applied to the heat delivered, flow sized as GPM = BTU/h ÷ (500 × ΔT).
 
 ## Sources behind the EV calculator
 

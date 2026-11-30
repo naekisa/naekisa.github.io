@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tankless vs. Tank Water Heater 10-Year Cost Calculator</title>
+<meta name="description" content="Free calculator comparing a tankless and a storage water heater over 10 and 15 years: installed price, UEF, energy cost, replacements, payback and the flow you need." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Water Heater Math" />
+<meta property="og:title" content="Tankless vs. Tank Water Heater 10-Year Cost Calculator" />
+<meta property="og:description" content="A tankless unit saves energy. Does it save money? Compare install price, efficiency, replacements and payback over ten and fifteen years." />
+<meta property="og:url" content="https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tankless vs. Tank Water Heater — 10-Year Cost" />
+<meta name="twitter:description" content="Energy used, ten-year and fifteen-year totals, payback, and the flow rate a tankless unit must handle at your water temperature." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 16c11 14 18 22 18 32a18 18 0 0 1-36 0c0-10 7-18 18-32Z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/#app",
+      "name": "Tankless vs. Tank Water Heater 10-Year Cost & Payback Calculator",
+      "url": "https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compare a tankless and a storage water heater over ten and fifteen years: installed price, UEF efficiency, energy used from the daily gallons and the temperature rise, replacements, maintenance, payback and the peak flow the tankless unit must deliver.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Energy from daily gallons and the incoming and target temperatures",
+        "Gas (therms) or electric (kWh) operation at your own rate",
+        "Ten-year and fifteen-year total cost for both heaters",
+        "Replacements counted when the lifespan falls inside the horizon",
+        "Payback of the tankless premium",
+        "Required flow in GPM and the input in BTU/h and kW",
+        "Year-by-year cumulative cost chart"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a tankless water heater save money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It saves energy, not always money. A gas tankless unit at 0.90 UEF uses about 29% less gas than a 0.64 storage tank, which at 60 gallons a day and $1.20 a therm is only about $61 a year. Against a $1,600 higher install price and roughly $100 a year of extra descaling, that never repays. The saving grows with the household: at 100 gallons a day and $1.60 gas the same comparison repays in about four years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many gallons of hot water does a household use a day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common planning figure is 20 gallons of hot water per person a day, so a family of three lands near 60 gallons, a couple near 40 and a family of five near 100. Showers are usually the largest draw, at about 2 gallons a minute, followed by laundry and the dishwasher. Your own bills and the size of the tank you have now are better evidence than the average."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is EF or UEF, and which number should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both describe how much of the fuel's energy reaches the water, with standby and cycling losses already taken out. UEF replaced EF in 2015 and is the number on current labels. A gas storage tank is typically 0.60 to 0.70, a gas tankless 0.82 to 0.96, an electric storage tank 0.90 to 0.95 and an electric tankless 0.98 to 0.99. Use the figure on the equipment you are actually considering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the required flow rate in GPM so important?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A storage tank heats water slowly and stores it, so its peak delivery is limited only by the pipes. A tankless unit must heat every drop as it passes, so its capacity is an energy rate. The physics is fixed: heating a gallon by one degree Fahrenheit takes 8.33 BTU, and one gallon a minute through a 62 degree rise therefore needs about 31,000 BTU an hour. A 2.1 gallon a minute shower in winter needs roughly 65,000 BTU an hour, or 19 kW of electricity — which is why whole-house electric tankless units need very large electrical services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does this calculator leave out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Venting and gas line upgrades, electrical panel work, recirculation pumps, water softeners, permit fees, condensate handling, the value of floor space or the risk of a tank leak, and any rebate or tax credit. It assumes the efficiency on the label is achieved in practice, that hot water use and the temperature rise stay constant, and that the energy price rises at the steady rate you enter."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Water Heater Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.4 4.3 5.5 6.7 5.5 9.6a5.5 5.5 0 0 1-11 0C6.5 9.7 8.6 7.3 12 3Z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+      </span>
+      <span class="brand__text">Water Heater Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Tankless vs. tank: ten years of hot water, priced honestly</h1>
+      <p class="hero__lede">
+        A tankless water heater uses less energy than a storage tank. Whether it costs less is a different
+        question, and it turns on three numbers: how much hot water you use, what the temperature rise is, and
+        what the extra install costs. Enter them and see the ten-year total, the payback, and the flow the
+        unit would have to deliver.
+      </p>
+      <ul class="hero__facts">
+        <li>Energy from gallons and ΔT</li>
+        <li>Gas therms or electric kWh</li>
+        <li>Replacements inside the horizon</li>
+        <li>Required GPM, BTU/h and kW</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Hot water use</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="household">People in the household</label>
+              <div class="input-wrap">
+                <input id="household" name="household" type="number" inputmode="numeric" min="0" step="1" value="3" />
+                <span class="unit">people</span>
+              </div>
+              <p class="hint">Used to sanity-check the gallons, and to show gallons per person.</p>
+            </div>
+            <div class="field">
+              <label for="gallonsPerDay">Hot water a day</label>
+              <div class="input-wrap">
+                <input id="gallonsPerDay" name="gallonsPerDay" type="number" inputmode="decimal" min="0" step="5" value="60" />
+                <span class="unit">gal / day</span>
+              </div>
+              <p class="hint">About 20 gallons a person a day: 40 for a couple, 60 for three, 100 for five.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Water temperature</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="incomingTemp">Incoming water</label>
+              <div class="input-wrap">
+                <input id="incomingTemp" name="incomingTemp" type="number" inputmode="decimal" min="32" max="90" step="1" value="58" />
+                <span class="unit">°F</span>
+              </div>
+              <p class="hint">Ground water is about 50–60 °F in the north, 65–75 °F in the south, and colder in winter.</p>
+            </div>
+            <div class="field">
+              <label for="targetTemp">Delivered water</label>
+              <div class="input-wrap">
+                <input id="targetTemp" name="targetTemp" type="number" inputmode="decimal" min="90" max="160" step="1" value="120" />
+                <span class="unit">°F</span>
+              </div>
+              <p class="hint">120 °F is the usual tank setting; 130–140 °F is common with a mixing valve.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="horizonYears">Compare over</label>
+            <div class="input-wrap">
+              <select id="horizonYears" name="horizonYears">
+                <option value="10">10 years</option>
+                <option value="15" selected>15 years</option>
+                <option value="20">20 years</option>
+                <option value="25">25 years</option>
+              </select>
+            </div>
+            <p class="hint">A tank lasts about 8–12 years, a tankless 18–25. The ten- and fifteen-year totals are shown either way.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Fuel and price</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fuelType">Fuel</label>
+              <div class="input-wrap">
+                <select id="fuelType" name="fuelType">
+                  <option value="gas" selected>Natural gas</option>
+                  <option value="electric">Electricity</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="energyRate" id="energyRateLabel">Gas price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="energyRate" name="energyRate" type="number" inputmode="decimal" min="0" step="0.05" value="1.20" />
+                <span class="unit" id="energyUnit">/ therm</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="energyHint">All-in delivered gas price from a winter bill: supply plus delivery charges.</p>
+
+          <div class="field">
+            <label for="escalation">Energy price rise</label>
+            <div class="input-wrap">
+              <input id="escalation" name="escalation" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="2.5" />
+              <span class="unit">% a year</span>
+            </div>
+            <p class="hint">Set it to zero to hold today's price for the whole horizon.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Storage tank</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tankPrice">Price installed</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="tankPrice" name="tankPrice" type="number" inputmode="decimal" min="0" step="100" value="1600" />
+              </div>
+              <p class="hint">Unit plus labour, in the same spot as the old tank.</p>
+            </div>
+            <div class="field">
+              <label for="tankLifespan">Lifespan</label>
+              <div class="input-wrap">
+                <input id="tankLifespan" name="tankLifespan" type="number" inputmode="numeric" min="1" max="30" step="1" value="10" />
+                <span class="unit">years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tankEfficiency">Efficiency (UEF)</label>
+              <div class="input-wrap">
+                <input id="tankEfficiency" name="tankEfficiency" type="number" inputmode="decimal" min="0.3" max="1" step="0.01" value="0.64" />
+              </div>
+              <p class="hint">Gas storage 0.60–0.70, electric storage 0.90–0.95.</p>
+            </div>
+            <div class="field">
+              <label for="tankMaintenance">Maintenance a year</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="tankMaintenance" name="tankMaintenance" type="number" inputmode="decimal" min="0" step="10" value="50" />
+                <span class="unit">/ yr</span>
+              </div>
+              <p class="hint">Anode rod checks and flushing, or nothing if you do it yourself.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Tankless</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tanklessPrice">Price installed</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="tanklessPrice" name="tanklessPrice" type="number" inputmode="decimal" min="0" step="100" value="3200" />
+              </div>
+              <p class="hint">Unit, labour, venting and any gas line or electrical work.</p>
+            </div>
+            <div class="field">
+              <label for="tanklessLifespan">Lifespan</label>
+              <div class="input-wrap">
+                <input id="tanklessLifespan" name="tanklessLifespan" type="number" inputmode="numeric" min="1" max="40" step="1" value="20" />
+                <span class="unit">years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tanklessEfficiency">Efficiency (UEF)</label>
+              <div class="input-wrap">
+                <input id="tanklessEfficiency" name="tanklessEfficiency" type="number" inputmode="decimal" min="0.5" max="1.2" step="0.01" value="0.90" />
+              </div>
+              <p class="hint">Gas tankless 0.82–0.96, electric tankless 0.98–0.99.</p>
+            </div>
+            <div class="field">
+              <label for="tanklessMaintenance">Descaling a year</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="tanklessMaintenance" name="tanklessMaintenance" type="number" inputmode="decimal" min="0" step="10" value="150" />
+                <span class="unit">/ yr</span>
+              </div>
+              <p class="hint">Annual descaling, by a plumber or by you with a pump and vinegar.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Display</legend>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Cheaper to own</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the hot water use and the two heaters to compare.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Storage tank — total</span>
+            <span class="kpi__value" id="statTankTotal">—</span>
+            <span class="kpi__sub" id="statTankTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Tankless — total</span>
+            <span class="kpi__value" id="statTanklessTotal">—</span>
+            <span class="kpi__sub" id="statTanklessTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Energy a year saved</span>
+            <span class="kpi__value" id="statSaving">—</span>
+            <span class="kpi__sub" id="statSavingSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Tankless payback</span>
+            <span class="kpi__value" id="statPayback">—</span>
+            <span class="kpi__sub" id="statPaybackSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">10-year cost: tank / tankless</span>
+            <span class="kpi__value" id="statTen">—</span>
+            <span class="kpi__sub" id="statTenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">15-year cost: tank / tankless</span>
+            <span class="kpi__value" id="statFifteen">—</span>
+            <span class="kpi__sub" id="statFifteenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Energy a year: tank / tankless</span>
+            <span class="kpi__value" id="statEnergy">—</span>
+            <span class="kpi__sub" id="statEnergySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Peak flow a tankless must deliver</span>
+            <span class="kpi__value" id="statGpm">—</span>
+            <span class="kpi__sub" id="statGpmSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">What each heater costs over the horizon</p>
+        <div class="opts-wrap" role="region" aria-label="Water heater comparison" tabindex="0">
+        <table class="opts opts--heater" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Heater</th>
+              <th scope="col">Equipment</th>
+              <th scope="col">Energy / yr</th>
+              <th scope="col">Upkeep / yr</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Storage tank</th><td>—</td><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Hot water demand</dt><dd id="detailDemand">—</dd></div>
+          <div><dt>Temperature rise</dt><dd id="detailDelta">—</dd></div>
+          <div><dt>Energy used</dt><dd id="detailFuel">—</dd></div>
+          <div><dt>Efficiency</dt><dd id="detailEfficiency">—</dd></div>
+          <div><dt>Lifespan and units bought</dt><dd id="detailLifespan">—</dd></div>
+          <div><dt>Totals at 10 and 15 years</dt><dd id="detailTotals">—</dd></div>
+        </dl>
+
+        <p class="payback" id="paybackNote" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, tax, legal, or professional advice. Excludes
+          venting, gas line and electrical upgrades, permits and rebates — see
+          <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Cumulative cost, year by year</h2>
+    <p class="section__lede">
+      Every year adds energy and maintenance; the replacement of a tank lands as a step. Where the lines cross
+      is the payback on the tankless premium — if they cross at all.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--tank" aria-hidden="true"></span>Storage tank</li>
+        <li class="legend__item"><span class="legend__key legend__key--tankless" aria-hidden="true"></span>Tankless</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="sizing">
+    <h2>What a tankless unit must be able to do</h2>
+    <p>
+      A tank stores hot water, so its delivery is limited by the pipes, not by the burner. A tankless unit heats
+      water as it passes, so its capacity is an energy rate, and the number that matters is the flow it can lift
+      through the temperature rise you actually have in winter.
+    </p>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Water weighs 8.33 lb a gallon</p>
+        <p class="formula__math">1 BTU raises 1 lb of water by 1 °F</p>
+        <p class="formula__alt">So one gallon raised by ΔT needs 8.33 × ΔT BTU. At ΔT 62 °F that is 516 BTU.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Flow times rise gives input</p>
+        <p class="formula__math">GPM = BTU/h ÷ (500 × ΔT)</p>
+        <p class="formula__alt">500 is 8.33 lb/gal × 60 min/h: the constant behind every tankless sizing chart.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Your estimate of peak flow</p>
+        <p class="formula__math">daily gallons × 35% ÷ 10 minutes</p>
+        <p class="formula__alt">The busiest hour of the day carries about a third of the water, and the taps run for about ten minutes of it.</p>
+      </div>
+    </div>
+    <p id="sizingNote" class="muted">
+      The results panel turns this into the required flow, the input in BTU/h and the electric equivalent in kW.
+    </p>
+    <p>
+      This is why electric tankless units are difficult: a 2.1 gallon a minute shower through a 62 °F rise needs
+      about 65,000 BTU an hour, which is <strong>19 kW</strong>. Four simultaneous fixtures would need four
+      times that, and almost no house has the service for it. A gas tankless unit at 199,000 BTU/h handles
+      about 6.4 gallons a minute at the same rise, which is why gas is the usual choice for whole-house
+      tankless.
+    </p>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Both heaters are asked to deliver the same hot water at the same temperature. They differ in how much
+      energy they need to do it, what they cost to install, how long they last, and what they cost to keep.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Energy needed</p>
+        <p class="formula__math">daily gallons × 8.33 × ΔT × 365</p>
+        <p class="formula__alt">60 gallons a day through a 62 °F rise is 11.31 MMBtu a year.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Fuel used</p>
+        <p class="formula__math">gas: BTU ÷ (100,000 × UEF) · electric: BTU ÷ (3,412 × UEF)</p>
+        <p class="formula__alt">A 0.64 tank needs 177 therms for that; a 0.90 tankless, 126.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Energy cost</p>
+        <p class="formula__math">fuel × price, rising each year at the rate you enter</p>
+        <p class="formula__alt">At $1.20 a therm that is $212 a year for the tank and $151 for the tankless.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Equipment</p>
+        <p class="formula__math">units bought × installed price, replacements inside the horizon</p>
+        <p class="formula__alt">A ten-year tank in a fifteen-year horizon is bought twice; the tankless once.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Total</p>
+        <p class="formula__math">equipment + energy + annual maintenance</p>
+        <p class="formula__alt">The same arithmetic is run for ten and fifteen years, whatever horizon you pick.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Payback</p>
+        <p class="formula__math">the tankless premium ÷ the running-cost saving, year by year</p>
+        <p class="formula__alt">No saving, or a dearer one to run, means no payback — and the calculator says so.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      Three people, 60 gallons a day, water coming in at 58 °F and delivered at 120 °F. The rise is 62 °F, so
+      each gallon takes 516 BTU and a year takes <strong>11.31 MMBtu</strong>.
+    </p>
+    <p>
+      The storage tank at 0.64 UEF burns 177 therms, about <strong>$212</strong> a year at $1.20. Installed at
+      $1,600 with $50 a year of upkeep and replaced at year ten, it costs <strong>$4,476</strong> over ten
+      years and <strong>$7,753</strong> over fifteen.
+    </p>
+    <p>
+      The tankless unit at 0.90 UEF burns 126 therms, about <strong>$151</strong> a year — a saving of $61. But
+      it costs $3,200 installed, $150 a year to descale, and it lasts the whole horizon, so its ten-year total
+      is <strong>$6,390</strong> and its fifteen-year total <strong>$8,154</strong>. The tank wins both, by
+      <strong>$401</strong> at fifteen years.
+    </p>
+    <p>
+      The payback never arrives: descaling costs $100 a year more than the tank's upkeep, which more than eats
+      the $61 of gas saved. To tie the fifteen-year totals the tankless would need to save
+      <strong>$84 a year</strong> in energy rather than $61. Change the household to 100 gallons a day with
+      $1.60 gas and a 0.96 UEF unit, and the same arithmetic flips: the tankless repays its premium in about
+      four years and is $4,230 ahead over fifteen.
+    </p>
+
+    <h3>Why the answer is often "keep the tank"</h3>
+    <p>
+      Storage tanks waste energy standing still, but not much of the total: the difference between 0.64 and
+      0.90 UEF is about 29% of the gas bill, and the gas bill is a few hundred dollars a year. The tankless
+      premium is more than a thousand dollars, and descaling is a real annual cost that a tank does not have.
+      Big households with expensive gas are where the tankless wins; small households with cheap gas are where
+      it does not.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Venting, gas line sizing and electrical panel upgrades, which can change either price by a thousand dollars.</li>
+      <li>Permits, inspection fees and condensate handling for a condensing tankless unit.</li>
+      <li>Recirculation pumps, water softeners and mixing valves.</li>
+      <li>Rebates and tax credits, which differ by utility and year.</li>
+      <li>The risk and damage of a tank leak, and the value of the floor space a tank occupies.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Does a tankless water heater save money?</summary>
+      <p>
+        It saves energy, not always money. A gas tankless unit at 0.90 UEF uses about 29% less gas than a 0.64
+        storage tank, which at 60 gallons a day and $1.20 a therm is only about $61 a year. Against a $1,600
+        higher install price and roughly $100 a year of extra descaling, that never repays. The saving grows
+        with the household: at 100 gallons a day and $1.60 gas the same comparison repays in about four years.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How many gallons of hot water does a household use a day?</summary>
+      <p>
+        A common planning figure is 20 gallons of hot water per person a day, so a family of three lands near
+        60 gallons, a couple near 40 and a family of five near 100. Showers are usually the largest draw, at
+        about 2 gallons a minute, followed by laundry and the dishwasher. Your own bills and the size of the
+        tank you have now are better evidence than the average.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is EF or UEF, and which number should I use?</summary>
+      <p>
+        Both describe how much of the fuel's energy reaches the water, with standby and cycling losses already
+        taken out. UEF replaced EF in 2015 and is the number on current labels. A gas storage tank is typically
+        0.60 to 0.70, a gas tankless 0.82 to 0.96, an electric storage tank 0.90 to 0.95 and an electric
+        tankless 0.98 to 0.99. Use the figure on the equipment you are actually considering.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is the required flow rate in GPM so important?</summary>
+      <p>
+        A storage tank heats water slowly and stores it, so its peak delivery is limited only by the pipes. A
+        tankless unit must heat every drop as it passes, so its capacity is an energy rate. The physics is
+        fixed: heating a gallon by one degree Fahrenheit takes 8.33 BTU, and one gallon a minute through a 62
+        degree rise therefore needs about 31,000 BTU an hour. A 2.1 gallon a minute shower in winter needs
+        roughly 65,000 BTU an hour, or 19 kW of electricity — which is why whole-house electric tankless units
+        need very large electrical services.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What does this calculator leave out?</summary>
+      <p>
+        Venting and gas line upgrades, electrical panel work, recirculation pumps, water softeners, permit fees,
+        condensate handling, the value of floor space or the risk of a tank leak, and any rebate or tax credit.
+        It assumes the efficiency on the label is achieved in practice, that hot water use and the temperature
+        rise stay constant, and that the energy price rises at the steady rate you enter.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Water: 8.33 lb per gallon; 1 BTU raises 1 lb of water by 1 °F; 1 kWh = 3,412.14 BTU; 1 therm = 100,000 BTU.</li>
+      <li>Peak flow is estimated as 35% of the daily hot water drawn in about ten minutes of running taps — a planning figure, not a measurement.</li>
+      <li>Default use: 60 gallons a day for three people, 58 °F incoming and 120 °F delivered, a 62 °F rise.</li>
+      <li>Default equipment: a $1,600 gas storage tank at 0.64 UEF with a ten-year life, against a $3,200 gas tankless at 0.90 UEF with a twenty-year life.</li>
+      <li>Default prices: $1.20 per therm and $0.17 per kWh, both near recent US residential averages.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, tax, legal, or professional advice. A qualified
+      plumber's sizing calculation is the only reliable way to choose equipment for a particular house.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.4 4.3 5.5 6.7 5.5 9.6a5.5 5.5 0 0 1-11 0C6.5 9.7 8.6 7.3 12 3Z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+        </span>
+        <span class="brand__text">Water Heater Math</span>
+      </p>
+      <p class="muted">Hot water costs, tank against tankless. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Water Heater Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

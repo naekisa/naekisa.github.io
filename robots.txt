@@ -9,3 +9,5 @@ Sitemap: https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/sitemap.x
 Sitemap: https://naekisa.github.io/commute-cost-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/home-backup-power-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/rental-break-even-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/ev-vs-hybrid-tco-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/sitemap.xml

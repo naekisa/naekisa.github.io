@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Car TCO Math</title>
+<meta name="description" content="What the EV vs hybrid vs gas total cost calculator does, how depreciation, energy and upkeep are combined, which defaults it uses, and what it leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/ev-vs-hybrid-tco-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Car TCO Math" />
+<meta property="og:url" content="https://naekisa.github.io/ev-vs-hybrid-tco-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M24 62h52a6 6 0 0 0 6-6V44a6 6 0 0 0-6-6h-9l-8-8H39l-8 8H24a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6Z' fill='%23fff'/%3E%3Ccircle cx='32' cy='62' r='7' fill='%230f766e'/%3E%3Ccircle cx='70' cy='62' r='7' fill='%230f766e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Car TCO Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16M6 15v-3.8l2.2-3.7h7.6l2.2 3.7V15"/><circle cx="7.5" cy="17.6" r="1.5"/><circle cx="16.5" cy="17.6" r="1.5"/></svg>
+      </span>
+      <span class="brand__text">Car TCO Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>The monthly payment is not the cost of a car</h1>
+    <p class="hero__lede">
+      Car TCO Math puts an electric car, a hybrid and a gasoline car on the same mileage and the same years,
+      and adds up what each one actually takes from you: value lost, energy burned, and the bills that arrive
+      whether you drive or not.
+    </p>
+  </section>
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It answers one question — for this many miles a year and this many years, which of the three costs least
+      to own? You enter each car's purchase price, its efficiency (mi/kWh or MPG), its annual insurance,
+      registration and maintenance, and how much of its value it loses a year, plus the electricity and
+      gasoline prices you pay. The calculator returns the total for each car, the cost per year and per mile,
+      the year-by-year cumulative cost, and the annual mileage at which the answer changes.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      Each car's total has three parts, and the arithmetic is printed on the
+      <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Value lost:</strong> price minus price × (1 − annual rate)<sup>years</sup>. A declining balance, not a straight line.</li>
+      <li><strong>Energy:</strong> miles × cost per mile, with each fuel rising at its own annual rate.</li>
+      <li><strong>Upkeep:</strong> insurance, registration and maintenance, flat per year.</li>
+    </ul>
+    <p>
+      Cost per mile is where the two worlds meet: an EV divides its price per kWh by its mi/kWh and grosses that
+      up for charging losses; a hybrid or gas car divides the price per gallon by its MPG. A 3.5 mi/kWh EV at
+      $0.17 and 10% loss is 5.4 cents a mile; a 50 MPG hybrid at $3.40 a gallon is 6.8; a 32 MPG car is 10.6.
+    </p>
+
+    <h2>Why the answer is often not the EV</h2>
+    <p>
+      On the defaults the electric car loses the five-year comparison — not on fuel, where it wins by five cents
+      a mile, but on capital. A $38,000 car depreciating 15% a year gives up $21,139 of value in five years; a
+      $28,000 car at 12% gives up $13,224. The $7,915 difference is more than the $3,365 the EV saves in
+      energy. No realistic electricity price closes a gap that size in five years.
+    </p>
+    <p>
+      That result is sensitive in exactly the places you would expect. A $4,000 lower purchase price, a longer
+      horizon, cheaper electricity, a higher gasoline price, or an EV that holds its value better all move it.
+      The break-even table exists to show how far the mileage would have to go before the EV overtakes — often
+      further than most drivers actually drive.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> sales tax and dealer fees, financing interest, purchase
+      incentives, home charger installation, repairs and tires beyond the flat annual upkeep, and any resale
+      loss from an accident. Each of these can be folded in by adjusting the price or the upkeep figure.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Driving:</strong> 12,000 miles a year for five years, 60,000 miles in total.</li>
+      <li><strong>Prices:</strong> $0.17 per kWh and $3.40 per gallon, near recent US averages.</li>
+      <li><strong>Efficiency:</strong> 3.5 mi/kWh with 10% charging loss, 50 MPG hybrid, 32 MPG gas car.</li>
+      <li><strong>Upkeep:</strong> $1,300, $1,400 and $1,550 a year — insurance, registration and maintenance together.</li>
+      <li><strong>Depreciation:</strong> 15%, 13% and 12% a year, leaving roughly 44%, 50% and 53% of the price after five years.</li>
+    </ul>
+    <p>
+      These are typical numbers, not a recommendation for any model or region. Your own insurance quote, your
+      own electricity rate and a resale valuation for the exact trim are better inputs than any default.
+    </p>
+
+    <h2>One caution about depreciation</h2>
+    <p>
+      A single annual percentage is a blunt instrument. Real cars lose a large share of their value in the
+      first two years and flatten out afterwards, and incentives, facelifts and battery technology can move a
+      whole segment at once. If you have a resale quote for the car at the end of the horizon, adjust the annual
+      percentage until the resale value shown in the results matches that quote; the total will then reflect
+      your market rather than an average.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any manufacturer, dealer, lender or utility, and no company pays for a
+      favourable result. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a conversion, default or formula looks wrong, write with the figure and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16M6 15v-3.8l2.2-3.7h7.6l2.2 3.7V15"/><circle cx="7.5" cy="17.6" r="1.5"/><circle cx="16.5" cy="17.6" r="1.5"/></svg>
+        </span>
+        <span class="brand__text">Car TCO Math</span>
+      </p>
+      <p class="muted">What a car costs to own, not just to buy. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Car TCO Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EV vs. Hybrid vs. Gas 5-Year Total Cost Calculator</title>
+<meta name="description" content="Free calculator comparing five-year total cost of ownership for an electric car, a hybrid and a gas car: price, resale value, electricity, gasoline and upkeep per mile." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/ev-vs-hybrid-tco-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Car TCO Math" />
+<meta property="og:title" content="EV vs. Hybrid vs. Gas 5-Year Total Cost Calculator" />
+<meta property="og:description" content="One mileage, three cars, five years: which one actually costs least to own? Purchase price, resale value, energy and upkeep, compared side by side." />
+<meta property="og:url" content="https://naekisa.github.io/ev-vs-hybrid-tco-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="EV vs. Hybrid vs. Gas — 5-Year Total Cost Calculator" />
+<meta name="twitter:description" content="Depreciation, electricity, gasoline and upkeep over five years, for an EV, a hybrid and a gas car — with the break-even mileage." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M24 62h52a6 6 0 0 0 6-6V44a6 6 0 0 0-6-6h-9l-8-8H39l-8 8H24a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6Z' fill='%23fff'/%3E%3Ccircle cx='32' cy='62' r='7' fill='%230f766e'/%3E%3Ccircle cx='70' cy='62' r='7' fill='%230f766e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/ev-vs-hybrid-tco-calculator/#app",
+      "name": "EV vs. Hybrid vs. Gas 5-Year Total Cost of Ownership Calculator",
+      "url": "https://naekisa.github.io/ev-vs-hybrid-tco-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compare the total cost of ownership of an electric car, a hybrid and a gasoline car over the same mileage and years: depreciation, electricity, gasoline, insurance, registration and maintenance, with the break-even annual mileage.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Purchase price less resale value after the horizon",
+        "Electricity cost per mile including charging losses",
+        "Hybrid and gas fuel cost per mile from MPG",
+        "Insurance, registration and maintenance per year",
+        "Three-car total, per year and per mile",
+        "Year-by-year cumulative cost chart and table",
+        "Break-even annual mileage between the cars"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/ev-vs-hybrid-tco-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an EV cheaper to own than a hybrid or a gas car?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not over five years on purchase price alone, and often not on total cost either. Fuel is the EV's advantage: at 17 cents a kWh and 3.5 miles per kWh it costs about 5.4 cents a mile to run, against 6.8 cents for a 50 MPG hybrid and 10.6 cents for a 32 MPG gas car at $3.40 a gallon. Depreciation is its disadvantage: an EV that loses 15% of its value a year is worth about 44% of its price after five years, so it gives up far more capital than a cheaper gas car that holds 53%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator use depreciation instead of resale value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both are the same number seen from opposite ends. You enter the percentage of value the car loses each year, and the calculator compounds it: a car at 15% a year is worth 85% after one year, 72% after two and 44% after five. If you would rather start from a resale figure from a valuation site, divide it by the price and convert it to an annual rate, or simply adjust the depreciation percentage until the resale value in the results matches the quote you have."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is break-even mileage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the annual mileage at which the EV's total cost equals another car's total cost. Because the EV costs more up front but less per mile, the two totals cross once: below that mileage the cheaper car wins, above it the EV does. If the EV's energy is not cheaper per mile, the lines diverge and there is no break-even at any mileage — the calculator says so instead of printing a large number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I include charging losses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you want the meter reading rather than the battery reading. A car rated at 3.5 miles per kWh delivers that from the battery; charging from a wall connector loses roughly 10% to heat and the car's own electronics, so the same mile costs about 11% more on your electricity bill. Public DC fast charging can lose rather less at the plug but costs far more per kWh, which the electricity rate you enter should reflect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does this calculator leave out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sales tax, registration on the purchase itself, financing interest, insurance differences beyond the annual figure you enter, home charger installation, federal or state purchase incentives, tire and brake wear, and any resale value lost to an accident. It also assumes the price escalation you enter is steady, that the car is sold at the end of the horizon at the depreciated value, and that mileage is spread evenly across the years."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Car TCO Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16M6 15v-3.8l2.2-3.7h7.6l2.2 3.7V15"/><circle cx="7.5" cy="17.6" r="1.5"/><circle cx="16.5" cy="17.6" r="1.5"/></svg>
+      </span>
+      <span class="brand__text">Car TCO Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>EV, hybrid or gas: what five years of owning one actually costs</h1>
+      <p class="hero__lede">
+        The sticker price decides less than it seems. What a car costs you is what it loses in value, what it
+        burns per mile, and what it takes to insure and keep. Enter the same mileage for all three and this
+        calculator puts them on one footing — then shows the mileage at which the answer changes.
+      </p>
+      <ul class="hero__facts">
+        <li>Depreciation, not just price</li>
+        <li>Electricity per mile with charging losses</li>
+        <li>Five-year total, per year and per mile</li>
+        <li>Break-even annual mileage</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>How you drive</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="annualMiles">Miles a year</label>
+              <div class="input-wrap">
+                <input id="annualMiles" name="annualMiles" type="number" inputmode="decimal" min="0" step="500" value="12000" />
+                <span class="unit">mi / yr</span>
+              </div>
+              <p class="hint">The US average is about 12,000 to 13,500 miles a year. Use your own odometer history.</p>
+            </div>
+            <div class="field">
+              <label for="horizonYears">Own it for</label>
+              <div class="input-wrap">
+                <select id="horizonYears" name="horizonYears">
+                  <option value="3">3 years</option>
+                  <option value="5" selected>5 years</option>
+                  <option value="7">7 years</option>
+                  <option value="10">10 years</option>
+                </select>
+              </div>
+              <p class="hint">A longer horizon favours whichever car has the lower cost per mile, because the price gap is spread over more miles.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Fuel and electricity</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="elecRate">Electricity price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="elecRate" name="elecRate" type="number" inputmode="decimal" min="0" step="0.01" value="0.17" />
+                <span class="unit">/ kWh</span>
+              </div>
+              <p class="hint">Your all-in home rate. If you charge mostly in public, enter what you pay there instead.</p>
+            </div>
+            <div class="field">
+              <label for="gasPrice">Gasoline price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="gasPrice" name="gasPrice" type="number" inputmode="decimal" min="0" step="0.10" value="3.40" />
+                <span class="unit">/ gal</span>
+              </div>
+              <p class="hint">Regular unleaded at the pump near you.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="elecEscalation">Electricity price rise</label>
+              <div class="input-wrap">
+                <input id="elecEscalation" name="elecEscalation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.5" />
+                <span class="unit">% a year</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="gasEscalation">Gasoline price rise</label>
+              <div class="input-wrap">
+                <input id="gasEscalation" name="gasEscalation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3" />
+                <span class="unit">% a year</span>
+              </div>
+              <p class="hint">Set both to zero to hold today's prices for the whole horizon.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Electric car</legend>
+
+          <div class="field">
+            <label for="evPrice">Purchase price</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="evPrice" name="evPrice" type="number" inputmode="decimal" min="0" step="500" value="38000" />
+            </div>
+            <p class="hint">The out-the-door price you would pay. Subtract any incentive here if you want it counted as a discount.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="evEfficiency">Efficiency</label>
+              <div class="input-wrap">
+                <input id="evEfficiency" name="evEfficiency" type="number" inputmode="decimal" min="0" step="0.1" value="3.5" />
+                <span class="unit">mi / kWh</span>
+              </div>
+              <p class="hint">3.5 is a typical efficient sedan or small SUV; 2.5 is a large, fast or cold-weather figure.</p>
+            </div>
+            <div class="field">
+              <label for="evLoss">Charging loss</label>
+              <div class="input-wrap">
+                <input id="evLoss" name="evLoss" type="number" inputmode="decimal" min="0" max="100" step="1" value="10" />
+                <span class="unit">%</span>
+              </div>
+              <p class="hint">Energy lost between the meter and the battery. About 10% on a home wall connector.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="evOwnership">Insurance, registration, maintenance</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="evOwnership" name="evOwnership" type="number" inputmode="decimal" min="0" step="50" value="1300" />
+                <span class="unit">/ yr</span>
+              </div>
+              <p class="hint">All three combined, before fuel. EV maintenance is low; insurance is often higher.</p>
+            </div>
+            <div class="field">
+              <label for="evDepreciation">Value lost a year</label>
+              <div class="input-wrap">
+                <input id="evDepreciation" name="evDepreciation" type="number" inputmode="decimal" min="0" max="50" step="1" value="15" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">15% a year leaves about 44% of the price after five years. The resale value appears in the results.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Hybrid</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hyPrice">Purchase price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="hyPrice" name="hyPrice" type="number" inputmode="decimal" min="0" step="500" value="33000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="hyMpg">Fuel economy</label>
+              <div class="input-wrap">
+                <input id="hyMpg" name="hyMpg" type="number" inputmode="decimal" min="0" step="1" value="50" />
+                <span class="unit">MPG</span>
+              </div>
+              <p class="hint">The combined EPA figure on the window sticker.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hyOwnership">Insurance, registration, maintenance</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="hyOwnership" name="hyOwnership" type="number" inputmode="decimal" min="0" step="50" value="1400" />
+                <span class="unit">/ yr</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="hyDepreciation">Value lost a year</label>
+              <div class="input-wrap">
+                <input id="hyDepreciation" name="hyDepreciation" type="number" inputmode="decimal" min="0" max="50" step="1" value="13" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">13% a year leaves about 50% after five years.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Gas car</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="gaPrice">Purchase price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="gaPrice" name="gaPrice" type="number" inputmode="decimal" min="0" step="500" value="28000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="gaMpg">Fuel economy</label>
+              <div class="input-wrap">
+                <input id="gaMpg" name="gaMpg" type="number" inputmode="decimal" min="0" step="1" value="32" />
+                <span class="unit">MPG</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="gaOwnership">Insurance, registration, maintenance</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="gaOwnership" name="gaOwnership" type="number" inputmode="decimal" min="0" step="50" value="1550" />
+                <span class="unit">/ yr</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="gaDepreciation">Value lost a year</label>
+              <div class="input-wrap">
+                <input id="gaDepreciation" name="gaDepreciation" type="number" inputmode="decimal" min="0" max="50" step="1" value="12" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">12% a year leaves about 53% after five years.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Display</legend>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Cheapest to own</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the three cars to compare five years of driving.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Electric car, total</span>
+            <span class="kpi__value" id="statEvTotal">—</span>
+            <span class="kpi__sub" id="statEvTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Hybrid, total</span>
+            <span class="kpi__value" id="statHyTotal">—</span>
+            <span class="kpi__sub" id="statHyTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Gas car, total</span>
+            <span class="kpi__value" id="statGasTotal">—</span>
+            <span class="kpi__sub" id="statGasTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cheapest</span>
+            <span class="kpi__value" id="statBest">—</span>
+            <span class="kpi__sub" id="statBestSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cost per mile, cheapest</span>
+            <span class="kpi__value" id="statPerMile">—</span>
+            <span class="kpi__sub" id="statPerMileSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Break-even mileage, EV vs gas</span>
+            <span class="kpi__value" id="statBreakeven">—</span>
+            <span class="kpi__sub" id="statBreakevenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Fuel a year — EV / hybrid / gas</span>
+            <span class="kpi__value" id="statEnergy">—</span>
+            <span class="kpi__sub" id="statEnergySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">EV resale value at the end</span>
+            <span class="kpi__value" id="statResale">—</span>
+            <span class="kpi__sub" id="statResaleSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">What each car costs over the horizon</p>
+        <div class="opts-wrap" role="region" aria-label="Three-car cost comparison" tabindex="0">
+        <table class="opts opts--tco" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Car</th>
+              <th scope="col">Loses in value</th>
+              <th scope="col">Fuel / energy</th>
+              <th scope="col">Upkeep / yr</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Electric</th><td>—</td><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Driving</dt><dd id="detailDriving">—</dd></div>
+          <div><dt>Prices used</dt><dd id="detailPrices">—</dd></div>
+          <div><dt>Energy per mile</dt><dd id="detailCostPerMile">—</dd></div>
+          <div><dt>Resale at the end</dt><dd id="detailResale">—</dd></div>
+          <div><dt>Price and upkeep only</dt><dd id="detailFixed">—</dd></div>
+          <div><dt>Totals</dt><dd id="detailTotals">—</dd></div>
+        </dl>
+
+        <p class="payback" id="breakEvenNote" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, tax, legal, or professional advice. Excludes
+          sales tax, financing, incentives and charger installation — see
+          <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Total cost incurred, year by year</h2>
+    <p class="section__lede">
+      Each line is what you have spent or lost so far if you sold the car at the end of that year: value lost to
+      that point, plus fuel to that point, plus upkeep. The line that ends lowest owns the cheapest car over
+      the horizon.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--ev" aria-hidden="true"></span>Electric</li>
+        <li class="legend__item"><span class="legend__key legend__key--hybrid" aria-hidden="true"></span>Hybrid</li>
+        <li class="legend__item"><span class="legend__key legend__key--gas" aria-hidden="true"></span>Gas</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="break-even" aria-labelledby="be-title">
+    <h2 id="be-title">Where the answer flips: total cost by annual mileage</h2>
+    <p class="section__lede">
+      The EV costs more to buy and less to run. Below a certain mileage the cheap car wins; above it the EV
+      does. This table repriced all three cars at each mileage, holding everything else fixed.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Total cost at each annual mileage" tabindex="0">
+        <table class="opts opts--mileage" id="mileageTable">
+          <thead>
+            <tr>
+              <th scope="col">Miles a year</th>
+              <th scope="col">Electric</th>
+              <th scope="col">Hybrid</th>
+              <th scope="col">Gas</th>
+            </tr>
+          </thead>
+          <tbody id="mileageBody">
+            <tr><th scope="row">12,000</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="mileageNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      All three cars drive the same miles in the same years and are sold at the end. What differs is what each
+      one costs to buy, what it is worth when you sell, what it burns per mile, and what it takes to keep.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Value lost</p>
+        <p class="formula__math">price − price × (1 − rate)<sup>years</sup></p>
+        <p class="formula__alt">A declining balance: 15% a year leaves 85% after one year, 44% after five.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Electric cost per mile</p>
+        <p class="formula__math">(1 ÷ mi/kWh) ÷ (1 − charging loss) × $/kWh</p>
+        <p class="formula__alt">3.5 mi/kWh at 10% loss and $0.17 a kWh is 5.4 cents a mile.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Gas cost per mile</p>
+        <p class="formula__math">$ per gallon ÷ MPG</p>
+        <p class="formula__alt">$3.40 a gallon at 32 MPG is 10.6 cents a mile; at 50 MPG, 6.8 cents.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Energy over the horizon</p>
+        <p class="formula__math">miles a year × cost per mile × Σ(1 + price rise)<sup>year−1</sup></p>
+        <p class="formula__alt">Each fuel rises at its own rate: electricity and gasoline are not one price.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Total</p>
+        <p class="formula__math">value lost + energy + upkeep per year × years</p>
+        <p class="formula__alt">No financing, no tax, no incentive — those you can add by adjusting the price.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Break-even mileage</p>
+        <p class="formula__math">(EV fixed − other fixed) ÷ (other cost per mile − EV cost per mile)</p>
+        <p class="formula__alt">Both totals are straight lines in mileage, so they cross once — or never.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      Three cars, 12,000 miles a year, five years, 60,000 miles in total. The electric car costs $38,000 and
+      loses 15% of its value a year, so it is worth about <strong>$16,861</strong> at the end: $21,139 of value
+      gone. Electricity at 3.5 mi/kWh with a 10% charging loss is 5.4 cents a mile, about
+      <strong>$648</strong> in the first year. Upkeep at $1,300 a year adds $6,500. Total:
+      <strong>$31,043</strong>.
+    </p>
+    <p>
+      The hybrid costs $33,000, loses 13% a year, and is worth about $16,448 after five years, so $16,552 of
+      value gone. At 50 MPG and $3.40 a gallon it burns 6.8 cents a mile, $816 in year one. With $7,000 of
+      upkeep its total is <strong>$27,884</strong>.
+    </p>
+    <p>
+      The gas car costs $28,000, holds its value best at 12% a year lost — $14,776 left, $13,224 gone — but
+      burns 10.6 cents a mile, $1,275 in the first year. Total with $7,750 of upkeep:
+      <strong>$27,743</strong>. It is the cheapest of the three, by just <strong>$142</strong> over the hybrid.
+    </p>
+    <p>
+      That margin is thin enough that one different number moves it: at 15,000 miles a year the hybrid wins by
+      $470, and the EV would need about <strong>23,770 miles a year</strong> — nearly double the US average —
+      to catch the gas car. The EV's problem is not fuel, where it wins by 5 cents a mile; it is that a $38,000
+      car losing 15% a year sheds more capital than a $28,000 car losing 12%.
+    </p>
+
+    <h3>Why depreciation decides more than fuel</h3>
+    <p>
+      Over 60,000 miles the EV saves about $3,365 in energy against the gas car and $1,100 against the hybrid.
+      It gives up $7,915 more in value than the gas car. No realistic electricity price closes a gap that size
+      in five years; a lower depreciation rate, a lower purchase price, or a longer horizon does. That is why
+      the two inputs worth the most care here are the price you actually pay and the resale value you actually
+      expect — not the cents per kWh.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Sales tax, title and dealer fees, which scale with the purchase price and so favour the cheaper car further.</li>
+      <li>Financing interest and lease terms — this compares buying for cash.</li>
+      <li>Purchase incentives such as a federal clean-vehicle credit; subtract them from the price if they apply to you.</li>
+      <li>Home charger installation, which is a real one-off cost for many EV buyers.</li>
+      <li>Tires, brakes and repairs beyond the flat annual upkeep figure, and any insurance difference by driver.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is an EV cheaper to own than a hybrid or a gas car?</summary>
+      <p>
+        Usually not over five years on purchase price alone, and often not on total cost either. Fuel is the
+        EV's advantage: at 17 cents a kWh and 3.5 miles per kWh it costs about 5.4 cents a mile to run, against
+        6.8 cents for a 50 MPG hybrid and 10.6 cents for a 32 MPG gas car at $3.40 a gallon. Depreciation is its
+        disadvantage: an EV that loses 15% of its value a year is worth about 44% of its price after five years,
+        so it gives up far more capital than a cheaper gas car that holds 53%.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does the calculator use depreciation instead of resale value?</summary>
+      <p>
+        Both are the same number seen from opposite ends. You enter the percentage of value the car loses each
+        year, and the calculator compounds it: a car at 15% a year is worth 85% after one year, 72% after two
+        and 44% after five. If you would rather start from a resale figure from a valuation site, divide it by
+        the price and convert it to an annual rate, or simply adjust the depreciation percentage until the
+        resale value in the results matches the quote you have.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is break-even mileage?</summary>
+      <p>
+        It is the annual mileage at which the EV's total cost equals another car's total cost. Because the EV
+        costs more up front but less per mile, the two totals cross once: below that mileage the cheaper car
+        wins, above it the EV does. If the EV's energy is not cheaper per mile, the lines diverge and there is
+        no break-even at any mileage — the calculator says so instead of printing a large number.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Should I include charging losses?</summary>
+      <p>
+        Yes, if you want the meter reading rather than the battery reading. A car rated at 3.5 miles per kWh
+        delivers that from the battery; charging from a wall connector loses roughly 10% to heat and the car's
+        own electronics, so the same mile costs about 11% more on your electricity bill. Public DC fast
+        charging can lose rather less at the plug but costs far more per kWh, which the electricity rate you
+        enter should reflect.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What does this calculator leave out?</summary>
+      <p>
+        Sales tax, registration on the purchase itself, financing interest, insurance differences beyond the
+        annual figure you enter, home charger installation, federal or state purchase incentives, tire and
+        brake wear, and any resale value lost to an accident. It also assumes the price escalation you enter is
+        steady, that the car is sold at the end of the horizon at the depreciated value, and that mileage is
+        spread evenly across the years.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Default prices: $0.17 per kWh and $3.40 per gallon, both near recent US residential averages.</li>
+      <li>Default efficiencies: 3.5 mi/kWh for an efficient EV, 50 MPG for a hybrid, 32 MPG for a compact gas car.</li>
+      <li>Charging loss of 10% is typical for a Level 2 home wall connector, measured at the meter.</li>
+      <li>Depreciation of 12% to 15% a year is a declining-balance approximation; five-year resale is more sensitive to model, condition and market than to fuel type.</li>
+      <li>Upkeep bundles insurance, registration and scheduled maintenance, and excludes repairs and tires.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, tax, legal, or professional advice. This site is not
+      affiliated with any manufacturer, dealer or lender, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16M6 15v-3.8l2.2-3.7h7.6l2.2 3.7V15"/><circle cx="7.5" cy="17.6" r="1.5"/><circle cx="16.5" cy="17.6" r="1.5"/></svg>
+        </span>
+        <span class="brand__text">Car TCO Math</span>
+      </p>
+      <p class="muted">What a car costs to own, not just to buy. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Car TCO Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
