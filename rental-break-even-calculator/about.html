@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Rental Math</title>
+<meta name="description" content="What the short-term rental break-even calculator does, how contribution, break-even occupancy and the long-term comparison are worked out, and what it leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/rental-break-even-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Rental Math" />
+<meta property="og:url" content="https://naekisa.github.io/rental-break-even-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M20 48l30-22 30 22' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M27 46v30h46V46' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M43 76V58h14v18' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Rental Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+      </span>
+      <span class="brand__text">Rental Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A rental is a business with one product: the night</h1>
+    <p class="hero__lede">
+      Rental Math exists because the question people ask — "will it cover the mortgage?" — has a sharper
+      answer: at what occupancy, and how much is left above it. This calculator turns a property's costs
+      into those two numbers and puts the long-term alternative beside them.
+    </p>
+  </section>
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It answers one question: how many occupied nights a month does this property need to cover its
+      costs, and what does it earn above that? You enter the fixed costs, the nightly rate, the fees, the
+      cleaning and the nights available. The calculator returns the contribution per night, the break-even
+      nights and occupancy, the net income at any occupancy you choose, a scenario table and the annual
+      comparison with a long-term tenant.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The five formulas are printed on the <a href="index.html#how-it-works">main page</a>. In short: the
+      nightly rate loses the platform and processing fees and the per-night costs; the cleaning fee loses
+      the fees and the cleaner and is spread over the average stay; the two together are the contribution;
+      fixed costs divided by the contribution gives the break-even nights, and dividing by the nights
+      available gives the break-even occupancy.
+    </p>
+    <p>
+      The cleaning treatment is the part most quick calculators get wrong. A cleaning fee is not income:
+      it is a pass-through unless the guest pays more than the cleaner charges. Treating it as revenue
+      makes every booking look better than it is, and it hides the cost of short stays, which multiply
+      turnovers.
+    </p>
+
+    <h2>Defaults and why they are what they are</h2>
+    <ul>
+      <li><strong>Owner costs:</strong> $1,450 of mortgage, $280 of tax, $210 of insurance — a modest one-bedroom in a mid-size US market.</li>
+      <li><strong>Operations:</strong> $240 utilities, $85 software, $110 supplies, which a short-term let carries and a long-term tenant usually does not.</li>
+      <li><strong>Rate and stay:</strong> $165 a night and 3 nights, a common one-bedroom profile.</li>
+      <li><strong>Cleaning:</strong> $90 charged against $90 paid, so the fee contributes nothing — the honest baseline.</li>
+      <li><strong>Fees:</strong> 3% host service fee plus 3% processing. Use 15% if your listing uses host-only pricing.</li>
+      <li><strong>Occupancy:</strong> 65% of 30 nights, with break-even landing near 54% — deliberately close, so the verdict means something.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> income tax, depreciation, lodging taxes collected
+      from guests, furnishing and its replacement cycle, the cost of your own time, and every permit or
+      zoning rule that decides whether short-term letting is allowed at all.
+    </div>
+
+    <h2>On the honesty of the comparison</h2>
+    <p>
+      A short-term rental can beat a long-term tenant on paper and lose on time. Every turnover is a
+      message, a clean, an inspection and a risk — a guest who damages something, a night that does not
+      book, a season that is quiet. None of that is in the arithmetic, and it is the reason a small paper
+      advantage is usually not worth taking.
+    </p>
+    <p>
+      The model is also a steady month: it repeats the occupancy you enter twelve times. Real short-term
+      letting is seasonal, so check the annual total against your own calendar rather than a listing
+      platform's advertised average for your area.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any listing platform, property manager or lender. No company pays
+      for a favourable result. Advertising funds the hosting; ads are labelled and kept out of the
+      calculator itself.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula disagrees with a source you trust, or a default looks wrong for your market, write with
+      the figure and the source. The content of this calculator was checked in November 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+        </span>
+        <span class="brand__text">Rental Math</span>
+      </p>
+      <p class="muted">Independent calculators for what a rental really earns. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Rental Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

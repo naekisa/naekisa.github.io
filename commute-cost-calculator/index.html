@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Commute vs. Remote Work Cost &amp; Time Calculator</title>
+<meta name="description" content="Free calculator for the real cost of commuting: fuel, wear, parking and tolls per year, plus the hours lost — and what each work-from-home day saves you." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/commute-cost-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Commute Math" />
+<meta property="og:title" content="Commute vs. Remote Work Cost &amp; Time Calculator" />
+<meta property="og:description" content="What does driving to work cost you in a year, and what is each work-from-home day worth? Enter your commute and see the money and the hours." />
+<meta property="og:url" content="https://naekisa.github.io/commute-cost-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Commute vs. Remote Work Cost &amp; Time Calculator" />
+<meta name="twitter:description" content="Fuel, wear, parking, tolls and hours: what your commute costs a year, and what remote days give back." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M22 30h56v34H22z' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M16 72h68' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/commute-cost-calculator/#app",
+      "name": "Commute vs. Remote Work Cost & Time Calculator",
+      "url": "https://naekisa.github.io/commute-cost-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Work out what a commute costs over a working year — fuel, wear, parking, tolls and the hours spent travelling — and what each work-from-home day saves in money and time.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Annual fuel, wear, parking and tolls for a real commute",
+        "Hours spent commuting, and the cost of one commute day",
+        "Money and hours saved per work-from-home day",
+        "Home-office running cost per remote day, to keep the comparison honest",
+        "Annual cost for 0 to 7 remote days a week",
+        "Optional hourly value of the travelling time"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/commute-cost-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does commuting really cost per year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a typical US driver, the drive itself is the smaller half. A 25-mile round trip, five days a week for 48 weeks, is 6,000 miles a year: at 26 mpg and $3.35 a gallon that is about $773 of fuel, plus roughly $600 of extra wear at 10 cents a mile, plus parking and tolls if you pay them. The same commute also eats around 200 hours. Enter your own numbers above — parking and tolls often dwarf the fuel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is one work-from-home day worth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Take the cost of one commute day — round-trip fuel plus wear, parking and tolls — and subtract what the day costs you at home, such as extra heating, cooling, electricity or coffee. On a 25-mile round trip that is usually $10 to $25 a day before parking, and parking in a city can double it. The calculator does this per remote day and per year for your schedule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I count the value of my time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you want to compare the two days as a whole. Time is not money unless you would have earned or enjoyed something with it, and the hourly figure is your own judgement. The calculator keeps the cash numbers separate from the time numbers, and shows the second line only at the hourly value you enter; set it to zero to ignore time completely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this include insurance and depreciation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not separately. Insurance is usually charged the same whether you drive to work or not, so it does not change with remote days. Depreciation from extra mileage is covered by the wear cost per mile you enter — the IRS-style 10 to 20 cents a mile figure covers tyres, maintenance and the extra depreciation of a longer odometer. Raise it if you drive a vehicle whose resale value falls quickly with mileage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about public transport or a carpool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter the fare as parking, or as a per-day cost in the tolls field, and set fuel economy's cost to zero by putting the fuel price at zero. The calculator does not care how the money is spent, only that it is spent per commute day — so a $9 train fare with a $4 bus connection is 13 dollars in the per-day fields, and the time you spend on the train still counts as travelling time."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Commute Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg>
+      </span>
+      <span class="brand__text">Commute Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>What your commute costs a year — and what every remote day gives back</h1>
+      <p class="hero__lede">
+        The drive to work is paid in two currencies: cash at the pump and the lot, and hours you never get
+        back. This calculator prices your actual commute over a working year, then shows what happens to
+        both when some of those days happen at home — including the small costs of working from home.
+      </p>
+      <ul class="hero__facts">
+        <li>USD or your currency</li>
+        <li>Miles or kilometres</li>
+        <li>Parking and tolls included</li>
+        <li>Hours, not just money</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your commute</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The drive</legend>
+
+          <div class="field">
+            <label for="oneWay">Distance one way</label>
+            <div class="input-wrap input-wrap--dual">
+              <input id="oneWay" name="oneWay" type="number" inputmode="decimal" min="0" step="1" value="12" />
+              <select id="distanceUnit" aria-label="Distance unit">
+                <option value="mi" selected>miles</option>
+                <option value="km">kilometres</option>
+              </select>
+            </div>
+            <p class="hint">Door to door, not the map's fastest route. The round trip is counted for you.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="daysPerWeek">Days in the office</label>
+              <div class="input-wrap">
+                <select id="daysPerWeek" name="daysPerWeek">
+                  <option value="3">3 days a week</option>
+                  <option value="4">4 days a week</option>
+                  <option value="5" selected>5 days a week</option>
+                  <option value="6">6 days a week</option>
+                  <option value="7">7 days a week</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="remoteDays">Of those, from home</label>
+              <div class="input-wrap">
+                <select id="remoteDays" name="remoteDays">
+                  <option value="0">None</option>
+                  <option value="1">1 day</option>
+                  <option value="2" selected>2 days</option>
+                  <option value="3">3 days</option>
+                  <option value="4">4 days</option>
+                  <option value="5">5 days</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="weeksPerYear">Weeks worked a year</label>
+              <div class="input-wrap">
+                <input id="weeksPerYear" name="weeksPerYear" type="number" inputmode="decimal" min="1" max="52" step="1" value="48" />
+                <span class="unit">weeks</span>
+              </div>
+              <p class="hint">52 minus holidays and leave. 48 is common with about four weeks off.</p>
+            </div>
+            <div class="field">
+              <label for="minutesEachWay">Travel time one way</label>
+              <div class="input-wrap">
+                <input id="minutesEachWay" name="minutesEachWay" type="number" inputmode="decimal" min="0" step="5" value="25" />
+                <span class="unit">min</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>What the drive costs</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mpg">Fuel economy</label>
+              <div class="input-wrap">
+                <input id="mpg" name="mpg" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="26" />
+                <span class="unit">mi / US gal</span>
+              </div>
+              <p class="hint">Use your real average, including winter and traffic. An EV? See the EV calculator instead.</p>
+            </div>
+            <div class="field">
+              <label for="fuelPrice">Fuel price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="fuelPrice" name="fuelPrice" type="number" inputmode="decimal" min="0" step="0.01" value="3.35" />
+                <span class="unit">/ US gal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wearPerDistance">Wear and extra depreciation</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="wearPerDistance" name="wearPerDistance" type="number" inputmode="decimal" min="0" step="0.01" value="0.10" />
+              <span class="unit" id="wearUnit">/ mi</span>
+            </div>
+            <p class="hint">Tyres, servicing and the value the extra miles take off the car. 10–20 cents a mile is the usual range.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="parkingPerDay">Parking per day</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="parkingPerDay" name="parkingPerDay" type="number" inputmode="decimal" min="0" step="0.5" value="8" />
+              </div>
+              <p class="hint">Downtown lots run $15–$30 a day; a free lot is 0.</p>
+            </div>
+            <div class="field">
+              <label for="tollsPerDay">Tolls per day</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="tollsPerDay" name="tollsPerDay" type="number" inputmode="decimal" min="0" step="0.25" value="2.25" />
+              </div>
+              <p class="hint">Round-trip total, or a train fare if you take transit.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <details class="more" open>
+          <summary>Working from home</summary>
+          <div class="more__body">
+            <div class="field-row">
+              <div class="field">
+                <label for="homeOfficePerDay">Cost of a day at home</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="homeOfficePerDay" name="homeOfficePerDay" type="number" inputmode="decimal" min="0" step="0.25" value="2.50" />
+                  <span class="unit">/ day</span>
+                </div>
+                <p class="hint">Extra heating, cooling, electricity, coffee, lunch. Often $2–$6.</p>
+              </div>
+              <div class="field">
+                <label for="timeValuePerHour">Your hour is worth</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="timeValuePerHour" name="timeValuePerHour" type="number" inputmode="decimal" min="0" step="1" value="28" />
+                  <span class="unit">/ hour</span>
+                </div>
+                <p class="hint">Optional. Set 0 to leave travelling time unpriced.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <fieldset class="fieldset">
+          <legend>Display</legend>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+            <p class="hint">Only changes how amounts are displayed; your inputs stay the same.</p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Annual commute cost</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter your commute to see what it costs.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Your schedule — cash a year</span>
+            <span class="kpi__value" id="statNow">—</span>
+            <span class="kpi__sub" id="statNowSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">In the office every day</span>
+            <span class="kpi__value" id="statEveryDay">—</span>
+            <span class="kpi__sub" id="statEveryDaySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Saved by remote days</span>
+            <span class="kpi__value" id="statSaved">—</span>
+            <span class="kpi__sub" id="statSavedSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Hours not commuting</span>
+            <span class="kpi__value" id="statHours">—</span>
+            <span class="kpi__sub" id="statHoursSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">One commute day</span>
+            <span class="kpi__value" id="statPerDay">—</span>
+            <span class="kpi__sub" id="statPerDaySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Saved per hour not driven</span>
+            <span class="kpi__value" id="statHourly">—</span>
+            <span class="kpi__sub" id="statHourlySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Distance not driven</span>
+            <span class="kpi__value" id="statMiles">—</span>
+            <span class="kpi__sub" id="statMilesSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Fully remote would save</span>
+            <span class="kpi__value" id="statFullyRemote">—</span>
+            <span class="kpi__sub" id="statFullyRemoteSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Three ways to run the same working year — cash includes the home-office cost</p>
+        <div class="opts-wrap" role="region" aria-label="Comparison table" tabindex="0">
+        <table class="opts opts--commute" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Schedule</th>
+              <th scope="col">Commute days</th>
+              <th scope="col">Distance</th>
+              <th scope="col">Cash a year</th>
+              <th scope="col">Hours</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Commute every day</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Fuel for the year</dt><dd id="detailFuel">—</dd></div>
+          <div><dt>Wear on the car</dt><dd id="detailWear">—</dd></div>
+          <div><dt>Parking and tolls</dt><dd id="detailParking">—</dd></div>
+          <div><dt>Working from home</dt><dd id="detailHome">—</dd></div>
+          <div><dt>Time in the car</dt><dd id="detailHours">—</dd></div>
+          <div><dt>That time, priced</dt><dd id="detailTimeValue">—</dd></div>
+          <div><dt>Every working day in the office</dt><dd id="detailEveryDay">—</dd></div>
+          <div><dt>Your schedule, time included</dt><dd id="detailWithTime">—</dd></div>
+        </dl>
+
+        <p class="disclaimer">
+          Estimate / Educational purposes only. Excludes insurance, parking fines, tickets and any
+          employer rules on remote work. Not financial advice — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">A year's cost at 0 to 7 remote days a week</h2>
+    <p class="section__lede">
+      The cash line falls as remote days replace the drive, then flattens or turns up when the cost of
+      working from home is higher than the drive it replaces. The upper line is the same year with the
+      travelling time priced at your hourly value.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--alt" aria-hidden="true"></span>Cash only</li>
+        <li class="legend__item"><span class="legend__key legend__key--main" aria-hidden="true"></span>Cash + value of time</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the numbers are built</h2>
+    <p>
+      Everything here is arithmetic on numbers you supply. The calculator does not know your tax
+      situation, your employer's policy or how much you like the drive; it only turns a weekly routine
+      into a yearly total, twice — once for the schedule you have and once for the one you would have
+      without remote days.
+    </p>
+
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Commute days</p>
+        <p class="formula__math">(days in the office − remote days) × weeks worked</p>
+        <p class="formula__alt">A 5-day week with 2 remote days over 48 weeks is 144 actual commute days, not 240.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Distance</p>
+        <p class="formula__math">one-way distance × 2 × commute days</p>
+        <p class="formula__alt">The round trip, every day you actually go in.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Fuel</p>
+        <p class="formula__math">miles ÷ mpg × price per gallon</p>
+        <p class="formula__alt">Distances entered in kilometres are converted at 1.609344 km per mile first.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cash</p>
+        <p class="formula__math">fuel + wear + parking + tolls + home-office cost</p>
+        <p class="formula__alt">Home-office cost is charged on remote days only, at your per-day figure.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Time</p>
+        <p class="formula__math">travel minutes × 2 × commute days ÷ 60</p>
+        <p class="formula__alt">Multiply by your hourly value if you want a single number that includes time.</p>
+      </div>
+    </div>
+
+    <h3>A worked example</h3>
+    <p>
+      A 12-mile one-way drive, 5 days a week, 48 weeks a year, 25 minutes each way, 26 mpg at $3.35 a
+      gallon, 10 cents a mile of wear, $8 of parking and $2.25 of tolls, with two days a week at home
+      costing $2.50 a day.
+    </p>
+    <ul class="plain-list">
+      <li><strong>Every day in the office:</strong> 240 commute days, 5,760 miles, about $742 of fuel and $576 of wear, plus $1,920 of parking and $540 of tolls — $3,778 a year and 200 hours.</li>
+      <li><strong>Two days at home:</strong> 144 commute days, the same per-day costs on fewer days, and $240 of home-office cost — about $2,507 a year. Roughly $1,271 and 80 hours are given back.</li>
+      <li><strong>What one remote day is worth:</strong> about $13 in cash, or $37 once an hour of it is priced at $28 — and parking is the largest single reason the difference is that big.</li>
+    </ul>
+
+    <h3>Why the answer is often surprising</h3>
+    <p>
+      Fuel is the number people notice and the smallest of the four. Parking is usually the largest, then
+      wear, then tolls, and fuel last — for a 12-mile commute the fuel is under $4 a day while parking is
+      $8. That is also why the savings from remote days are sensitive to parking much more than to the
+      price at the pump.
+    </p>
+    <p>
+      One honest limitation: this is a steady-state model. It assumes the same distance, price and
+      schedule every week. A winter that costs more to heat at home, a month of client visits, or a car
+      that gets 26 mpg in summer and 22 in January will all move the real total. Use your annual average
+      where you can.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Insurance, registration and the fixed part of depreciation — they do not change with remote days.</li>
+      <li>Parking fines, tickets, accidents and repairs beyond the wear rate you enter.</li>
+      <li>Childcare, dog-walking or meal costs that some households save or spend when working from home.</li>
+      <li>The employer's side of the decision: desk policy, tax treatment of a home office, and any contractual rules.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>How much does commuting really cost per year?</summary>
+      <p>
+        For a typical US driver the drive is the smaller half. A 25-mile round trip, five days a week for
+        48 weeks, is 6,000 miles: about $773 of fuel at 26 mpg and $3.35 a gallon, plus roughly $600 of
+        extra wear at 10 cents a mile, plus parking and tolls where you pay them — and about 200 hours.
+        Parking and tolls frequently double the total in a city.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is one work-from-home day worth?</summary>
+      <p>
+        The cost of one commute day — round-trip fuel, wear, parking and tolls — minus what the day costs
+        at home. That is usually $10 to $25 before parking and can be $40 or more with a downtown space.
+        The calculator reports it per remote day and per year, using your own home-office figure so the
+        comparison is not flattered.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Should I count the value of my time?</summary>
+      <p>
+        Only if you want the two days compared as a whole. Time is not money unless you would have earned
+        or enjoyed something with it, and the hourly figure is your own judgement. The cash numbers stay
+        separate, the time line appears only at the value you enter, and setting it to zero removes it.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does this include insurance and depreciation?</summary>
+      <p>
+        Not separately. Insurance is normally priced per year, not per mile, so it does not move with
+        remote days. Depreciation from extra mileage is inside the wear figure — 10 to 20 cents a mile
+        covers tyres, servicing and the value a longer odometer takes off the car. Raise it for a vehicle
+        whose resale value falls steeply with mileage.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What about public transport or a carpool?</summary>
+      <p>
+        Put the fare in the parking or tolls field per day and set the fuel price to zero, and the model
+        treats it exactly like a drive: a cost per commute day plus the time. Splitting a carpool means
+        halving the fuel, wear and parking entries for the days you drive and zeroing them for the days
+        you ride.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Fuel economy is per US gallon (3.785 litres); distances in kilometres are converted at 1.609344 km per mile.</li>
+      <li>Wear and depreciation per mile is the 10–20 cent range commonly used for US vehicle running costs; the default is 10 cents.</li>
+      <li>Parking $8 and tolls $2.25 a day are typical mid-size US city figures; a free lot and no tolls are equally valid inputs.</li>
+      <li>Home-office cost per day is an estimate of the extra heating, cooling and electricity a day at home adds — it is not a tax or expense-claim figure.</li>
+      <li>Weeks worked defaults to 48, which is 52 weeks less about four weeks of holidays and leave.</li>
+    </ul>
+    <p class="muted">
+      This site is for general information and is not financial, tax or employment advice. Whether you may
+      work remotely is a matter for your employer and your contract, not for a calculator.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg>
+        </span>
+        <span class="brand__text">Commute Math</span>
+      </p>
+      <p class="muted">Independent calculators for the real cost of getting to work. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Commute Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

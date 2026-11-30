@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Airbnb Break-Even Occupancy Calculator — Short-Term Rental</title>
+<meta name="description" content="Free calculator for short-term rental break-even: the nights and occupancy you need to cover fixed costs, the net income at any occupancy, and how it compares with a long-term let." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/rental-break-even-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Rental Math" />
+<meta property="og:title" content="Airbnb Break-Even Occupancy Calculator" />
+<meta property="og:description" content="How many nights a month must you rent to cover the mortgage, the cleaning and the platform fee? Enter your numbers and see the break-even and the profit above it." />
+<meta property="og:url" content="https://naekisa.github.io/rental-break-even-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Short-Term Rental Break-Even Calculator" />
+<meta name="twitter:description" content="Break-even nights, break-even occupancy and monthly net at any occupancy — plus the comparison with a long-term tenant." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M20 48l30-22 30 22' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M27 46v30h46V46' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M43 76V58h14v18' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/rental-break-even-calculator/#app",
+      "name": "Short-Term Rental Break-Even Occupancy Calculator",
+      "url": "https://naekisa.github.io/rental-break-even-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Work out the nights and occupancy a short-term rental needs to cover its fixed costs, the net income at any occupancy, and how that compares with letting the same property long-term.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Contribution per occupied night after platform and processing fees",
+        "Cleaning fee against cleaning cost, spread over the average stay",
+        "Break-even nights and break-even occupancy",
+        "Monthly net income at 0% to 100% occupancy",
+        "Scenario table at 40% to 80% occupancy",
+        "Comparison with a long-term let"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/rental-break-even-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What occupancy does a short-term rental need to break even?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the monthly fixed costs — mortgage, tax, insurance, utilities and hosting costs — by what one occupied night contributes after fees and per-night costs. With $2,375 of fixed costs and $145 of contribution per night, break-even is about 16 nights, or 54% of a 30-night month. Cleaning fees rarely change that much unless the cleaning fee exceeds the cleaning cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I count the cleaning fee as income?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only the difference between the fee and what the cleaning actually costs you. If a guest pays $90 and the cleaner charges $90, the fee is a pass-through and contributes nothing. Put both figures in and the calculator spreads the difference over the average length of stay, so a 7-night booking carries a smaller cleaning weight per night than a 2-night one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which platform fees should I enter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The host-side fee the platform charges you, plus payment processing. Airbnb's split-fee host service fee is typically 3% and its host-only simplified pricing takes around 15%, and both are on top of any guest fee. Card processing adds about 3%. Enter the combination that matches the way your listing is set up, because a 15% fee instead of 3% removes roughly 12 dollars from every 100 dollars of bookings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a short-term rental better than a long-term tenant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the gap between nightly revenue and the rent a long-term tenant would pay, minus the extra work: utilities, supplies, cleaning coordination, platform fees and the risk of a bad month. The calculator compares the two as an annual net after the owner costs, assuming a long-term tenant pays the utilities and a 5% vacancy allowance. Where the gap is small, the long-term let is usually the lower-risk choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this include income tax or lodging tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Occupancy or lodging taxes are collected from the guest and passed to the authority, so they are neither revenue nor cost here, and income tax depends on your situation, depreciation and local rules. Both are outside the model on purpose: this is a cash-flow calculator, not a tax calculator."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Rental Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+      </span>
+      <span class="brand__text">Rental Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>How many nights a month must you rent to break even?</h1>
+      <p class="hero__lede">
+        A short-term rental is a small hotel with a mortgage. Fixed costs arrive whether or not anyone
+        books, so the only number that matters first is how many occupied nights cover them. Enter your
+        costs, the nightly rate and the fees, and see the break-even occupancy and the profit above it.
+      </p>
+      <ul class="hero__facts">
+        <li>USD or your currency</li>
+        <li>Fees and cleaning included</li>
+        <li>Break-even in nights and %</li>
+        <li>Long-term let compared</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">The property</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Costs you pay anyway</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="mortgage">Mortgage or rent</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="mortgage" name="mortgage" type="number" inputmode="decimal" min="0" step="50" value="1450" />
+                <span class="unit">/ mo</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="propertyTax">Property tax</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="propertyTax" name="propertyTax" type="number" inputmode="decimal" min="0" step="10" value="280" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">Annual bill divided by twelve.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="insurance">Insurance</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="insurance" name="insurance" type="number" inputmode="decimal" min="0" step="10" value="210" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">Host or landlord policy, not a standard homeowner's one.</p>
+            </div>
+            <div class="field">
+              <label for="hoa">HOA or other</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="hoa" name="hoa" type="number" inputmode="decimal" min="0" step="10" value="0" />
+                <span class="unit">/ mo</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Costs of letting short-term</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="utilities">Utilities</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="utilities" name="utilities" type="number" inputmode="decimal" min="0" step="10" value="240" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">Power, water, gas, internet — usually on your account in a short-term let.</p>
+            </div>
+            <div class="field">
+              <label for="software">Software and supplies subscriptions</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="software" name="software" type="number" inputmode="decimal" min="0" step="5" value="85" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">Pricing tools, channel manager, smart-lock subscription.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="supplies">Supplies and small repairs</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="supplies" name="supplies" type="number" inputmode="decimal" min="0" step="5" value="110" />
+              <span class="unit">/ mo</span>
+            </div>
+            <p class="hint">Toiletries, paper, coffee, light bulbs, the occasional replacement.</p>
+          </div>
+        </fieldset>
+
+        <details class="more" open>
+          <summary>Rate, fees and cleaning</summary>
+          <div class="more__body">
+            <div class="field-row">
+              <div class="field">
+                <label for="nightlyRate">Nightly rate</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="nightlyRate" name="nightlyRate" type="number" inputmode="decimal" min="0" step="5" value="165" />
+                </div>
+                <p class="hint">Your average nightly price, not the peak-season one.</p>
+              </div>
+              <div class="field">
+                <label for="avgStayNights">Average stay</label>
+                <div class="input-wrap">
+                  <input id="avgStayNights" name="avgStayNights" type="number" inputmode="decimal" min="1" max="60" step="0.5" value="3" />
+                  <span class="unit">nights</span>
+                </div>
+                <p class="hint">A shorter stay means more turnovers and more cleaning.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cleaningFee">Cleaning fee charged</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="cleaningFee" name="cleaningFee" type="number" inputmode="decimal" min="0" step="5" value="90" />
+                  <span class="unit">/ stay</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cleaningCost">What cleaning costs you</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="cleaningCost" name="cleaningCost" type="number" inputmode="decimal" min="0" step="5" value="90" />
+                  <span class="unit">/ stay</span>
+                </div>
+                <p class="hint">If the fee equals the cost, cleaning adds nothing — only what is left over counts.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="platformFeePct">Platform fee</label>
+                <div class="input-wrap">
+                  <input id="platformFeePct" name="platformFeePct" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="3" />
+                  <span class="unit">% of booking</span>
+                </div>
+                <p class="hint">Host service fee: about 3% split-fee, or around 15% on host-only pricing.</p>
+              </div>
+              <div class="field">
+                <label for="processingPct">Payment processing</label>
+                <div class="input-wrap">
+                  <input id="processingPct" name="processingPct" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="perNightVariable">Other cost per night</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="perNightVariable" name="perNightVariable" type="number" inputmode="decimal" min="0" step="1" value="8" />
+              </div>
+              <p class="hint">Laundry, consumables, extra utilities per guest night.</p>
+            </div>
+          </div>
+        </details>
+
+        <fieldset class="fieldset">
+          <legend>Occupancy</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="availableNights">Nights you will let</label>
+              <div class="input-wrap">
+                <input id="availableNights" name="availableNights" type="number" inputmode="decimal" min="1" max="31" step="1" value="30" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">Fewer than 30 if the property is yours part of the year.</p>
+            </div>
+            <div class="field">
+              <label for="occupancyPct">Occupancy to simulate</label>
+              <div class="input-wrap">
+                <input id="occupancyPct" name="occupancyPct" type="number" inputmode="decimal" min="0" max="100" step="1" value="65" />
+                <span class="unit">%</span>
+              </div>
+              <p class="hint">Your booking calendar's average, if you have one.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Long-term alternative</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="ltrRent">Long-term rent</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="ltrRent" name="ltrRent" type="number" inputmode="decimal" min="0" step="50" value="1700" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">What a twelve-month tenant would pay. Utilities are assumed to be theirs.</p>
+            </div>
+            <div class="field">
+              <label for="ltrVacancyPct">Vacancy allowance</label>
+              <div class="input-wrap">
+                <input id="ltrVacancyPct" name="ltrVacancyPct" type="number" inputmode="decimal" min="0" max="50" step="1" value="5" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Display</legend>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+            <p class="hint">Only changes how amounts are displayed; your inputs stay the same.</p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Break-even occupancy</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the property's costs to see the break-even.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Break-even occupancy</span>
+            <span class="kpi__value" id="statBreakEven">—</span>
+            <span class="kpi__sub" id="statBreakEvenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Break-even nights</span>
+            <span class="kpi__value" id="statNights">—</span>
+            <span class="kpi__sub" id="statNightsSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Net income a month</span>
+            <span class="kpi__value" id="statNetMonth">—</span>
+            <span class="kpi__sub" id="statNetMonthSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Net income a year</span>
+            <span class="kpi__value" id="statNetYear">—</span>
+            <span class="kpi__sub" id="statNetYearSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Profit per occupied night</span>
+            <span class="kpi__value" id="statPerNight">—</span>
+            <span class="kpi__sub" id="statPerNightSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Long-term let, a year</span>
+            <span class="kpi__value" id="statLtr">—</span>
+            <span class="kpi__sub" id="statLtrSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">A month at different occupancy levels — gross is bookings plus cleaning fees</p>
+        <div class="opts-wrap" role="region" aria-label="Occupancy scenarios" tabindex="0">
+        <table class="opts opts--rental" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Occupancy</th>
+              <th scope="col">Nights</th>
+              <th scope="col">Gross</th>
+              <th scope="col">After fees</th>
+              <th scope="col">Net a month</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">—</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Contribution per occupied night</dt><dd id="detailContribution">—</dd></div>
+          <div><dt>Nightly rate after fees</dt><dd id="detailNetRate">—</dd></div>
+          <div><dt>Cleaning</dt><dd id="detailCleaning">—</dd></div>
+          <div><dt>Fixed costs a month</dt><dd id="detailFixed">—</dd></div>
+          <div><dt>Platform and processing fees</dt><dd id="detailFees">—</dd></div>
+          <div><dt>Revenue per available night</dt><dd id="detailRevPAR">—</dd></div>
+          <div><dt>Turnovers at this occupancy</dt><dd id="detailTurnovers">—</dd></div>
+        </dl>
+
+        <p class="payback" id="paybackNote">—</p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only. Excludes income tax, lodging tax, depreciation and the
+          cost of your own time — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Monthly net income at every occupancy level</h2>
+    <p class="section__lede">
+      Fixed costs are a horizontal weight; each occupied night lifts the line by its contribution. The
+      point where the line crosses zero is the break-even occupancy — everything to the right is profit
+      before tax and before your own labour.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--str" aria-hidden="true"></span>Net income a month</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the numbers are built</h2>
+    <p>
+      A short-term rental has two kinds of cost: those you pay whether or not anyone books, and those
+      that arrive with each booking. The break-even is where the second kind finally covers the first.
+    </p>
+
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Net per night</p>
+        <p class="formula__math">rate × (1 − platform% − processing%) − per-night cost</p>
+        <p class="formula__alt">$165 at 6% of fees is $155.10 before the $8 of per-night costs.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cleaning per night</p>
+        <p class="formula__math">(fee − cost) × (1 − fees) ÷ average stay</p>
+        <p class="formula__alt">If the fee equals the cleaning cost, this is zero and the booking adds nothing.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Contribution</p>
+        <p class="formula__math">net per night + cleaning per night</p>
+        <p class="formula__alt">What each occupied night adds toward the fixed costs.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Break-even</p>
+        <p class="formula__math">fixed costs ÷ contribution, and ÷ nights available</p>
+        <p class="formula__alt">Nights first, then as a share of the nights you let.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Net income</p>
+        <p class="formula__math">occupied nights × contribution − fixed costs</p>
+        <p class="formula__alt">At the occupancy you simulate, before income tax and your own time.</p>
+      </div>
+    </div>
+
+    <h3>A worked example</h3>
+    <p>
+      A property with $1,450 of mortgage, $280 of tax, $210 of insurance, $240 of utilities, $85 of
+      software and $110 of supplies: $2,375 a month of fixed costs. $165 a night, 3-night stays, a $90
+      cleaning fee against a $90 cleaning cost, 6% of platform and processing fees, $8 of per-night costs,
+      30 nights available, and a long-term rent of $1,700.
+    </p>
+    <ul class="plain-list">
+      <li><strong>Contribution:</strong> about $147 a night after fees and costs; the cleaning fee adds nothing because it only pays the cleaner.</li>
+      <li><strong>Break-even:</strong> $2,375 ÷ $147 is about 16.3 nights, or 54% occupancy of a 30-night month.</li>
+      <li><strong>At 65% occupancy:</strong> 19.5 nights and about $3,800 of bookings, leaving roughly $458 a month and $5,500 a year.</li>
+      <li><strong>Against a long-term let:</strong> $1,700 a month at 5% vacancy leaves about −$3,900 a year after the same owner costs, so the short-term route is about $9,400 ahead — for the extra work and risk.</li>
+    </ul>
+
+    <h3>The numbers that move the answer</h3>
+    <p>
+      Occupancy and nightly rate move the line together: a 10% higher rate adds about $15 to every
+      occupied night's contribution, which lowers break-even by roughly two nights. A 15% platform fee
+      instead of 3% takes about $20 off each night. Cleaning is the quiet one — a $120 cleaner against a
+      $90 fee turns every turnover into a loss, and short stays multiply turnovers.
+    </p>
+    <p>
+      One honest limitation: this is a steady-state month. Seasonality, one-off repairs, a cancelled
+      booking or a guest who stays twice as long will all shift the real figure. Use an average occupancy
+      you have actually seen, not the one a listing platform advertises for your area.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Income tax, depreciation and any deduction you may be entitled to.</li>
+      <li>Lodging or occupancy taxes, which are collected from the guest and passed on.</li>
+      <li>The cost of your own time: messaging, check-ins, cleaning coordination and being on call.</li>
+      <li>Furnishing, initial setup and the replacement cycle for furniture and linens.</li>
+      <li>Regulation: permits, zoning limits on short-term lets, and building rules.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>What occupancy does a short-term rental need to break even?</summary>
+      <p>
+        Divide monthly fixed costs by what one occupied night contributes after fees and per-night costs.
+        With $2,375 of fixed costs and $145 of contribution, break-even is about 16 nights, or 54% of a
+        30-night month. For most US markets that is at the high end of a realistic annual average, which
+        is worth knowing before signing a lease on a property you intend to let short-term.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Should I count the cleaning fee as income?</summary>
+      <p>
+        Only the difference between what the guest pays and what the cleaning costs you. A $90 fee against
+        a $90 cleaner is a pass-through and contributes nothing; the calculator spreads that difference
+        over the average stay, so a 7-night booking carries far less cleaning weight per night than a
+        2-night one.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Which platform fees should I enter?</summary>
+      <p>
+        The host-side fee plus payment processing. Airbnb's split-fee host service fee is typically around
+        3% and its host-only simplified pricing around 15%, on top of any guest fee. Card processing adds
+        roughly 3%. Switching a listing from 3% to 15% takes about $20 off every $165 night, which is
+        usually more than a whole month of cleaning margin.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is a short-term rental better than a long-term tenant?</summary>
+      <p>
+        It depends on the gap between nightly revenue and the rent a tenant would pay, minus the extra
+        work and risk. This calculator compares both as an annual net after the owner costs, assuming a
+        tenant pays utilities and a 5% vacancy allowance. Where the gap is small, the long-term let is
+        usually the lower-risk choice; where it is large, the difference is your payment for the work.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does this include income tax or lodging tax?</summary>
+      <p>
+        No. Occupancy taxes are collected from the guest and remitted, so they are neither revenue nor
+        cost here, and income tax depends on depreciation, your bracket and local rules. This is a
+        cash-flow model: what the property puts in your hand before tax.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Fixed costs are split into owner costs (mortgage, tax, insurance, HOA) and short-term operations (utilities, software, supplies), because a long-term tenant usually pays the utilities.</li>
+      <li>Platform fees default to 3% (split-fee host service fee) plus 3% payment processing; 15% host-only pricing is a common alternative.</li>
+      <li>Average stay of 3 nights and a $90 cleaning fee against a $90 cleaning cost are typical figures for a one-bedroom listing; both are yours to change.</li>
+      <li>Nights available default to 30 a month, with occupancy at 65% — a common mid-market short-term figure, not a promise.</li>
+      <li>The long-term comparison assumes the tenant pays utilities and a 5% vacancy allowance.</li>
+    </ul>
+    <p class="muted">
+      This site is for general information and is not financial, tax or legal advice. Short-term letting is
+      regulated in many places; check permits, zoning and building rules before you rely on these numbers.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+        </span>
+        <span class="brand__text">Rental Math</span>
+      </p>
+      <p class="muted">Independent calculators for what a rental really earns. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Rental Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -46,6 +46,9 @@ APPS = [
     "car-buy-vs-lease-calculator",
     "solar-battery-payback-calculator",
     "heat-pump-vs-gas-furnace-calculator",
+    "commute-cost-calculator",
+    "home-backup-power-calculator",
+    "rental-break-even-calculator",
 ]
 card_links = [a["href"] for a in soup.select(".card__title a, .card__cta")]
 for slug in APPS:
@@ -57,7 +60,7 @@ for slug in APPS:
           f"hub: {slug}/ has a sitemap")
     check(os.path.exists(os.path.join(ROOT, slug, "styles.css")),
           f"hub: {slug}/ has its stylesheet")
-check("4 live" in soup.get_text(" "), "hub: live counter says four")
+check("7 live" in soup.get_text(" "), "hub: live counter says seven")
 
 # every local link resolves to a file or directory
 broken = []
@@ -71,7 +74,10 @@ for a in soup.find_all("a", href=True):
 check(not broken, "hub: local links resolve", ", ".join(broken))
 
 # no external scripts, styles or images
-ext = [el["src"] for el in soup.find_all("script", src=True) if el["src"].startswith(("http", "//"))]
+# The Google Analytics tag is the one deliberate external script on the site.
+ALLOWED_EXTERNAL = ("https://www.googletagmanager.com/gtag/js",)
+ext = [el["src"] for el in soup.find_all("script", src=True)
+       if el["src"].startswith(("http", "//")) and not el["src"].startswith(ALLOWED_EXTERNAL)]
 ext += [el["href"] for el in soup.find_all("link", href=True)
         if "stylesheet" in (el.get("rel") or []) and el["href"].startswith(("http", "//"))]
 check(not ext, "hub: no external assets", str(ext))
@@ -81,7 +87,7 @@ ld = json.loads(soup.find("script", type="application/ld+json").string)
 nodes = ld.get("@graph", [])
 check(any(n.get("@type") == "WebSite" for n in nodes), "hub: WebSite JSON-LD")
 items = next((n for n in nodes if n.get("@type") == "ItemList"), None)
-check(items is not None and len(items.get("itemListElement", [])) == 4, "hub: ItemList JSON-LD with four tools")
+check(items is not None and len(items.get("itemListElement", [])) == 7, "hub: ItemList JSON-LD with seven tools")
 if items:
     urls = [e["item"]["url"] for e in items["itemListElement"]]
     for slug in APPS:
@@ -93,7 +99,7 @@ ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [loc.text for loc in tree.getroot().findall("sm:url/sm:loc", ns)]
 check("https://naekisa.github.io/" in locs, "root sitemap: hub URL")
 check("https://naekisa.github.io/ev-charge-calculator/" in locs, "root sitemap: app URL")
-check(len(locs) == 5, f"root sitemap: five URLs ({len(locs)})")
+check(len(locs) == 8, f"root sitemap: eight URLs ({len(locs)})")
 for slug in APPS:
     check(f"https://naekisa.github.io/{slug}/" in locs, f"root sitemap: {slug}", str(locs))
 

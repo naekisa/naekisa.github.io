@@ -13,7 +13,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Naekisa Tools — free calculators for everyday money decisions</title>
-<meta name="description" content="Small, fast, free calculators that answer one money question well: EV charging, car buy vs lease vs cash, solar and battery payback, heat pump vs gas furnace." />
+<meta name="description" content="Small, fast, free calculators that answer one money question well: EV charging, car buy vs lease, solar payback, heat pumps, commuting, backup power and rental break-even." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://naekisa.github.io/" />
 
@@ -91,6 +91,42 @@
             "operatingSystem": "Any (runs in the browser)",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Commute vs. Remote Work Cost & Time Calculator",
+            "url": "https://naekisa.github.io/commute-cost-calculator/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Home Battery Backup vs. Gas Generator Cost Calculator",
+            "url": "https://naekisa.github.io/home-backup-power-calculator/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Short-Term Rental Break-Even Occupancy Calculator",
+            "url": "https://naekisa.github.io/rental-break-even-calculator/",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Any (runs in the browser)",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
         }
       ]
     }
@@ -138,7 +174,7 @@
   <section class="wrap section" id="tools" aria-labelledby="tools-title">
     <div class="section__head">
       <h2 id="tools-title">Tools</h2>
-      <p class="section__count">4 live</p>
+      <p class="section__count">7 live</p>
     </div>
 
     <div class="cards">
@@ -229,6 +265,69 @@
         </ul>
         <a class="card__cta" href="heat-pump-vs-gas-furnace-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
       </article>
+
+      <article class="card">
+        <div class="card__top">
+          <span class="tag">Work · Commuting</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <h3 class="card__title">
+          <a href="commute-cost-calculator/">Commute vs. Remote Work Cost &amp; Time Calculator</a>
+        </h3>
+        <p class="card__desc">
+          The drive to work is paid twice — at the pump and the parking meter, and in hours. Price a whole
+          working year, then see what each work-from-home day actually saves.
+        </p>
+        <ul class="card__list">
+          <li>Fuel, wear, parking and tolls for the year</li>
+          <li>Hours spent commuting, and the cost of one commute day</li>
+          <li>Money and hours saved per remote day</li>
+          <li>Annual cost at 0 to 7 remote days, with time priced</li>
+        </ul>
+        <a class="card__cta" href="commute-cost-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <span class="tag">Home · Backup power</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <h3 class="card__title">
+          <a href="home-backup-power-calculator/">Home Battery Backup vs. Gas Generator Cost Calculator</a>
+        </h3>
+        <p class="card__desc">
+          Which keeps the lights on for less? Add up the appliances that must run, and compare a battery
+          with a generator on the same load and the same outage profile.
+        </p>
+        <ul class="card__list">
+          <li>Essential load built appliance by appliance</li>
+          <li>Battery kWh after depth of discharge and efficiency</li>
+          <li>Installed cost, fuel, maintenance and cost per outage hour</li>
+          <li>Break-even in outage hours, with ten-year totals</li>
+        </ul>
+        <a class="card__cta" href="home-backup-power-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <span class="tag">Rental · Occupancy</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <h3 class="card__title">
+          <a href="rental-break-even-calculator/">Short-Term Rental Break-Even Occupancy Calculator</a>
+        </h3>
+        <p class="card__desc">
+          A short-term rental is a small hotel with a mortgage. Work out the nights each month must be
+          booked to cover the fixed costs, and what is left above them.
+        </p>
+        <ul class="card__list">
+          <li>Contribution per night after platform and processing fees</li>
+          <li>Cleaning fee against cleaning cost, spread over the stay</li>
+          <li>Break-even nights and break-even occupancy</li>
+          <li>Monthly net at 0% to 100% occupancy, and the long-term let compared</li>
+        </ul>
+        <a class="card__cta" href="rental-break-even-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </section>
 
@@ -294,6 +393,9 @@
       <a href="car-buy-vs-lease-calculator/">Buy vs lease</a>
       <a href="solar-battery-payback-calculator/">Solar payback</a>
       <a href="heat-pump-vs-gas-furnace-calculator/">Heat pump</a>
+      <a href="commute-cost-calculator/">Commute</a>
+      <a href="home-backup-power-calculator/">Backup power</a>
+      <a href="rental-break-even-calculator/">Rental</a>
       <a href="car-buy-vs-lease-calculator/privacy.html">Privacy</a>
     </nav>
   </div>

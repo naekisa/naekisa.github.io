@@ -6,3 +6,6 @@ Sitemap: https://naekisa.github.io/ev-charge-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/car-buy-vs-lease-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/solar-battery-payback-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/commute-cost-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/home-backup-power-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/rental-break-even-calculator/sitemap.xml

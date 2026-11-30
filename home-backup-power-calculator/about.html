@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Backup Power Math</title>
+<meta name="description" content="What the battery vs. gas generator calculator does, how the kWh size and the annual cost are worked out, which defaults it uses and what it leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/home-backup-power-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Backup Power Math" />
+<meta property="og:url" content="https://naekisa.github.io/home-backup-power-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Crect x='26' y='30' width='48' height='40' rx='7' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Cpath d='M74 40h6v20h-6' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M44 38l-8 14h8l-3 12 12-16h-8z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Backup Power Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 10v4"/><path d="M10 9l-2 3h2l-1 3 3-4h-2z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="brand__text">Backup Power Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A battery and a generator are priced like two different kinds of machine</h1>
+    <p class="hero__lede">
+      One costs almost everything up front and almost nothing to run; the other is cheap to buy and charges
+      you every hour it works. Backup Power Math sizes both from the same appliance list and puts their
+      annual cost and cost per outage hour side by side.
+    </p>
+  </section>
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It answers one question: for the appliances you need during a power cut, and the outages you expect
+      in a year, which backup costs less to own — a battery system or a gas generator? You tick the
+      essentials and their watts, set the outage length and frequency, and enter the battery and generator
+      numbers you have been quoted. The calculator returns the energy and capacity the load needs, the
+      annual cost of each option, the cost per outage hour and the point at which the two cross.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The formulas are printed on the <a href="index.html#how-it-works">main page</a>. In short: the load
+      in watts times the outage hours gives the energy; dividing by depth of discharge and efficiency gives
+      the installed battery capacity; the battery's capital is spread over its cycle life, capped at 15
+      years; the generator's capital is spread over its engine hours, with fuel and maintenance added for
+      the hours it runs.
+    </p>
+    <p>
+      Both are then annualised and divided by the annual outage hours, which is the only fair way to
+      compare a machine that is bought once with one that is fed every time. Nothing assumes the battery
+      wins by default: with a small load and short outages, the generator usually does.
+    </p>
+
+    <h2>Defaults and why they are what they are</h2>
+    <ul>
+      <li><strong>Load:</strong> fridge 150 W, furnace blower 400 W, lights 90 W, network 20 W, phones and laptops 60 W — 720 W of essentials, not a whole house.</li>
+      <li><strong>Outages:</strong> 8 hours, 4 times a year — a middling profile for much of the US.</li>
+      <li><strong>Battery:</strong> 90% depth of discharge, 90% round-trip efficiency, $900 per kWh installed, 6,000 cycles, 15-year cap.</li>
+      <li><strong>Generator:</strong> $1,100 portable unit, $900 of hookup, 0.6 gal/h at $3.35, $80 a year of maintenance, 1,000 engine hours.</li>
+      <li><strong>Surge:</strong> 100% above the running load, which covers a fridge or pump starting without assuming the worst.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> incentives and tax credits, the value of quiet and
+      automatic operation, solar charging, permits and panel work, carbon monoxide equipment, and the cost
+      of a failed start — which is a real risk for any backup, and one no calculator can price for you.
+    </div>
+
+    <h2>On the honesty of the comparison</h2>
+    <p>
+      A generator is cheaper per hour in most of the scenarios people actually have, and this calculator
+      says so. The battery's case is not the arithmetic but the conditions: no fuel to store or rotate, no
+      exhaust, no noise, no oil changes, and it comes on by itself within a second. If those matter, the
+      money is the price of them; if they do not, the generator is the better buy.
+    </p>
+    <p>
+      One limitation worth stating plainly: this model prices equipment, not risk. A battery that is too
+      small, or a generator that will not start in the cold, fails exactly when it is needed. Use the
+      sizing figures — continuous load, 25% headroom, surge — as a floor, then confirm with the equipment
+      label and a licensed electrician.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any battery maker, generator maker or installer. No company pays for
+      a favourable result. Advertising funds the hosting; ads are labelled and kept out of the calculator
+      itself.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula disagrees with a source you trust, or a default looks wrong for your market, write with
+      the figure and the source. The content of this calculator was checked in November 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 10v4"/><path d="M10 9l-2 3h2l-1 3 3-4h-2z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="brand__text">Backup Power Math</span>
+      </p>
+      <p class="muted">Independent calculators for what a backup really costs. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Backup Power Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

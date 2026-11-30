@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home Battery Backup vs. Gas Generator Cost Calculator</title>
+<meta name="description" content="Size a home backup and compare a battery system with a gas generator: kWh needed for your essentials, installed cost, fuel, maintenance and cost per outage hour." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/home-backup-power-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Backup Power Math" />
+<meta property="og:title" content="Home Battery Backup vs. Gas Generator Cost Calculator" />
+<meta property="og:description" content="Which keeps the lights on for less — a battery or a gas generator? Size the load first, then compare the annual cost of both." />
+<meta property="og:url" content="https://naekisa.github.io/home-backup-power-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Battery Backup vs. Gas Generator Calculator" />
+<meta name="twitter:description" content="Enter the appliances you need during an outage and see the battery size, the generator size and the real annual cost of each." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Crect x='26' y='30' width='48' height='40' rx='7' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Cpath d='M74 40h6v20h-6' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M44 38l-8 14h8l-3 12 12-16h-8z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/home-backup-power-calculator/#app",
+      "name": "Home Battery Backup vs. Gas Generator Cost Calculator",
+      "url": "https://naekisa.github.io/home-backup-power-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Add up the appliances that must run during a power cut, work out the battery capacity and generator size they need, and compare the annual cost of a battery backup with a gas generator.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Essential load built from appliance watts",
+        "Battery capacity in kWh after depth of discharge and efficiency",
+        "Continuous and surge load for sizing the generator",
+        "Installed cost, fuel, maintenance and cost per outage hour",
+        "Annual cost compared across outage hours, with the break-even point",
+        "Ten-year cost including replacement"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/home-backup-power-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many kWh of battery do I need to back up my house?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the running watts of the essentials you want to keep on by the hours you want to cover, then divide by usable capacity. A 720 W essential load for 8 hours is 5.8 kWh of energy; with 90% depth of discharge and 90% efficiency the installed capacity has to be about 7.1 kWh. Fridges and heating blowers dominate the total, so measure the load you actually need rather than the whole house."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a battery cheaper than a generator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per outage hour, a portable gas generator is usually cheaper to own: its capital cost is a fraction of a battery's, and it only costs money when it runs. A battery costs more up front but has almost no per-hour cost, no fuel storage and no exhaust, so it wins in the model when you expect many outage hours a year — roughly 80 to 100 hours in the default scenario — or when the generator has to be replaced often because of run hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator use depth of discharge and efficiency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A lithium battery is not drained to zero; most home systems reserve 10% and cycle between 80% and 100% of capacity, and the inverter loses a few percent converting direct current to household alternating current. Both reduce what you can actually draw, so the installed kWh has to be larger than the energy your appliances need. The defaults are 90% depth of discharge and 90% round-trip efficiency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a generator need maintenance and fuel storage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A portable generator needs an oil change after the first hours of use and then on a schedule, fresh fuel because gasoline degrades in storage, and a safe place to run it outdoors, away from windows. Those costs are in the maintenance field and the fuel line. A standby generator on propane or natural gas avoids fuel storage but costs several times more to install, which is why this calculator starts from a portable unit's numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about surge watts from a fridge or well pump?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Motors draw several times their running watts for a second or two when they start: a fridge compressor or a well pump can pull two to three times its running figure. Generators and inverters are rated for a surge, but only briefly. The calculator shows the running load, a continuous rating with 25% headroom and the surge figure implied by your allowance, so you can check all three against the equipment's own label."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Backup Power Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 10v4"/><path d="M10 9l-2 3h2l-1 3 3-4h-2z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="brand__text">Backup Power Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Battery or generator: what keeps the lights on for less?</h1>
+      <p class="hero__lede">
+        A battery and a generator are both sized by the same two numbers — how many watts your essentials
+        draw and how long they have to run. Start from the appliances you actually need, then compare the
+        installed cost, the fuel and the maintenance over the outage hours you expect in a year.
+      </p>
+      <ul class="hero__facts">
+        <li>USD or your currency</li>
+        <li>Appliance-by-appliance load</li>
+        <li>Cost per outage hour</li>
+        <li>Break-even in outage hours</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">What must keep running</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Essentials during an outage</legend>
+          <div class="loads" id="loads">
+            <div class="load-row">
+              <label class="check" for="ap-fridge"><input type="checkbox" id="ap-fridge" checked><span>Refrigerator / freezer</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-fridge-w" type="number" inputmode="decimal" min="0" step="10" value="150" aria-label="Refrigerator watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-furnace"><input type="checkbox" id="ap-furnace" checked><span>Furnace blower (gas heat)</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-furnace-w" type="number" inputmode="decimal" min="0" step="10" value="400" aria-label="Furnace blower watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-lights"><input type="checkbox" id="ap-lights" checked><span>Lights (a few rooms, LED)</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-lights-w" type="number" inputmode="decimal" min="0" step="10" value="90" aria-label="Lighting watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-network"><input type="checkbox" id="ap-network" checked><span>Modem, router, mesh</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-network-w" type="number" inputmode="decimal" min="0" step="5" value="20" aria-label="Network equipment watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-devices"><input type="checkbox" id="ap-devices" checked><span>Phones and laptops</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-devices-w" type="number" inputmode="decimal" min="0" step="5" value="60" aria-label="Device charging watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-sump"><input type="checkbox" id="ap-sump"><span>Sump pump</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-sump-w" type="number" inputmode="decimal" min="0" step="50" value="800" aria-label="Sump pump watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-well"><input type="checkbox" id="ap-well"><span>Well pump</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-well-w" type="number" inputmode="decimal" min="0" step="50" value="1000" aria-label="Well pump watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-medical"><input type="checkbox" id="ap-medical"><span>Medical device</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-medical-w" type="number" inputmode="decimal" min="0" step="10" value="250" aria-label="Medical device watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-garage"><input type="checkbox" id="ap-garage"><span>Garage door opener</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-garage-w" type="number" inputmode="decimal" min="0" step="50" value="400" aria-label="Garage door watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-microwave"><input type="checkbox" id="ap-microwave"><span>Microwave</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-microwave-w" type="number" inputmode="decimal" min="0" step="50" value="1000" aria-label="Microwave watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-coffee"><input type="checkbox" id="ap-coffee"><span>Coffee maker</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-coffee-w" type="number" inputmode="decimal" min="0" step="50" value="900" aria-label="Coffee maker watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-tv"><input type="checkbox" id="ap-tv"><span>TV and entertainment</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-tv-w" type="number" inputmode="decimal" min="0" step="10" value="120" aria-label="Television watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-washer"><input type="checkbox" id="ap-washer"><span>Washing machine</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-washer-w" type="number" inputmode="decimal" min="0" step="50" value="500" aria-label="Washing machine watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-heater"><input type="checkbox" id="ap-heater"><span>Space heater</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-heater-w" type="number" inputmode="decimal" min="0" step="100" value="1500" aria-label="Space heater watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-ac"><input type="checkbox" id="ap-ac"><span>Window air conditioner</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-ac-w" type="number" inputmode="decimal" min="0" step="100" value="1200" aria-label="Air conditioner watts" /><span class="unit">W</span></div>
+            </div>
+            <div class="load-row">
+              <label class="check" for="ap-ev"><input type="checkbox" id="ap-ev"><span>EV charger (Level 2)</span></label>
+              <div class="input-wrap input-wrap--compact"><input id="ap-ev-w" type="number" inputmode="decimal" min="0" step="100" value="7200" aria-label="EV charger watts" /><span class="unit">W</span></div>
+            </div>
+          </div>
+          <p class="hint" id="loadSum">—</p>
+          <p class="hint">The watts are typical running figures from appliance labels; replace them with your own where you can read the plate.</p>
+
+          <div class="field">
+            <label for="extraWatts">Anything else, in watts</label>
+            <div class="input-wrap">
+              <input id="extraWatts" name="extraWatts" type="number" inputmode="decimal" min="0" step="10" value="0" />
+              <span class="unit">W</span>
+            </div>
+            <p class="hint">A sump pump on a separate circuit, a CPAP machine, a second fridge.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>The outages</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="hoursPerOutage">Length of one outage</label>
+              <div class="input-wrap">
+                <input id="hoursPerOutage" name="hoursPerOutage" type="number" inputmode="decimal" min="0" step="1" value="8" />
+                <span class="unit">hours</span>
+              </div>
+              <p class="hint">How long the backup must carry the load without help.</p>
+            </div>
+            <div class="field">
+              <label for="outagesPerYear">Outages a year</label>
+              <div class="input-wrap">
+                <input id="outagesPerYear" name="outagesPerYear" type="number" inputmode="decimal" min="0" step="1" value="4" />
+                <span class="unit">/ year</span>
+              </div>
+              <p class="hint">Your own history is the best guess. Four 8-hour outages is a middling year in much of the US.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="surgePct">Motor start surge allowance</label>
+            <div class="input-wrap">
+              <input id="surgePct" name="surgePct" type="number" inputmode="decimal" min="0" max="400" step="10" value="100" />
+              <span class="unit">% above running</span>
+            </div>
+            <p class="hint">Fridges and pumps pull two to three times their running watts for a second or two. 100% adds a full extra load.</p>
+          </div>
+        </fieldset>
+
+        <details class="more" open>
+          <summary>Battery system</summary>
+          <div class="more__body">
+            <div class="field-row">
+              <div class="field">
+                <label for="dodPct">Depth of discharge</label>
+                <div class="input-wrap">
+                  <input id="dodPct" name="dodPct" type="number" inputmode="decimal" min="10" max="100" step="5" value="90" />
+                  <span class="unit">%</span>
+                </div>
+                <p class="hint">How much of the capacity you are willing to use. Home lithium systems are usually set to 80–100%.</p>
+              </div>
+              <div class="field">
+                <label for="efficiencyPct">Round-trip efficiency</label>
+                <div class="input-wrap">
+                  <input id="efficiencyPct" name="efficiencyPct" type="number" inputmode="decimal" min="50" max="100" step="1" value="90" />
+                  <span class="unit">%</span>
+                </div>
+                <p class="hint">Inverter and battery losses. 85–92% is typical for a lithium system.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="batteryCostPerKWh">Installed cost per kWh</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="batteryCostPerKWh" name="batteryCostPerKWh" type="number" inputmode="decimal" min="0" step="50" value="900" />
+                </div>
+                <p class="hint">Battery plus inverter plus installation, per kWh of capacity. Quotes vary widely; use yours.</p>
+              </div>
+              <div class="field">
+                <label for="batteryCycles">Cycle life</label>
+                <div class="input-wrap">
+                  <input id="batteryCycles" name="batteryCycles" type="number" inputmode="decimal" min="100" max="20000" step="500" value="6000" />
+                  <span class="unit">cycles</span>
+                </div>
+                <p class="hint">From the datasheet. 6,000 cycles is a common lithium-iron-phosphate figure.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="electricityPrice">Electricity to recharge</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="electricityPrice" name="electricityPrice" type="number" inputmode="decimal" min="0" step="0.01" value="0.18" />
+                <span class="unit">/ kWh</span>
+              </div>
+              <p class="hint">What the grid charges to put the energy back. Solar owners can use their effective rate.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="more">
+          <summary>Gas generator</summary>
+          <div class="more__body">
+            <div class="field-row">
+              <div class="field">
+                <label for="genPrice">Generator price</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="genPrice" name="genPrice" type="number" inputmode="decimal" min="0" step="50" value="1100" />
+                </div>
+                <p class="hint">A portable unit of the size your load needs.</p>
+              </div>
+              <div class="field">
+                <label for="genInstall">Cord, transfer switch, install</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="genInstall" name="genInstall" type="number" inputmode="decimal" min="0" step="50" value="900" />
+                </div>
+                <p class="hint">An interlock or inlet box and an electrician. Skip it if you run cords to the appliances.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="galPerHour">Fuel burn at your load</label>
+                <div class="input-wrap">
+                  <input id="galPerHour" name="galPerHour" type="number" inputmode="decimal" min="0" step="0.05" value="0.6" />
+                  <span class="unit">gal / hour</span>
+                </div>
+                <p class="hint">From the manual at roughly half load. A 5–8 kW portable uses about 0.5–0.8 gal/h.</p>
+              </div>
+              <div class="field">
+                <label for="fuelPrice">Fuel price</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="fuelPrice" name="fuelPrice" type="number" inputmode="decimal" min="0" step="0.01" value="3.35" />
+                  <span class="unit">/ gal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="maintPerYear">Maintenance a year</label>
+                <div class="input-wrap">
+                  <span class="prefix currency">$</span>
+                  <input id="maintPerYear" name="maintPerYear" type="number" inputmode="decimal" min="0" step="10" value="80" />
+                </div>
+                <p class="hint">Oil, filters, spark plug, fuel stabiliser. More if you run it often.</p>
+              </div>
+              <div class="field">
+                <label for="genLifeHours">Engine life</label>
+                <div class="input-wrap">
+                  <input id="genLifeHours" name="genLifeHours" type="number" inputmode="decimal" min="50" step="50" value="1000" />
+                  <span class="unit">hours</span>
+                </div>
+                <p class="hint">Hours before a rebuild or replacement. Portable units are often rated for several hundred to a couple of thousand hours.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="genRatedKW">Generator rating</label>
+              <div class="input-wrap">
+                <input id="genRatedKW" name="genRatedKW" type="number" inputmode="decimal" min="0" step="0.5" value="7.5" />
+                <span class="unit">kW running</span>
+              </div>
+              <p class="hint">Used only to check that the unit is big enough for the load above.</p>
+            </div>
+          </div>
+        </details>
+
+        <fieldset class="fieldset">
+          <legend>Display</legend>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+            <p class="hint">Only changes how amounts are displayed; your inputs stay the same.</p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Cheaper in a year</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Add your essentials to size the backup.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Essential load</span>
+            <span class="kpi__value" id="statLoad">—</span>
+            <span class="kpi__sub" id="statLoadSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Battery capacity needed</span>
+            <span class="kpi__value" id="statBattery">—</span>
+            <span class="kpi__sub" id="statBatterySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Battery, a year</span>
+            <span class="kpi__value" id="statBatteryYear">—</span>
+            <span class="kpi__sub" id="statBatteryYearSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Generator, a year</span>
+            <span class="kpi__value" id="statGenYear">—</span>
+            <span class="kpi__sub" id="statGenYearSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cost per outage hour</span>
+            <span class="kpi__value" id="statPerHour">—</span>
+            <span class="kpi__sub" id="statPerHourSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Break-even</span>
+            <span class="kpi__value" id="statBreakeven">—</span>
+            <span class="kpi__sub" id="statBreakevenSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Annual cost of each option at your outage profile</p>
+        <div class="opts-wrap" role="region" aria-label="Comparison table" tabindex="0">
+        <table class="opts opts--power" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Upfront</th>
+              <th scope="col">Life</th>
+              <th scope="col">A year</th>
+              <th scope="col">10 years</th>
+              <th scope="col">Per hour</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Battery</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">Generator</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Energy one outage needs</dt><dd id="detailEnergy">—</dd></div>
+          <div><dt>Battery installed capacity</dt><dd id="detailInstalled">—</dd></div>
+          <div><dt>Recharge electricity a year</dt><dd id="detailRecharge">—</dd></div>
+          <div><dt>Battery replacement</dt><dd id="detailBatteryLife">—</dd></div>
+          <div><dt>Generator fuel a year</dt><dd id="detailFuel">—</dd></div>
+          <div><dt>Generator run hours a year</dt><dd id="detailRunHours">—</dd></div>
+          <div><dt>Cost per kWh delivered</dt><dd id="detailCostKWh">—</dd></div>
+        </dl>
+
+        <p class="payback" id="sizeNote">—</p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only. Equipment ratings, wiring, ventilation and code
+          requirements are for a qualified electrician to confirm — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">Annual cost by outage hours a year</h2>
+    <p class="section__lede">
+      The battery carries most of its cost up front, so its line is nearly flat and only rises as the
+      cycle life is used up. The generator starts cheap and climbs with every hour of fuel and engine
+      wear. Where the lines cross is the break-even point for your numbers.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--battery" aria-hidden="true"></span>Battery</li>
+        <li class="legend__item"><span class="legend__key legend__key--gen" aria-hidden="true"></span>Gas generator</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the numbers are built</h2>
+    <p>
+      Both options are sized from the same load and priced the same way: capital spread over the years
+      the equipment is expected to last, plus the cost of running it for the outage hours you expect.
+      Neither option is assumed to be the right one.
+    </p>
+
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Energy an outage needs</p>
+        <p class="formula__math">running watts ÷ 1,000 × hours</p>
+        <p class="formula__alt">720 W for 8 hours is 5.76 kWh of energy delivered to the appliances.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Battery capacity</p>
+        <p class="formula__math">energy ÷ (depth of discharge × efficiency)</p>
+        <p class="formula__alt">At 90% and 90%, 5.76 kWh needs 7.1 kWh installed.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Battery life</p>
+        <p class="formula__math">cycle rating ÷ (outage hours × watts ÷ capacity)</p>
+        <p class="formula__alt">Capped at 15 years, because calendar ageing, not cycles, limits most home batteries.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Generator cost</p>
+        <p class="formula__math">(price + install) ÷ engine life years + hours × gal/h × price + maintenance</p>
+        <p class="formula__alt">Engine life years = rated hours ÷ hours run a year.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cost per outage hour</p>
+        <p class="formula__math">annual cost ÷ annual outage hours</p>
+        <p class="formula__alt">The number that makes the two options comparable at your outage profile.</p>
+      </div>
+    </div>
+
+    <h3>A worked example</h3>
+    <p>
+      Fridge, furnace blower, lights, router and phone charging: 720 W. Outages of 8 hours, four times a
+      year, 90% depth of discharge and 90% efficiency, a battery at $900 a kWh, and a $1,100 portable
+      generator with $900 of hookup that burns 0.6 gallons an hour at $3.35.
+    </p>
+    <ul class="plain-list">
+      <li><strong>Battery:</strong> 5.76 kWh of energy, 7.1 kWh installed, $6,400 up front. Cycle life lasts about 15 years at this duty, so it costs roughly $431 a year including recharge electricity.</li>
+      <li><strong>Generator:</strong> 32 run hours a year, about $64 of fuel and $80 of maintenance, $2,000 installed and a 15-year spread — about $278 a year.</li>
+      <li><strong>The comparison:</strong> the generator is about $154 a year cheaper at four short outages, and the battery only becomes cheaper once you expect roughly 90 outage hours a year — or if the generator is replaced sooner.</li>
+    </ul>
+
+    <h3>Why the answer is often "it depends"</h3>
+    <p>
+      A generator's per-hour cost is fuel and wear: run it two hours a year and it is nearly free to own;
+      run it a hundred and the fuel and engine hours start to add up. A battery is the opposite — expensive
+      to install, almost free to run, and indifferent to how long the outage lasts as long as it is within
+      its capacity.
+    </p>
+    <p>
+      That is why the chart matters more than the headline. If your outages are short and rare, the
+      generator wins on money and the battery wins on everything else: no fuel to store, no noise, no
+      exhaust, and it starts itself. If outages are long or frequent, the arithmetic moves toward the
+      battery.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Incentives, tax credits and utility rebates — subtract them from the battery cost yourself.</li>
+      <li>The value of quiet operation, no fuel storage and automatic switchover.</li>
+      <li>Solar charging, which can make a battery's running cost zero but is a separate purchase.</li>
+      <li>Wiring, panel work, permits, generator enclosures and carbon monoxide safety equipment beyond the install figure you enter.</li>
+      <li>Risk: a generator that fails to start, or a battery that is smaller than the load, both leave you in the dark.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>How many kWh of battery do I need to back up my house?</summary>
+      <p>
+        Multiply the running watts of the essentials by the hours you want to cover, then divide by usable
+        capacity. 720 W for 8 hours is 5.8 kWh of energy; at 90% depth of discharge and 90% efficiency the
+        installed capacity needs to be about 7.1 kWh. A fridge and a furnace blower dominate the total, so
+        build the load from what you actually need rather than the whole house.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is a battery cheaper than a generator?</summary>
+      <p>
+        Per outage hour a portable gas generator is usually cheaper to own: its capital cost is a fraction
+        of a battery's and it only spends money while running. A battery costs more up front and almost
+        nothing per hour, so it wins when you expect many outage hours a year, or when the generator's
+        engine hours force an early replacement. The break-even figure above is the honest answer for your
+        numbers.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does the calculator use depth of discharge and efficiency?</summary>
+      <p>
+        A lithium battery is not drained to zero, and the inverter loses a few percent converting its
+        direct current to household alternating current. Both mean the installed capacity must be larger
+        than the energy your appliances need. The defaults — 90% and 90% — are typical for a home lithium
+        system; a quoted system will state its own figures.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does a generator need maintenance and fuel storage?</summary>
+      <p>
+        Yes. Oil changes on a schedule, fresh fuel because gasoline degrades, a stabiliser, and a safe
+        outdoor place to run it away from windows and doors. Those costs sit in the maintenance and fuel
+        lines. A permanently installed standby unit on propane or natural gas avoids fuel handling but
+        costs several times more to install, which is why this comparison starts from a portable unit.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What about surge watts from a fridge or well pump?</summary>
+      <p>
+        Motors draw two to three times their running watts for a second or two when they start. The
+        calculator shows the running load, a continuous rating with 25% headroom, and the surge implied by
+        your allowance, so all three can be checked against the equipment label. A generator that is big
+        enough on paper but too small for the surge will stall and trip.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Appliance watts are typical running figures from appliance nameplates and manufacturer guidance; a fridge is usually 100–250 W running and a furnace blower 300–500 W.</li>
+      <li>Installed battery cost of $900 per kWh is a placeholder in the range of whole-home lithium installations before incentives; a quote will differ.</li>
+      <li>6,000 cycles is a common lithium-iron-phosphate datasheet figure; home systems are also limited by calendar life, so the model caps life at 15 years.</li>
+      <li>A 5–8 kW portable generator typically burns 0.5–0.8 gallons an hour at half load and is rated for several hundred to a couple of thousand hours.</li>
+      <li>Battery recharge is priced at the electricity rate you enter; solar owners can use their effective rate or zero.</li>
+    </ul>
+    <p class="muted">
+      This site is for general information and is not electrical, safety or financial advice. Sizing a
+      backup system, choosing a transfer method and running a generator safely are jobs for a licensed
+      electrician and the equipment's own instructions.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 10v4"/><path d="M10 9l-2 3h2l-1 3 3-4h-2z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="brand__text">Backup Power Math</span>
+      </p>
+      <p class="muted">Independent calculators for what a backup really costs. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Backup Power Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

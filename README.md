@@ -8,9 +8,13 @@ its own folder so more can be added without touching the others.
 - Car buy vs lease vs cash: https://naekisa.github.io/car-buy-vs-lease-calculator/
 - Solar + battery payback: https://naekisa.github.io/solar-battery-payback-calculator/
 - Heat pump vs gas furnace: https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/
+- Commute vs remote work: https://naekisa.github.io/commute-cost-calculator/
+- Battery backup vs gas generator: https://naekisa.github.io/home-backup-power-calculator/
+- Short-term rental break-even: https://naekisa.github.io/rental-break-even-calculator/
 
-Everything is plain static HTML/CSS/JS. No build step, no backend, no CDN, no analytics, no
-tracking of calculator inputs.
+Everything is plain static HTML/CSS/JS. No build step, no backend and no CDN. The only third-party
+script is the Google Analytics 4 tag (`G-G8QQCY7FJ4`) present on every page; calculator inputs are
+never sent anywhere and nothing is stored about them.
 
 ## Structure
 
@@ -19,11 +23,14 @@ tracking of calculator inputs.
 ├── index.html                 hub page (tool cards)
 ├── styles.css                 hub styles
 ├── robots.txt                 allow all + every sitemap
-├── sitemap.xml                hub and the four app URLs
+├── sitemap.xml                hub and the seven app URLs
 ├── ev-charge-calculator/      app 1 — EV charging cost & gas savings
 ├── car-buy-vs-lease-calculator/    app 2 — cash vs loan vs lease true cost
 ├── solar-battery-payback-calculator/ app 3 — solar + battery payback
 ├── heat-pump-vs-gas-furnace-calculator/ app 4 — heat pump vs gas furnace
+├── commute-cost-calculator/   app 5 — commute vs remote work cost & time
+├── home-backup-power-calculator/  app 6 — battery backup vs gas generator
+├── rental-break-even-calculator/  app 7 — short-term rental break-even
 │   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
 │   ├── styles.css
 │   ├── calc.js                pure calculation core (no DOM)
@@ -35,7 +42,8 @@ tracking of calculator inputs.
 │   └── tests/                 QuickJS unit tests, DOM-stub UI tests, render checks
 └── tests/
     ├── site_check.py          static checks for the hub and cross-page links
-    └── hub_render.py          Playwright render check + screenshots for the hub
+    ├── hub_render.py          Playwright render check + screenshots for the hub
+    └── calc_parity.py         independent Python models vs calc.js (apps 5–7)
 ```
 
 ## Run locally
