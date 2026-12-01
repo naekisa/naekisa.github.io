@@ -13,6 +13,8 @@ its own folder so more can be added without touching the others.
 - Short-term rental break-even: https://naekisa.github.io/rental-break-even-calculator/
 - EV vs hybrid vs gas TCO: https://naekisa.github.io/ev-vs-hybrid-tco-calculator/
 - Tankless vs tank water heater: https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/
+- Metal vs asphalt shingle roof: https://naekisa.github.io/metal-vs-shingle-roof-calculator/
+- Mortgage refinance break-even: https://naekisa.github.io/refinance-break-even-calculator/
 
 Everything is plain static HTML/CSS/JS. No build step, no backend and no CDN. The only third-party
 script is the Google Analytics 4 tag (`G-G8QQCY7FJ4`) present on every page; calculator inputs are
@@ -25,7 +27,7 @@ never sent anywhere and nothing is stored about them.
 ├── index.html                 hub page (tool cards)
 ├── styles.css                 hub styles
 ├── robots.txt                 allow all + every sitemap
-├── sitemap.xml                hub and the nine app URLs
+├── sitemap.xml                hub and the eleven app URLs
 ├── ev-charge-calculator/      app 1 — EV charging cost & gas savings
 ├── car-buy-vs-lease-calculator/    app 2 — cash vs loan vs lease true cost
 ├── solar-battery-payback-calculator/ app 3 — solar + battery payback
@@ -35,6 +37,8 @@ never sent anywhere and nothing is stored about them.
 ├── rental-break-even-calculator/  app 7 — short-term rental break-even
 ├── ev-vs-hybrid-tco-calculator/   app 8 — EV vs hybrid vs gas 5-year total cost
 ├── tankless-vs-tank-water-heater-calculator/  app 9 — tankless vs tank water heater
+├── metal-vs-shingle-roof-calculator/  app 10 — metal vs asphalt shingle roof
+├── refinance-break-even-calculator/   app 11 — mortgage refinance break-even
 │   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
 │   ├── styles.css
 │   ├── calc.js                pure calculation core (no DOM)
@@ -47,7 +51,7 @@ never sent anywhere and nothing is stored about them.
 └── tests/
     ├── site_check.py          static checks for the hub and cross-page links
     ├── hub_render.py          Playwright render check + screenshots for the hub
-    └── calc_parity.py         independent Python models vs calc.js (apps 5–9)
+    └── calc_parity.py         independent Python models vs calc.js (apps 5–11)
 ```
 
 ## Run locally

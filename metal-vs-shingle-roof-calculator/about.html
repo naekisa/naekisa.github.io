@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Roof Cost Math</title>
+<meta name="description" content="What the metal vs asphalt shingle roof calculator does, how installation, replacement and energy figures are built, and which defaults it uses or leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/metal-vs-shingle-roof-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Roof Cost Math" />
+<meta property="og:url" content="https://naekisa.github.io/metal-vs-shingle-roof-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 22 18 46h8v30h48V46h8Z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Roof Cost Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </span>
+      <span class="brand__text">Roof Cost Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A metal roof is the cheaper roof only if you stay long enough to need the second shingle one</h1>
+    <p class="hero__lede">
+      Roof Cost Math prices an asphalt shingle roof and a metal roof on the same house, over the number of
+      years you plan to own it, including the replacements each material actually needs.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      It answers one question: for this roof, at these installed prices, with these rated lives, which material
+      costs less over the years I will live here? You enter the roof's surface area and pitch factor, the
+      installed cost per square, the rated life and annual upkeep of each material, the tear-off and inflation,
+      and what a metal roof would save on your heating and cooling bill. The result is the total for each
+      material, the cost per year and per square foot, the year metal overtakes shingle, and the same comparison
+      priced at holding periods from ten to fifty years.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The six steps are printed on the <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Squares:</strong> measured area × pitch factor ÷ 100, because a cut-up roof uses more material and much more labour than its footprint suggests.</li>
+      <li><strong>Installation:</strong> (cost per square + tear-off) × squares, inflated to the year it happens.</li>
+      <li><strong>Replacements:</strong> the roof is bought again at years L, 2L and so on, while the period lasts.</li>
+      <li><strong>Upkeep:</strong> the annual figure, inflated with construction prices.</li>
+      <li><strong>Energy:</strong> the metal roof's saving on the heating and cooling bill, inflated with energy prices, subtracted from its total.</li>
+      <li><strong>Total:</strong> installations + upkeep − energy credit.</li>
+    </ul>
+
+    <h2>Why the answer depends on the holding period</h2>
+    <p>
+      On the defaults — 2,000 sq ft at ×1.15, shingles at $550 a square with a 22-year life, standing-seam
+      metal at $1,250 with 45 years — the shingle roof costs <strong>$18,460</strong> over ten years and the metal
+      roof <strong>$30,365</strong>. Nothing has gone wrong with the metal roof; you simply never buy the second
+      shingle roof, which is the bill that makes metal worthwhile.
+    </p>
+    <p>
+      Hold the house thirty years and the shingle roof is replaced in year 22 at <strong>$32,847</strong>. The
+      totals become <strong>$61,678</strong> for shingles and <strong>$27,022</strong> for metal, and the metal
+      roof has been ahead since year 22. Hold it fifty years and the metal roof needs its own replacement at 45,
+      which puts shingles ahead again. A roof with a longer life is not a roof without a life.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> resale value, insurance discounts, solar mounting,
+      structural reinforcement, permits, ice-and-water shield, snow guards, noise, and hail damage. Several of
+      those can move the decision more than the energy saving does.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Shingles:</strong> $550 per square installed, 22-year life, $260 a year of repairs — mid-range for architectural shingles.</li>
+      <li><strong>Metal:</strong> $1,250 per square installed, 45-year life, $90 a year — 24-gauge standing seam with hidden fasteners.</li>
+      <li><strong>Tear-off:</strong> $120 per square on every installation, the middle of the usual $100 to $150 range.</li>
+      <li><strong>Inflation:</strong> 3.5% a year on construction and upkeep, 3% on energy.</li>
+      <li><strong>Energy:</strong> 8% of a $2,400 heating and cooling bill, a deliberately cautious figure inside the 5% to 15% range reported for reflective metal roofs.</li>
+    </ul>
+    <p>
+      Your own contractor quotes beat every one of these. The defaults exist to give you a comparison to correct,
+      not to describe your house.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any roofing manufacturer, distributor or contractor, and no company pays
+      for a favourable result. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a figure, a conversion or a default looks wrong, write with the number and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+        </span>
+        <span class="brand__text">Roof Cost Math</span>
+      </p>
+      <p class="muted">Roof costs, shingle against metal. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Roof Cost Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

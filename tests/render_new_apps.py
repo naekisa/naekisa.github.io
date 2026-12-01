@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Render check for the two calculators added on 2026-12-01.
+Render check for the two calculators added on 2026-12-02.
 
 Serves the repository root, then loads each app and the hub in headless
 Chromium at 1440 px and 390 px: status, console errors, horizontal overflow,
-a live recalculation after changing an input, and screenshots.
+a live recalculation after changing an input, chart, and screenshots.
 
     python3 tests/render_new_apps.py [screenshot_dir]
 """
@@ -22,8 +22,8 @@ SHOTS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "screenshots")
 os.makedirs(SHOTS, exist_ok=True)
 
 APPS = [
-    ("ev-vs-hybrid-tco-calculator", "#statEvTotal", "evPrice", "99999", "statEvTotal"),
-    ("tankless-vs-tank-water-heater-calculator", "#statTankTotal", "gallonsPerDay", "140", "statTankTotal"),
+    ("metal-vs-shingle-roof-calculator", "areaSqFt", "3400", "statShingleTotal"),
+    ("refinance-break-even-calculator", "balance", "400000", "statPayment"),
 ]
 
 SYSROOT = "/workspace/.libs/sysroot/usr/lib/x86_64-linux-gnu"
@@ -60,7 +60,7 @@ base = f"http://127.0.0.1:{port}/"
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--no-sandbox"], env=LAUNCH_ENV)
 
-    for slug, selector, input_id, new_value, stat_id in APPS:
+    for slug, input_id, new_value, stat_id in APPS:
         for label, width, height, dsf, touch in (("desktop", 1440, 900, 1, False),
                                                  ("mobile", 390, 844, 2, True)):
             ctx = browser.new_context(viewport={"width": width, "height": height},
@@ -73,21 +73,22 @@ with sync_playwright() as p:
             response = page.goto(base + slug + "/", wait_until="networkidle")
             check(response.status == 200, f"{slug} {label}: HTTP 200", response.status)
             check(page.locator("h1").count() == 1, f"{slug} {label}: one h1")
-            check(page.locator(selector).is_visible(), f"{slug} {label}: results visible")
+            check(page.locator("#" + stat_id).is_visible(), f"{slug} {label}: results visible")
 
             before = page.locator("#" + stat_id).inner_text()
             page.fill("#" + input_id, new_value)
             page.dispatch_event("#" + input_id, "input")
-            page.wait_for_timeout(150)
+            page.wait_for_timeout(200)
             after = page.locator("#" + stat_id).inner_text()
-            check(before != after, f"{slug} {label}: result recalculates on input",
-                  f"{before} -> {after}")
+            check(before != after, f"{slug} {label}: result recalculates on input", f"{before} -> {after}")
 
             overflow = excess_width(page)
             check(overflow <= 0, f"{slug} {label}: no horizontal overflow", overflow)
 
-            chart = page.locator("#costChart svg").count()
-            check(chart == 1, f"{slug} {label}: chart rendered", chart)
+            check(page.locator("#costChart svg").count() == 1, f"{slug} {label}: chart rendered")
+            check(page.locator("#holdingBody tr").count() >= 5, f"{slug} {label}: holding table filled",
+                  page.locator("#holdingBody tr").count())
+            check(page.locator("#warningBox").is_hidden(), f"{slug} {label}: no warning on a normal input")
 
             shot = os.path.join(SHOTS, f"{slug}-{label}.png")
             page.screenshot(path=shot, full_page=True)
@@ -96,7 +97,7 @@ with sync_playwright() as p:
             check(not errors, f"{slug} {label}: no console errors", "; ".join(errors[:3]))
             ctx.close()
 
-    # the hub, and every card leading somewhere that loads
+    # the hub, and its new cards
     for label, width, height, dsf, touch in (("desktop", 1440, 900, 1, False),
                                              ("mobile", 390, 844, 2, True)):
         ctx = browser.new_context(viewport={"width": width, "height": height},
@@ -109,14 +110,19 @@ with sync_playwright() as p:
         response = page.goto(base, wait_until="networkidle")
         check(response.status == 200, f"hub {label}: HTTP 200", response.status)
         cards = page.locator(".card__title a").count()
-        check(cards == 9, f"hub {label}: nine tool cards", cards)
+        check(cards == 11, f"hub {label}: eleven tool cards", cards)
+        check(page.locator('a[href="metal-vs-shingle-roof-calculator/"]').count() >= 2,
+              f"hub {label}: roof card present")
+        check(page.locator('a[href="refinance-break-even-calculator/"]').count() >= 2,
+              f"hub {label}: refinance card present")
         check(excess_width(page) <= 0, f"hub {label}: no horizontal overflow", excess_width(page))
         shot = os.path.join(SHOTS, f"hub-{label}.png")
         page.screenshot(path=shot, full_page=True)
         check(not errors, f"hub {label}: no console errors", "; ".join(errors[:3]))
         ctx.close()
 
-    for slug, _, _, _, _ in APPS:
+    # every page of both apps answers 200
+    for slug, _, _, _ in APPS:
         ctx = browser.new_context(viewport={"width": 1440, "height": 900})
         page = ctx.new_page()
         for path in ("", "about.html", "privacy.html", "contact.html"):

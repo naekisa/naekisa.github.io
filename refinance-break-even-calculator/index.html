@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mortgage Refinance Break-Even &amp; Total Cost Calculator</title>
+<meta name="description" content="Work out when a mortgage refinance pays for itself: the new payment, the closing costs, the true break-even month and what you have paid plus still owe after any number of years." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/refinance-break-even-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Refinance Math" />
+<meta property="og:title" content="Mortgage Refinance Break-Even &amp; Total Cost Calculator" />
+<meta property="og:description" content="A lower payment is not a saving until it repays the closing costs. See the true break-even month, the interest saved and the cost of stretching the term." />
+<meta property="og:url" content="https://naekisa.github.io/refinance-break-even-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mortgage Refinance — Break-Even &amp; Total Cost Calculator" />
+<meta name="twitter:description" content="Payment, closing costs, the real break-even month and what the extra years cost, on your own numbers." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M28 70V40l22-14 22 14v30Z' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Cpath d='M28 62h44' stroke='%23fff' stroke-width='7'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/refinance-break-even-calculator/#app",
+      "name": "Mortgage Refinance Break-Even & Total Cost Calculator",
+      "url": "https://naekisa.github.io/refinance-break-even-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compare keeping a mortgage with refinancing it: new payment, closing costs paid in cash or financed, interest saved, the true break-even month and the net result after any holding period.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Level payment for the current and the offered loan",
+        "Closing costs from points and fixed fees",
+        "Closing costs paid in cash or added to the new balance",
+        "True break-even month on total cost, not just payment savings",
+        "Interest saved and net result at two to thirty years",
+        "The rate at which the refinance would break even over your hold",
+        "Full-term interest, so the cost of a longer term is visible"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/refinance-break-even-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the break-even on a mortgage refinance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the month when the money the refinance has saved equals the money it cost. On the defaults here — $320,000 at 6.75% with 25 years left, refinanced to 6.00% over 30 years with $6,400 of closing costs paid in cash — the payment drops by $292, so the closing costs are covered by payment savings in about 22 months. Counting what you still owe as well as what you have paid, the refinance is ahead from month 35."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the true break-even later than closing costs divided by the monthly saving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because after two or three years the two loans do not owe the same amount. A lower payment on a longer term pays principal more slowly, so the refinanced loan still owes more than the old one when you measure. Dividing closing costs by the monthly saving ignores that balance and flatters the refinance. This calculator counts payments plus the balance still owed on each path, which is why its break-even is later and its net result smaller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a lower rate always worth refinancing for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A rate cut that comes with a longer term can lower the payment and raise the total interest. The default example is exactly that: the payment falls $292 a month, but over thirty years the new loan pays $370,682 of interest against $343,275 on the old one, $27,407 more. It is a good trade if you sell or refinance again inside about twenty years and a poor one if you keep it to term."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should closing costs be paid in cash or rolled into the new loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rolling them in keeps cash in your pocket and costs interest on the whole amount for the whole term; paying cash costs nothing in interest but is money gone at closing. The calculator handles both: tick the box and the closing costs join the balance, leave it clear and they are a cash payment. Run it both ways and compare the net result at the month you expect to sell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the refinance calculator leave out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mortgage interest deductibility, escrow and property tax changes, mortgage insurance, cash taken out, prepayment penalties, adjustable-rate terms, lender credits that raise the rate, appraisal and title differences beyond the closing figure you enter, and any return on the cash you did not spend. It assumes both loans run to their terms with no extra payments and that you stay in the home for the holding period you chose."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Refinance Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V7.5L12 3l8 4.5V19"/><path d="M4 14h16"/><path d="M9 19v-3.5h6V19"/></svg>
+      </span>
+      <span class="brand__text">Refinance Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#holding">Years you stay</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>When a refinance pays for itself — and what the extra years cost</h1>
+      <p class="hero__lede">
+        A lower rate lowers the payment. Whether it saves you money depends on the closing costs, how long you
+        stay, and how many years the new loan runs. This calculator shows the break-even month on everything you
+        pay, not just on the payment, and puts the interest of the longer term on the same page.
+      </p>
+      <ul class="hero__facts">
+        <li>True break-even month</li>
+        <li>Closing costs, cash or financed</li>
+        <li>Interest saved by holding period</li>
+        <li>Full-term interest compared</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">The two loans</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>What you owe now</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="balance">Balance</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="balance" name="balance" type="number" inputmode="decimal" min="0" step="1000" value="320000" />
+              </div>
+              <p class="hint">The principal still owed, from your latest statement — not the original loan amount.</p>
+            </div>
+            <div class="field">
+              <label for="currentRate">Current rate</label>
+              <div class="input-wrap">
+                <input id="currentRate" name="currentRate" type="number" inputmode="decimal" min="0" max="25" step="0.01" value="6.75" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">The note rate on the loan, not the APR.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="remainingYears">Years left on the loan</label>
+            <div class="input-wrap">
+              <select id="remainingYears" name="remainingYears">
+                <option value="30">30 years</option>
+                <option value="25" selected>25 years</option>
+                <option value="20">20 years</option>
+                <option value="15">15 years</option>
+                <option value="10">10 years</option>
+                <option value="5">5 years</option>
+              </select>
+            </div>
+            <p class="hint">The remaining term, not the original one. A loan taken out five years ago on a thirty-year term has twenty-five left.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>What you are offered</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="newRate">New rate</label>
+              <div class="input-wrap">
+                <input id="newRate" name="newRate" type="number" inputmode="decimal" min="0" max="25" step="0.01" value="6" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">The rate on the offer, before any lender credit that raises it.</p>
+            </div>
+            <div class="field">
+              <label for="newTermYears">New term</label>
+              <div class="input-wrap">
+                <select id="newTermYears" name="newTermYears">
+                  <option value="30" selected>30 years</option>
+                  <option value="25">25 years</option>
+                  <option value="20">20 years</option>
+                  <option value="15">15 years</option>
+                  <option value="10">10 years</option>
+                </select>
+              </div>
+              <p class="hint">A term longer than what is left restarts the clock and raises the total interest.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Closing costs</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="points">Points and lender fees</label>
+              <div class="input-wrap">
+                <input id="points" name="points" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="1" />
+                <span class="unit">% of loan</span>
+              </div>
+              <p class="hint">One point is 1% of the new loan, paid once. Discount points, origination and underwriting fees go here.</p>
+            </div>
+            <div class="field">
+              <label for="otherCosts">Other closing costs</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="otherCosts" name="otherCosts" type="number" inputmode="decimal" min="0" step="100" value="3200" />
+              </div>
+              <p class="hint">Appraisal, title, recording, credit report and the lender's other fixed charges.</p>
+            </div>
+          </div>
+
+          <label class="check" for="financeCosts">
+            <input id="financeCosts" name="financeCosts" type="checkbox" />
+            Add the closing costs to the new loan instead of paying them in cash
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>How long you stay</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="holdYears">Years before you sell or refinance again</label>
+              <div class="input-wrap">
+                <select id="holdYears" name="holdYears">
+                  <option value="2">2 years</option>
+                  <option value="3">3 years</option>
+                  <option value="5" selected>5 years</option>
+                  <option value="7">7 years</option>
+                  <option value="10">10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="30">30 years</option>
+                </select>
+              </div>
+              <p class="hint">The break-even and the net result are measured at this month. The table below prices every option.</p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <div class="input-wrap">
+                <select id="currency" aria-label="Currency">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — euro (€)</option>
+                  <option value="GBP">GBP — pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar ($)</option>
+                  <option value="AUD">AUD — Australian dollar ($)</option>
+                  <option value="NZD">NZD — New Zealand dollar ($)</option>
+                  <option value="INR">INR — Indian rupee (₹)</option>
+                  <option value="KRW">KRW — won (₩)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Break-even on total cost</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the two loans to compare them.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">New payment</span>
+            <span class="kpi__value" id="statPayment">—</span>
+            <span class="kpi__sub" id="statPaymentSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">True break-even</span>
+            <span class="kpi__value" id="statBreakEven">—</span>
+            <span class="kpi__sub" id="statBreakEvenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Ahead after the hold</span>
+            <span class="kpi__value" id="statNet">—</span>
+            <span class="kpi__sub" id="statNetSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Interest saved by then</span>
+            <span class="kpi__value" id="statInterestSaved">—</span>
+            <span class="kpi__sub" id="statInterestSavedSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Closing costs</span>
+            <span class="kpi__value" id="statClosing">—</span>
+            <span class="kpi__sub" id="statClosingSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Payback on the monthly saving alone</span>
+            <span class="kpi__value" id="statNaive">—</span>
+            <span class="kpi__sub" id="statNaiveSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Interest over the full term</span>
+            <span class="kpi__value" id="statLifetime">—</span>
+            <span class="kpi__sub" id="statLifetimeSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Rate that would break even</span>
+            <span class="kpi__value" id="statRate">—</span>
+            <span class="kpi__sub" id="statRateSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">The two paths at the end of your holding period</p>
+        <div class="opts-wrap" role="region" aria-label="Keep or refinance comparison" tabindex="0">
+        <table class="opts opts--refi" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Path</th>
+              <th scope="col">Payment</th>
+              <th scope="col">Interest paid</th>
+              <th scope="col">Still owed</th>
+              <th scope="col">Paid + owed</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Keep</th><td>—</td><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Current loan</dt><dd id="detailOld">—</dd></div>
+          <div><dt>New loan</dt><dd id="detailNew">—</dd></div>
+          <div><dt>Closing costs</dt><dd id="detailClosing">—</dd></div>
+          <div><dt>Payment</dt><dd id="detailPayment">—</dd></div>
+          <div><dt>Interest over each full term</dt><dd id="detailLifetime">—</dd></div>
+          <div><dt>At the end of the hold</dt><dd id="detailHold">—</dd></div>
+        </dl>
+
+        <p class="payback" id="breakEvenNote" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, tax, legal, or professional advice. No tax
+          deduction, escrow, mortgage insurance or cash-out is modelled — see
+          <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">What each path has cost you by each month</h2>
+    <p class="section__lede">
+      The two totals run into the hundreds of thousands and differ by a few thousand, so side by side they look
+      identical. What matters is the gap: everything paid so far under each loan — including the closing costs —
+      plus the balance still owed. Above the line, the refinance is ahead; below it, keeping the loan is.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--net" aria-hidden="true"></span>Refinance against keeping the loan</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="holding" aria-labelledby="holding-title">
+    <h2 id="holding-title">The same refinance at every holding period</h2>
+    <p class="section__lede">
+      A refinance is a bet on staying. This table prices the same two loans as if you sold after each number of
+      years, counting what you have paid and what you still owe.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Net result by holding period" tabindex="0">
+        <table class="opts opts--holds" id="holdingTable">
+          <thead>
+            <tr>
+              <th scope="col">Years</th>
+              <th scope="col">Interest saved</th>
+              <th scope="col">Net after closing costs</th>
+              <th scope="col">Better</th>
+            </tr>
+          </thead>
+          <tbody id="holdingBody">
+            <tr><th scope="row">5</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="holdingNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Both loans are held to their own terms, with the same balance today. The refinance adds closing costs,
+      either as cash at the closing table or as a larger balance. Then the two paths are compared month by
+      month on what has been paid plus what is still owed.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Level payment</p>
+        <p class="formula__math">P = L × i ÷ (1 − (1 + i)<sup>−n</sup>)</p>
+        <p class="formula__alt">L is the balance, i the monthly rate (rate ÷ 12), n the number of months.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Balance after k payments</p>
+        <p class="formula__math">L(1 + i)<sup>k</sup> − P × ((1 + i)<sup>k</sup> − 1) ÷ i</p>
+        <p class="formula__alt">This is why a longer term still owes more after five years on a lower rate.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Closing costs</p>
+        <p class="formula__math">balance × points ÷ 100 + fixed fees</p>
+        <p class="formula__alt">Paid in cash, or added to the new balance and paid with interest over the term.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cost of a path at month k</p>
+        <p class="formula__math">payments made + closing cash + balance still owed</p>
+        <p class="formula__alt">Interest is inside the payments; the remaining principal is money you still owe, so it counts.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Net benefit</p>
+        <p class="formula__math">cost of keeping − cost of refinancing</p>
+        <p class="formula__alt">Positive means the refinance is ahead at that month; negative means it has not paid for itself yet.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Break-even month</p>
+        <p class="formula__math">the first k where net benefit ≥ 0</p>
+        <p class="formula__alt">Found month by month, because both costs move in steps and the difference is not linear.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      You owe <strong>$320,000</strong> at 6.75% with 25 years left. The payment is
+      <strong>$2,211</strong> a month and the remaining interest over those 25 years is
+      <strong>$343,275</strong>. The offer is 6.00% over 30 years with $6,400 of closing costs: one point on
+      the balance plus $3,200 of fees.
+    </p>
+    <p>
+      The new payment is <strong>$1,919</strong> — <strong>$292</strong> lower. Closing costs divided by that
+      saving gives <strong>21.9 months</strong>, which is where most refinance advice stops. It is not the
+      break-even, because after those 22 months you still owe more on the new loan than on the old one.
+    </p>
+    <p>
+      At five years you have paid $132,655 and still owe $290,771, a total of <strong>$423,426</strong>, if you
+      keep the loan. Under the refinance you have paid $6,400 at closing plus $115,114, and still owe $297,774
+      — <strong>$419,288</strong>. The refinance is ahead by <strong>$4,138</strong>, and it first goes ahead in
+      <strong>month 35</strong>. The interest saved by then is $10,538; the closing costs are $6,400; the
+      difference is the $4,138.
+    </p>
+    <p>
+      Then the term catches up. Over the full 30 years the new loan pays <strong>$370,682</strong> of interest
+      against $343,275 on the old one — <strong>$27,407 more</strong>. Refinancing was worth it for a move in
+      five to fifteen years and not worth it for staying to the end. For break-even over five years the new
+      rate would have to be <strong>6.258%</strong> or lower; at 6.00% it clears that bar with room.
+    </p>
+
+    <h3>Why the balance belongs in the comparison</h3>
+    <p>
+      Two loans can have the same payment for a while and very different amounts left to repay. Comparing only
+      payments or only interest paid rewards whichever loan stretches longer, because the stretched loan pays
+      less principal each month. Adding the remaining balance back charges each path for the debt it leaves
+      behind, which is the only way a 30-year loan and a 25-year loan can be compared fairly. The same logic
+      applies when the closing costs are financed: the extra balance is the cost, and it sits in the total from
+      the first month.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Tax deductibility of mortgage interest, which varies by country and by household and can change the ranking.</li>
+      <li>Escrow, property tax and insurance changes that a refinance sometimes forces.</li>
+      <li>Mortgage insurance, which may change with the new loan-to-value and can outweigh a rate cut.</li>
+      <li>Cash taken out, which is a new loan on your equity rather than a refinance of the old one.</li>
+      <li>Prepayment penalties, adjustable-rate resets, lender credits that raise the rate, and any return on cash not spent at closing.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>What is the break-even on a mortgage refinance?</summary>
+      <p>
+        It is the month when the money the refinance has saved equals the money it cost. On the defaults here —
+        $320,000 at 6.75% with 25 years left, refinanced to 6.00% over 30 years with $6,400 of closing costs
+        paid in cash — the payment drops by $292, so the closing costs are covered by payment savings in about
+        22 months. Counting what you still owe as well as what you have paid, the refinance is ahead from
+        month 35.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is the true break-even later than closing costs divided by the monthly saving?</summary>
+      <p>
+        Because after two or three years the two loans do not owe the same amount. A lower payment on a longer
+        term pays principal more slowly, so the refinanced loan still owes more than the old one when you
+        measure. Dividing closing costs by the monthly saving ignores that balance and flatters the refinance.
+        This calculator counts payments plus the balance still owed on each path, which is why its break-even is
+        later and its net result smaller.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is a lower rate always worth refinancing for?</summary>
+      <p>
+        No. A rate cut that comes with a longer term can lower the payment and raise the total interest. The
+        default example is exactly that: the payment falls $292 a month, but over thirty years the new loan pays
+        $370,682 of interest against $343,275 on the old one, $27,407 more. It is a good trade if you sell or
+        refinance again inside about twenty years and a poor one if you keep it to term.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Should closing costs be paid in cash or rolled into the new loan?</summary>
+      <p>
+        Rolling them in keeps cash in your pocket and costs interest on the whole amount for the whole term;
+        paying cash costs nothing in interest but is money gone at closing. The calculator handles both: tick
+        the box and the closing costs join the balance, leave it clear and they are a cash payment. Run it both
+        ways and compare the net result at the month you expect to sell.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What does the refinance calculator leave out?</summary>
+      <p>
+        Mortgage interest deductibility, escrow and property tax changes, mortgage insurance, cash taken out,
+        prepayment penalties, adjustable-rate terms, lender credits that raise the rate, appraisal and title
+        differences beyond the closing figure you enter, and any return on the cash you did not spend. It
+        assumes both loans run to their terms with no extra payments and that you stay in the home for the
+        holding period you chose.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Payments and balances use the standard level-payment amortisation formula, with the rate divided by twelve and compounded monthly.</li>
+      <li>Closing costs of 2% to 5% of the loan are the usual US range for a rate-and-term refinance; the default of 1 point plus $3,200 is 2% of the balance.</li>
+      <li>Default rates of 6.75% and 6.00% sit near recent US 30-year fixed offers; the rate you have and the rate you are offered are better inputs than any default.</li>
+      <li>The comparison is arithmetic only: no tax deduction, no escrow, no insurance, no investment return on cash not spent.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not affiliated
+      with any lender or broker, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V7.5L12 3l8 4.5V19"/><path d="M4 14h16"/><path d="M9 19v-3.5h6V19"/></svg>
+        </span>
+        <span class="brand__text">Refinance Math</span>
+      </p>
+      <p class="muted">What a refinance costs and when it pays. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Refinance Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

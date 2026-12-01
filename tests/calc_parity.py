@@ -391,6 +391,182 @@ for _ in range(40):
             node = node[part]
         close(node, expected, 0.02, "heater " + path)
 
+
+# ---------------------------------------------------------------- roof (app 10)
+def py_roof(d):
+    factor = {"simple": 1.05, "standard": 1.15, "complex": 1.35}.get(d["complexity"], 1.15)
+    squares = max(0, d["areaSqFt"]) * factor / 100
+    horizon = int(round(min(60, max(5, d["horizonYears"]))))
+    infl = min(20, max(0, d["costInflationPct"]))
+    esc = min(20, max(0, d["energyEscalationPct"]))
+    tear = max(0, d["tearOffPerSquare"])
+
+    def esc_sum(pct, years):
+        r = pct / 100
+        return years if r == 0 else ((1 + r) ** years - 1) / r
+
+    def side(spec, energy_year):
+        life = max(1, int(round(spec["lifeYears"])))
+        years = list(range(0, horizon, life)) or [0]
+        installs = sum((max(0, spec["costPerSquare"]) + tear) * squares * (1 + infl / 100) ** y for y in years)
+        upkeep = max(0, spec["maintenancePerYear"]) * esc_sum(infl, horizon) if squares > 0 else 0
+        energy = energy_year * esc_sum(esc, horizon) if squares > 0 else 0
+        return installs + upkeep - energy
+
+    energy_year = max(0, d["annualEnergyBill"]) * min(100, max(0, d["metalEnergySavingPct"])) / 100
+    sh = side(d["shingle"], 0)
+    me = side(d["metal"], energy_year)
+
+    def cumulative(spec, energy_year, year):
+        life = max(1, int(round(spec["lifeYears"])))
+        installs = sum((max(0, spec["costPerSquare"]) + tear) * squares * (1 + infl / 100) ** y
+                       for y in range(0, year + 1, life))
+        upkeep = max(0, spec["maintenancePerYear"]) * esc_sum(infl, year) if squares > 0 else 0
+        energy = energy_year * esc_sum(esc, year) if squares > 0 else 0
+        return installs + upkeep - energy
+
+    be = None
+    if squares > 0:
+        for y in range(1, 61):
+            if cumulative(d["metal"], energy_year, y) <= cumulative(d["shingle"], 0, y):
+                be = y
+                break
+    return {"shingle.total": sh, "metal.total": me, "margin": abs(me - sh), "breakEvenYear": be}
+
+
+for _ in range(40):
+    d = {
+        "areaSqFt": random.choice([0, 900, 1600, 2000, 2800, 3600]),
+        "complexity": random.choice(["simple", "standard", "complex"]),
+        "tearOffPerSquare": random.choice([0, 90, 120, 160]),
+        "costInflationPct": round(random.uniform(0, 7), 2),
+        "annualEnergyBill": random.choice([0, 1500, 2400, 3600]),
+        "metalEnergySavingPct": random.choice([0, 5, 8, 12, 18]),
+        "energyEscalationPct": round(random.uniform(0, 5), 2),
+        "horizonYears": random.choice([5, 10, 15, 20, 25, 30, 40, 50, 60]),
+        "shingle": {
+            "costPerSquare": random.choice([380, 480, 550, 680, 820]),
+            "lifeYears": random.choice([15, 18, 20, 22, 25, 30]),
+            "maintenancePerYear": random.choice([0, 180, 260, 380]),
+        },
+        "metal": {
+            "costPerSquare": random.choice([780, 1000, 1250, 1550, 2100]),
+            "lifeYears": random.choice([30, 40, 45, 50, 60]),
+            "maintenancePerYear": random.choice([0, 70, 90, 140]),
+        },
+    }
+    r = js("metal-vs-shingle-roof-calculator/calc.js", "RoofCalc.compute(%s)" % json.dumps(d))
+    p = py_roof(d)
+    for path, expected in p.items():
+        node = r
+        for part in path.split("."):
+            node = node[part]
+        if expected is None or node is None:
+            CHECKS[0] += 1
+            if node is not expected:
+                FAILS.append(f"roof {path}: js={node} py={expected}")
+        else:
+            close(node, expected, 0.02, "roof " + path)
+
+
+# ---------------------------------------------------------------- refinance (app 11)
+def py_refi(d):
+    def pay(loan, rate, months):
+        L = max(0, loan)
+        n = max(1, int(round(months)))
+        r = max(0, rate)
+        if L <= 0:
+            return 0
+        if r <= 0:
+            return L / n
+        g = (1 + r) ** n
+        return L * r * g / (g - 1)
+
+    def bal(loan, rate, months, m):
+        L = max(0, loan)
+        n = max(1, int(round(months)))
+        r = max(0, rate)
+        k = max(0, min(n, int(round(m))))
+        if k >= n or L <= 0:
+            return 0
+        if r <= 0:
+            return L * (1 - k / n)
+        P = pay(L, r, n)
+        g = (1 + r) ** k
+        return max(0, L * g - P * (g - 1) / r)
+
+    def interest(loan, rate, months, m):
+        k = max(0, min(int(round(months)), int(round(m))))
+        P = pay(loan, rate, months)
+        return max(0, P * k - (max(0, loan) - bal(loan, rate, months, k)))
+
+    balance = max(0, d["balance"])
+    old_rate = min(25, max(0, d["currentRatePct"]))
+    new_rate = min(25, max(0, d["newRatePct"]))
+    old_m = int(round(min(40, max(1, d["remainingYears"])) * 12))
+    new_m = int(round(min(40, max(5, d["newTermYears"])) * 12))
+    points = min(10, max(0, d["pointsPct"]))
+    other = max(0, d["otherClosingCosts"])
+    finance = bool(d["financeClosingCosts"])
+
+    closing = balance * points / 100 + other
+    new_loan = balance + (closing if finance else 0)
+    cash = 0 if finance else closing
+    old_pay = pay(balance, old_rate / 100 / 12, old_m)
+    new_pay = pay(new_loan, new_rate / 100 / 12, new_m)
+    max_m = max(old_m, new_m)
+    hold_m = min(max_m, int(round(min(40, max(1, d["holdYears"])) * 12)))
+
+    def cost_old(m):
+        return pay(balance, old_rate / 100 / 12, old_m) * min(old_m, int(round(m))) + \
+            bal(balance, old_rate / 100 / 12, old_m, m)
+
+    def cost_new(m):
+        r = new_rate / 100 / 12
+        return pay(new_loan, r, new_m) * min(new_m, int(round(m))) + cash + bal(new_loan, r, new_m, m)
+
+    be = None
+    for m in range(1, max_m + 1):
+        if cost_old(m) - cost_new(m) >= -1e-6:
+            be = m
+            break
+
+    return {
+        "oldPayment": old_pay,
+        "newPayment": new_pay,
+        "monthlySaving": old_pay - new_pay,
+        "closingCosts": closing,
+        "netAtHold": cost_old(hold_m) - cost_new(hold_m),
+        "interestSavedAtHold": interest(balance, old_rate / 100 / 12, old_m, hold_m) -
+            interest(new_loan, new_rate / 100 / 12, new_m, hold_m),
+        "trueBreakEvenMonth": be,
+    }
+
+
+for _ in range(40):
+    d = {
+        "balance": random.choice([0, 150000, 240000, 320000, 500000, 700000]),
+        "currentRatePct": round(random.uniform(2.5, 9.0), 2),
+        "remainingYears": random.choice([5, 10, 15, 20, 25, 30]),
+        "newRatePct": round(random.uniform(1.5, 9.0), 2),
+        "newTermYears": random.choice([10, 15, 20, 25, 30]),
+        "pointsPct": random.choice([0, 0.5, 1, 1.5, 2.5]),
+        "otherClosingCosts": random.choice([0, 1500, 3200, 4500, 8000]),
+        "financeClosingCosts": random.choice([True, False]),
+        "holdYears": random.choice([2, 3, 5, 7, 10, 15, 20]),
+    }
+    r = js("refinance-break-even-calculator/calc.js", "RefiCalc.compute(%s)" % json.dumps(d))
+    p = py_refi(d)
+    for path, expected in p.items():
+        node = r[path]
+        if expected is None or node is None:
+            CHECKS[0] += 1
+            if node is not expected:
+                FAILS.append(f"refi {path}: js={node} py={expected}")
+        else:
+            close(node, expected, 0.02, "refi " + path)
+
+
 print(f"{CHECKS[0] - len(FAILS)}/{CHECKS[0]} parity checks passed")
 for f in FAILS[:10]:
     print("  ✗", f)

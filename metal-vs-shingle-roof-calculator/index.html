@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Metal vs. Asphalt Shingle Roof Cost &amp; Lifespan Calculator</title>
+<meta name="description" content="Compare a metal roof and an asphalt shingle roof over the years you plan to stay: installed cost, replacements, upkeep and energy savings, with the break-even year." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/metal-vs-shingle-roof-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Roof Cost Math" />
+<meta property="og:title" content="Metal vs. Asphalt Shingle Roof Cost &amp; Lifespan Calculator" />
+<meta property="og:description" content="One roof, two materials, thirty years: what each costs to buy, replace, maintain and heat under, and the year the metal roof pulls ahead." />
+<meta property="og:url" content="https://naekisa.github.io/metal-vs-shingle-roof-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Metal vs. Asphalt Shingle — Roof Cost &amp; Lifespan Calculator" />
+<meta name="twitter:description" content="Installed cost, replacement cycles, upkeep and energy savings over 10 to 50 years, with the break-even year." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 22 18 46h8v30h48V46h8Z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/metal-vs-shingle-roof-calculator/#app",
+      "name": "Metal vs. Asphalt Shingle Roof Cost & Lifespan Calculator",
+      "url": "https://naekisa.github.io/metal-vs-shingle-roof-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compare an asphalt shingle roof and a metal roof on the same house over the years you plan to own it: installed cost per square, replacement cycles, upkeep, energy savings and the year metal becomes cheaper.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Roof size in square feet of finished surface, with a pitch and complexity factor",
+        "Installed cost per roofing square, including tear-off",
+        "Replacements scheduled by each material's rated life",
+        "Annual upkeep and metal energy savings, both inflated",
+        "Total, per year and per square foot, at 10 to 50 years",
+        "The year the metal roof overtakes the shingle roof"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/metal-vs-shingle-roof-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a metal roof cheaper than asphalt shingles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on the invoice. A standing-seam metal roof usually costs about twice as much as architectural asphalt shingles to install on the same roof. It becomes the cheaper roof when you stay long enough for the shingle roof to be replaced: on the defaults here, two thousand square feet with a standard pitch factor, the shingle roof costs $61,678 over thirty years and the metal roof $27,022, and metal is ahead from the year the first shingle replacement is due."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does each roof actually last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Architectural asphalt shingles are rated for about twenty to twenty-five years and usually get there only on a well-ventilated roof that is not walked on. A 24-gauge standing-seam metal roof with a Kynar finish is rated at forty-five to fifty years, and the panels often outlive that figure while the fasteners and sealant are what need attention. Cheap exposed-fastener metal is a different product and may last thirty years or less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator buy the shingle roof twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because a twenty-two-year roof cannot cover thirty years. The second installation lands at year twenty-two and is priced with inflation: $15,410 at today's prices becomes $32,847 by then at 3.5% a year. If you plan to sell in fifteen years you will never pay that bill, which is why the holding period matters more than the material's rated life."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do metal roofs really cut heating and cooling bills?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some do, mostly on cooling, and not by as much as the sales sheet suggests. A reflective or painted metal roof over a vented attic can cut air-conditioning use by roughly five to fifteen percent depending on climate, attic insulation and duct placement; heating savings are small. The calculator applies whatever percentage you enter to the annual heating and cooling bill you enter, and setting it to zero removes the credit entirely, which is the honest thing to do if your ducts and insulation are already poor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is left out of the comparison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Resale value, insurance discounts, solar mounting costs, structural reinforcement for a heavy roof, permits, ice-dam protection, snow guards, noise, hail resistance and the cost of stripping several old shingle layers instead of one. It also assumes both roofs are installed by a contractor at the price you type, that neither fails early, and that replacement costs rise at one steady rate. Any of those can change the answer by more than the energy credit does."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Roof Cost Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </span>
+      <span class="brand__text">Roof Cost Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#holding">Years you stay</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Metal or asphalt: which roof is cheaper for the years you actually stay</h1>
+      <p class="hero__lede">
+        A metal roof costs about twice as much on the day it goes on. Whether it costs less to own depends on
+        one number nobody puts on the quote: how long you keep the house. Price both roofs on the same area,
+        count the replacements each one needs, and see the year the metal roof stops being the expensive one.
+      </p>
+      <ul class="hero__facts">
+        <li>Cost per roofing square</li>
+        <li>Replacements by rated life</li>
+        <li>Tear-off and inflation</li>
+        <li>Energy saving, adjustable</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your roof</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Size and shape</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="areaSqFt">Roof area</label>
+              <div class="input-wrap">
+                <input id="areaSqFt" name="areaSqFt" type="number" inputmode="decimal" min="0" step="50" value="2000" />
+                <span class="unit">sq ft</span>
+              </div>
+              <p class="hint">The sloped surface, not the floor plan. A 2,000 sq ft house usually has 2,200 to 2,600 sq ft of roof.</p>
+            </div>
+            <div class="field">
+              <label for="complexity">Pitch and complexity</label>
+              <div class="input-wrap">
+                <select id="complexity" name="complexity">
+                  <option value="simple">Simple gable — ×1.05</option>
+                  <option value="standard" selected>Average roof — ×1.15</option>
+                  <option value="complex">Steep and cut up — ×1.35</option>
+                </select>
+              </div>
+              <p class="hint">Raises both the surface area and the labour. Valleys, dormers and steep pitches all cost more per square.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Asphalt shingles</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="costShingle">Installed cost</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="costShingle" name="costShingle" type="number" inputmode="decimal" min="0" step="25" value="550" />
+                <span class="unit">/ square</span>
+              </div>
+              <p class="hint">Material and labour for 100 sq ft. Architectural shingles run about $450 to $750 a square installed.</p>
+            </div>
+            <div class="field">
+              <label for="lifeShingle">Rated life</label>
+              <div class="input-wrap">
+                <input id="lifeShingle" name="lifeShingle" type="number" inputmode="decimal" min="1" max="60" step="1" value="22" />
+                <span class="unit">years</span>
+              </div>
+              <p class="hint">The warranty says 25 to 30; real roofs in a hot or stormy climate often see 20 to 25.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="maintShingle">Upkeep a year</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="maintShingle" name="maintShingle" type="number" inputmode="decimal" min="0" step="25" value="260" />
+              <span class="unit">/ yr</span>
+            </div>
+            <p class="hint">Missing tabs, flashing repairs, moss treatment, gutter cleaning and the occasional leak call.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Metal</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="costMetal">Installed cost</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="costMetal" name="costMetal" type="number" inputmode="decimal" min="0" step="25" value="1250" />
+                <span class="unit">/ square</span>
+              </div>
+              <p class="hint">Standing seam with hidden fasteners. Exposed-fastener panels cost less, around $500 to $800 a square.</p>
+            </div>
+            <div class="field">
+              <label for="lifeMetal">Rated life</label>
+              <div class="input-wrap">
+                <input id="lifeMetal" name="lifeMetal" type="number" inputmode="decimal" min="1" max="80" step="1" value="45" />
+                <span class="unit">years</span>
+              </div>
+              <p class="hint">45 to 50 years for 24-gauge standing seam; the finish and fasteners, not the steel, decide.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="maintMetal">Upkeep a year</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="maintMetal" name="maintMetal" type="number" inputmode="decimal" min="0" step="10" value="90" />
+              <span class="unit">/ yr</span>
+            </div>
+            <p class="hint">Washing, checking fasteners and sealant, trimming trees that scratch the finish.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Installation and prices</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tearOff">Tear-off and disposal</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="tearOff" name="tearOff" type="number" inputmode="decimal" min="0" step="10" value="120" />
+                <span class="unit">/ square</span>
+              </div>
+              <p class="hint">Charged on every installation. An overlay on top of old shingles sets it to zero, but metal always needs a tear-off.</p>
+            </div>
+            <div class="field">
+              <label for="costInflation">Construction inflation</label>
+              <div class="input-wrap">
+                <input id="costInflation" name="costInflation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3.5" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">Applied to the replacement and to upkeep. Set it to zero to price everything at today's money.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Energy</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="annualEnergyBill">Heating and cooling bill</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="annualEnergyBill" name="annualEnergyBill" type="number" inputmode="decimal" min="0" step="100" value="2400" />
+                <span class="unit">/ yr</span>
+              </div>
+              <p class="hint">The part of your energy bill that space heating and air conditioning cause, not the whole bill.</p>
+            </div>
+            <div class="field">
+              <label for="metalSaving">Metal roof saving</label>
+              <div class="input-wrap">
+                <input id="metalSaving" name="metalSaving" type="number" inputmode="decimal" min="0" max="100" step="1" value="8" />
+                <span class="unit">%</span>
+              </div>
+              <p class="hint">Mostly an air-conditioning effect. Enter 0 if you would rather not count it — the rest still compares.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="energyEscalation">Energy price rise</label>
+            <div class="input-wrap">
+              <input id="energyEscalation" name="energyEscalation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3" />
+              <span class="unit">% / yr</span>
+            </div>
+            <p class="hint">The saving grows with the price of the energy it saves.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Comparison</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="horizonYears">Years you stay</label>
+              <div class="input-wrap">
+                <select id="horizonYears" name="horizonYears">
+                  <option value="10">10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="25">25 years</option>
+                  <option value="30" selected>30 years</option>
+                  <option value="40">40 years</option>
+                  <option value="50">50 years</option>
+                </select>
+              </div>
+              <p class="hint">The one input that decides the answer. The table below prices every option.</p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <div class="input-wrap">
+                <select id="currency" aria-label="Currency">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — euro (€)</option>
+                  <option value="GBP">GBP — pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar ($)</option>
+                  <option value="AUD">AUD — Australian dollar ($)</option>
+                  <option value="NZD">NZD — New Zealand dollar ($)</option>
+                  <option value="INR">INR — Indian rupee (₹)</option>
+                  <option value="KRW">KRW — won (₩)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Cheaper over the years you stay</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the roof to compare the two materials.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Asphalt shingle, total</span>
+            <span class="kpi__value" id="statShingleTotal">—</span>
+            <span class="kpi__sub" id="statShingleTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Metal, total</span>
+            <span class="kpi__value" id="statMetalTotal">—</span>
+            <span class="kpi__sub" id="statMetalTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Shingle, a year</span>
+            <span class="kpi__value" id="statShingleYear">—</span>
+            <span class="kpi__sub" id="statShingleYearSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Metal, a year</span>
+            <span class="kpi__value" id="statMetalYear">—</span>
+            <span class="kpi__sub" id="statMetalYearSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Metal pulls ahead</span>
+            <span class="kpi__value" id="statBreakEven">—</span>
+            <span class="kpi__sub" id="statBreakEvenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Roof surface</span>
+            <span class="kpi__value" id="statSquares">—</span>
+            <span class="kpi__sub" id="statSquaresSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Installations in the period</span>
+            <span class="kpi__value" id="statInstalls">—</span>
+            <span class="kpi__sub" id="statInstallsSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Energy credit, first year</span>
+            <span class="kpi__value" id="statEnergy">—</span>
+            <span class="kpi__sub" id="statEnergySub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">What each material costs over the horizon</p>
+        <div class="opts-wrap" role="region" aria-label="Material cost comparison" tabindex="0">
+        <table class="opts opts--roof" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Material</th>
+              <th scope="col">Installed</th>
+              <th scope="col">Upkeep</th>
+              <th scope="col">Energy credit</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Asphalt</th><td>—</td><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Roof priced</dt><dd id="detailRoof">—</dd></div>
+          <div><dt>Prices used</dt><dd id="detailPrices">—</dd></div>
+          <div><dt>Installation schedule</dt><dd id="detailSchedule">—</dd></div>
+          <div><dt>Energy</dt><dd id="detailEnergy">—</dd></div>
+          <div><dt>Cost per square foot</dt><dd id="detailPerFoot">—</dd></div>
+          <div><dt>Totals</dt><dd id="detailTotals">—</dd></div>
+        </dl>
+
+        <p class="payback" id="breakEvenNote" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, legal, or tax advice. Excludes resale value,
+          insurance, permits and structural work — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">What each roof has cost so far</h2>
+    <p class="section__lede">
+      Each line adds up what you have spent on that roof by the end of each year: every installation, every
+      repair, minus the energy the metal roof saved. The steps in the shingle line are replacements. Where the
+      lines cross, the metal roof has paid back its premium.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--shingle" aria-hidden="true"></span>Asphalt shingle</li>
+        <li class="legend__item"><span class="legend__key legend__key--metal" aria-hidden="true"></span>Metal</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="holding" aria-labelledby="holding-title">
+    <h2 id="holding-title">The same roof at every holding period</h2>
+    <p class="section__lede">
+      A roof is not cheap or expensive on its own; it is cheap or expensive for a number of years. This table
+      reprices both materials for each period, with the same prices and inflation.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Totals by holding period" tabindex="0">
+        <table class="opts opts--holding" id="holdingTable">
+          <thead>
+            <tr>
+              <th scope="col">Years</th>
+              <th scope="col">Asphalt shingle</th>
+              <th scope="col">Metal</th>
+              <th scope="col">Cheaper</th>
+            </tr>
+          </thead>
+          <tbody id="holdingBody">
+            <tr><th scope="row">30</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="holdingNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Both roofs cover the same house for the same number of years. What differs is what each one costs to put
+      on, how many times you have to put it on, what it takes to keep, and what it saves on the energy bill.
+      Everything is priced in the dollars of the year it is spent.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Roofing squares</p>
+        <p class="formula__math">area × pitch factor ÷ 100</p>
+        <p class="formula__alt">A square is 100 sq ft of finished roof. 2,000 sq ft at ×1.15 is 23 squares.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Installation</p>
+        <p class="formula__math">(cost per square + tear-off) × squares × (1 + inflation)<sup>year</sup></p>
+        <p class="formula__alt">The tear-off is charged every time, and a replacement is priced in the dollars of its own year.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Replacements</p>
+        <p class="formula__math">installs at years 0, L, 2L, 3L … ≤ horizon</p>
+        <p class="formula__alt">L is the rated life. A 22-year roof over 30 years is bought twice; a 45-year roof once.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Upkeep</p>
+        <p class="formula__math">annual upkeep × Σ(1 + inflation)<sup>y−1</sup></p>
+        <p class="formula__alt">Repairs and cleaning rise with construction prices, not with the energy price.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Energy credit</p>
+        <p class="formula__math">annual bill × saving % × Σ(1 + energy rise)<sup>y−1</sup></p>
+        <p class="formula__alt">Only the metal roof earns it, and it is subtracted from the metal total.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Total</p>
+        <p class="formula__math">installations + upkeep − energy credit</p>
+        <p class="formula__alt">No resale premium, no insurance discount, no tax credit — those you can enter as a lower price.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      A 2,000 sq ft roof with an average pitch factor is 2,300 sq ft of surface, or <strong>23 squares</strong>.
+      Architectural shingles at $550 a square plus $120 of tear-off cost <strong>$15,410</strong> today. The
+      roof is rated 22 years and the comparison runs 30, so it is replaced in year 22 at
+      <strong>$32,847</strong> — 3.5% a year of inflation added to every one of those 22 years. Upkeep at $260
+      a year inflates to <strong>$13,422</strong>. Total: <strong>$61,678</strong>, or $26.82 per square foot.
+    </p>
+    <p>
+      Standing-seam metal at $1,250 a square plus the same tear-off costs <strong>$31,510</strong> once, because
+      its 45-year life covers the whole period. Upkeep is $90 a year, <strong>$4,646</strong> in total. The
+      energy credit is 8% of a $2,400 heating and cooling bill — $192 in the first year, rising 3% a year —
+      worth <strong>$9,134</strong> over 30 years. Total: <strong>$27,022</strong>, or $11.75 per square foot.
+    </p>
+    <p>
+      The metal roof is <strong>$34,657</strong> cheaper over 30 years. It is not cheaper in year one: it starts
+      $16,100 behind, closes the gap slowly through upkeep and energy, and goes ahead in
+      <strong>year 22</strong>, the year the shingle roof would have been torn off and replaced. Everything
+      after that is money the metal roof did not need.
+    </p>
+
+    <h3>Why the holding period decides it</h3>
+    <p>
+      At ten years the shingle roof wins by about $11,900: you never pay for its replacement, so the metal roof
+      is simply the more expensive roof. At twenty years the gap is still $6,133. At twenty-five the shingle roof
+      has just been replaced and the metal roof is ahead by $30,368. Sell before the replacement and shingles are
+      the rational choice; stay past it and metal is.
+    </p>
+    <p>
+      The 50-year row has the mirror-image effect. The metal roof's 45-year life ends inside the period, so it
+      too is replaced, and the second metal installation is so much larger than a second set of shingles that
+      the shingle roof wins again — narrowly, $17,485. That is not an argument against metal; it is a reminder
+      that a "lifetime" roof still has a life.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Resale value, which some appraisers credit to metal and most lenders ignore.</li>
+      <li>Homeowner insurance discounts for impact-rated or non-combustible roofs, which vary by carrier and state.</li>
+      <li>Solar mounting, snow guards and the cost of reinforcing a structure that was not framed for a heavier roof.</li>
+      <li>Permits, ice-and-water shield, ridge vents and the extra layer stripping that a second shingle roof can require.</li>
+      <li>Noise, hail dents on light-gauge panels, oil-canning, and any early failure in either material.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is a metal roof cheaper than asphalt shingles?</summary>
+      <p>
+        Not on the invoice. A standing-seam metal roof usually costs about twice as much as architectural
+        asphalt shingles to install on the same roof. It becomes the cheaper roof when you stay long enough
+        for the shingle roof to be replaced: on the defaults here, two thousand square feet with a standard
+        pitch factor, the shingle roof costs $61,678 over thirty years and the metal roof $27,022, and metal
+        is ahead from the year the first shingle replacement is due.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How long does each roof actually last?</summary>
+      <p>
+        Architectural asphalt shingles are rated for about twenty to twenty-five years and usually get there
+        only on a well-ventilated roof that is not walked on. A 24-gauge standing-seam metal roof with a Kynar
+        finish is rated at forty-five to fifty years, and the panels often outlive that figure while the
+        fasteners and sealant are what need attention. Cheap exposed-fastener metal is a different product and
+        may last thirty years or less.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does the calculator buy the shingle roof twice?</summary>
+      <p>
+        Because a twenty-two-year roof cannot cover thirty years. The second installation lands at year
+        twenty-two and is priced with inflation: $15,410 at today's prices becomes $32,847 by then at 3.5% a
+        year. If you plan to sell in fifteen years you will never pay that bill, which is why the holding
+        period matters more than the material's rated life.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do metal roofs really cut heating and cooling bills?</summary>
+      <p>
+        Some do, mostly on cooling, and not by as much as the sales sheet suggests. A reflective or painted
+        metal roof over a vented attic can cut air-conditioning use by roughly five to fifteen percent
+        depending on climate, attic insulation and duct placement; heating savings are small. The calculator
+        applies whatever percentage you enter to the annual heating and cooling bill you enter, and setting it
+        to zero removes the credit entirely, which is the honest thing to do if your ducts and insulation are
+        already poor.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is left out of the comparison?</summary>
+      <p>
+        Resale value, insurance discounts, solar mounting costs, structural reinforcement for a heavy roof,
+        permits, ice-dam protection, snow guards, noise, hail resistance and the cost of stripping several old
+        shingle layers instead of one. It also assumes both roofs are installed by a contractor at the price
+        you type, that neither fails early, and that replacement costs rise at one steady rate. Any of those
+        can change the answer by more than the energy credit does.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Installed costs: about $4.50 to $7.50 per sq ft for architectural asphalt shingles and $9 to $14 per sq ft for standing-seam metal, both from recent US contractor cost surveys. The defaults sit in the middle of each range.</li>
+      <li>Rated lives: 20 to 25 years for architectural shingles, 45 to 50 for 24-gauge standing-seam metal. The calculator schedules replacements at the figure you enter, not at the warranty limit.</li>
+      <li>Tear-off and disposal at $120 a square is a common US range of $100 to $150, and applies to every installation.</li>
+      <li>Energy savings of 5% to 15% of cooling cost are the range reported for reflective metal roofs over vented attics; the default of 8% of the combined heating and cooling bill is deliberately conservative.</li>
+      <li>Construction inflation of 3.5% a year sits near the long-run US building cost index; the energy price rise of 3% sits near recent residential electricity trends.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not affiliated
+      with any roofing manufacturer or contractor, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+        </span>
+        <span class="brand__text">Roof Cost Math</span>
+      </p>
+      <p class="muted">What a roof costs to own, not just to install. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Roof Cost Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
