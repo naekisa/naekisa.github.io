@@ -43,8 +43,8 @@ with sync_playwright() as p:
     check("Naekisa Tools" in page.title(), "hub: title", page.title())
     check(page.locator(".card__title a").first.is_visible(), "hub: tool card visible")
     cards = page.locator(".card__title a").count()
-    check(cards == 9, "hub: nine tool cards", cards)
-    check("9 live" in page.content(), "hub: live counter")
+    check(cards == 13, "hub: thirteen tool cards", cards)
+    check("13 live" in page.content(), "hub: live counter")
     check(page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 0,
           "hub desktop: no horizontal overflow")
     cols = page.evaluate("getComputedStyle(document.querySelector('.cards')).gridTemplateColumns")

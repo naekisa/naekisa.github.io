@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Debt Avalanche vs. Snowball Calculator — Interest and Payoff Date</title>
+<meta name="description" content="Put your real balances, APRs and minimums in one place and see how much the payoff order is worth: avalanche against snowball, with the month each debt clears." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Debt Payoff Math" />
+<meta property="og:title" content="Debt Avalanche vs. Snowball Calculator — Interest and Payoff Date" />
+<meta property="og:description" content="Highest rate first or smallest balance first? The arithmetic, the payoff order for each, and what the extra payment is really worth." />
+<meta property="og:url" content="https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Debt Avalanche vs. Snowball — Payoff Calculator" />
+<meta name="twitter:description" content="Total interest, debt-free date and the payoff order for both methods, side by side." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M20 34h60M20 50h44M20 66h30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/#app",
+      "name": "Debt Avalanche vs. Snowball Calculator",
+      "url": "https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Simulates paying several debts month by month under three plans — highest interest rate first, smallest balance first, and minimums only — and reports total interest, the debt-free month and the order in which each debt clears.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Up to four debts with balance, APR and minimum payment",
+        "Monthly interest, minimums paid first, everything else at one target",
+        "Minimums rolled into the budget as each debt closes",
+        "Total interest, debt-free month and payoff order for both methods",
+        "Minimums-only baseline, so the extra payment is priced too",
+        "A table of what extra payments from $0 to $1,000 a month change"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the debt avalanche or the debt snowball better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The avalanche always costs less interest, and that is arithmetic rather than opinion: with the same money each month, sending it to the highest rate first cannot produce a higher interest bill than sending it to a lower rate. On the example debts here — $35,400 across a card, a store card, a car loan and a student loan, with $900 a month — the avalanche costs $7,445 of interest and the snowball $7,707. The difference is $262. The snowball's advantage is not in the numbers but in whether you keep going."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the payoff order actually save?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually a few hundred dollars, not thousands, because the order only redistributes money you were going to pay anyway. It grows when the balances and rates are far apart: swap in the card-heavy example from the presets and the avalanche saves $1,708 and finishes a month earlier. If two debts share the highest rate or the smallest balance, both methods behave identically until one of them closes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator roll a paid-off minimum into the next debt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for both the avalanche and the snowball, because that is what the method is: the budget stays the same every month and the payment of a closed debt attacks the next target. The minimums-only row deliberately does not do this — it pays only what each statement asks and stops paying a debt once it is gone, which is why it takes 113 months against 48 with the same starting minimums."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my minimum payment is less than the interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then the balance grows even while you pay it, and no ordering can fix that. The calculator says so when it detects it: on a $6,800 card at 27.99%, the monthly interest is $159 and a $100 minimum would leave the balance rising by $59 a month. The only way out is a bigger payment, a lower rate or a hardship arrangement with the lender."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is not counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Late fees, annual fees, balance-transfer fees and promotional rates that expire, new borrowing, missed payments, tax treatment of forgiven debt, and any negotiation with a lender. Interest is charged at a constant APR to the cent and the payment is assumed to arrive on time every month. Consolidation loans and hardship programs change the inputs rather than the method."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does paying the smallest balance first ever win on money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when the smallest balance is also the highest rate, in which case both methods pick the same first target. If the smallest balance carries a lower rate, snowball always pays more interest than avalanche with the same budget — the calculator shows exactly how much. What snowball buys is a closed account sooner and a visible win, which is worth something, just not something that shows up in the interest column."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Debt Payoff Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h7"/></svg>
+      </span>
+      <span class="brand__text">Debt Payoff Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#extra-payments">Extra payments</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Highest rate first or smallest balance first — and what the order is actually worth</h1>
+      <p class="hero__lede">
+        Both methods pay every minimum and throw the rest at one debt. The only difference is which debt. Put
+        your real balances, rates and minimums in and see the interest, the debt-free month and the order each
+        one produces — then see what a bigger payment is worth next to that.
+      </p>
+      <ul class="hero__facts">
+        <li>Up to four debts</li>
+        <li>Monthly interest, to the cent</li>
+        <li>Minimums rolled over</li>
+        <li>Minimums-only baseline</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your debts</h2>
+        </div>
+
+        <div class="field">
+          <label for="preset">Start from an example</label>
+          <div class="input-wrap">
+            <select id="preset" name="preset">
+              <option value="typical" selected>Typical mix — card, store card, car, student</option>
+              <option value="cards">Card-heavy — three cards and a car</option>
+              <option value="student">Student-loan heavy — two loans, a card and a car</option>
+            </select>
+          </div>
+          <p class="hint">Loading an example replaces the rows below. Everything stays editable.</p>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Balances, rates and minimums</legend>
+
+          <div class="debt-list" id="debtList">
+            <div class="debt">
+              <div class="debt__head">
+                <span class="debt__num" aria-hidden="true">1</span>
+                <input class="debt__name" id="debt0Name" type="text" aria-label="Name of debt 1" value="Credit card" />
+              </div>
+              <div class="debt__fields">
+                <div class="field">
+                  <label for="debt0Balance">Balance</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt0Balance" name="debt0Balance" type="number" inputmode="decimal" min="0" step="100" value="6800" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt0Apr">APR</label>
+                  <div class="input-wrap">
+                    <input id="debt0Apr" name="debt0Apr" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="27.99" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt0Min">Minimum</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt0Min" name="debt0Min" type="number" inputmode="decimal" min="0" step="5" value="200" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="debt">
+              <div class="debt__head">
+                <span class="debt__num" aria-hidden="true">2</span>
+                <input class="debt__name" id="debt1Name" type="text" aria-label="Name of debt 2" value="Store card" />
+              </div>
+              <div class="debt__fields">
+                <div class="field">
+                  <label for="debt1Balance">Balance</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt1Balance" name="debt1Balance" type="number" inputmode="decimal" min="0" step="100" value="2400" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt1Apr">APR</label>
+                  <div class="input-wrap">
+                    <input id="debt1Apr" name="debt1Apr" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="21.99" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt1Min">Minimum</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt1Min" name="debt1Min" type="number" inputmode="decimal" min="0" step="5" value="75" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="debt">
+              <div class="debt__head">
+                <span class="debt__num" aria-hidden="true">3</span>
+                <input class="debt__name" id="debt2Name" type="text" aria-label="Name of debt 3" value="Car loan" />
+              </div>
+              <div class="debt__fields">
+                <div class="field">
+                  <label for="debt2Balance">Balance</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt2Balance" name="debt2Balance" type="number" inputmode="decimal" min="0" step="100" value="9800" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt2Apr">APR</label>
+                  <div class="input-wrap">
+                    <input id="debt2Apr" name="debt2Apr" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="9.5" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt2Min">Minimum</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt2Min" name="debt2Min" type="number" inputmode="decimal" min="0" step="5" value="235" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="debt">
+              <div class="debt__head">
+                <span class="debt__num" aria-hidden="true">4</span>
+                <input class="debt__name" id="debt3Name" type="text" aria-label="Name of debt 4" value="Student loan" />
+              </div>
+              <div class="debt__fields">
+                <div class="field">
+                  <label for="debt3Balance">Balance</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt3Balance" name="debt3Balance" type="number" inputmode="decimal" min="0" step="100" value="16400" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt3Apr">APR</label>
+                  <div class="input-wrap">
+                    <input id="debt3Apr" name="debt3Apr" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="5.9" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="debt3Min">Minimum</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="debt3Min" name="debt3Min" type="number" inputmode="decimal" min="0" step="5" value="190" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="hint">A balance of 0 leaves that row out. The minimum is what the statement asks for, not what you pay.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>What you can pay</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="extra">Extra each month</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="extra" name="extra" type="number" inputmode="decimal" min="0" step="25" value="200" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">Above every minimum. This is the number that changes the date.</p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <div class="input-wrap">
+                <select id="currency" aria-label="Currency">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — euro (€)</option>
+                  <option value="GBP">GBP — pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar ($)</option>
+                  <option value="AUD">AUD — Australian dollar ($)</option>
+                  <option value="NZD">NZD — New Zealand dollar ($)</option>
+                  <option value="INR">INR — Indian rupee (₹)</option>
+                  <option value="KRW">KRW — won (₩)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Which order costs less</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter your debts to compare the two methods.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Avalanche debt-free</span>
+            <span class="kpi__value" id="statAvaMonths">—</span>
+            <span class="kpi__sub" id="statAvaMonthsSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Snowball debt-free</span>
+            <span class="kpi__value" id="statSnowMonths">—</span>
+            <span class="kpi__sub" id="statSnowMonthsSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Interest, avalanche</span>
+            <span class="kpi__value" id="statAvaInterest">—</span>
+            <span class="kpi__sub" id="statAvaInterestSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Interest, snowball</span>
+            <span class="kpi__value" id="statSnowInterest">—</span>
+            <span class="kpi__sub" id="statSnowInterestSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">The order is worth</span>
+            <span class="kpi__value" id="statSaved">—</span>
+            <span class="kpi__sub" id="statSavedSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Monthly budget</span>
+            <span class="kpi__value" id="statBudget">—</span>
+            <span class="kpi__sub" id="statBudgetSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Total owed</span>
+            <span class="kpi__value" id="statBalance">—</span>
+            <span class="kpi__sub" id="statBalanceSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Minimums only</span>
+            <span class="kpi__value" id="statMinimum">—</span>
+            <span class="kpi__sub" id="statMinimumSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">The same debts, three ways</p>
+        <div class="opts-wrap" role="region" aria-label="Methods compared" tabindex="0">
+        <table class="opts opts--methods" id="methodTable">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Debt-free in</th>
+              <th scope="col">Interest</th>
+              <th scope="col">Total paid</th>
+            </tr>
+          </thead>
+          <tbody id="methodBody">
+            <tr><th scope="row">Avalanche</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Budget</dt><dd id="detailBudget">—</dd></div>
+          <div><dt>Avalanche against snowball</dt><dd id="detailDifference">—</dd></div>
+          <div><dt>First target</dt><dd id="detailTargets">—</dd></div>
+          <div><dt>What the extra payment is worth</dt><dd id="detailExtra">—</dd></div>
+          <div><dt>Payoff order</dt><dd id="detailOrder">—</dd></div>
+        </dl>
+
+        <p class="payback" id="noteBox" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, legal, or tax advice. No fees, missed payments,
+          new borrowing or lender negotiation are modeled — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="balance-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">What is left to pay, month by month</h2>
+    <p class="section__lede">
+      All three lines start at the same balance. The two methods with the extra payment fall together and then
+      run almost in parallel — the gap between them is the value of the order, and it is small next to the gap
+      to the line that only pays minimums.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--avalanche" aria-hidden="true"></span>Avalanche</li>
+        <li class="legend__item"><span class="legend__key legend__key--snowball" aria-hidden="true"></span>Snowball</li>
+        <li class="legend__item"><span class="legend__key legend__key--minimum" aria-hidden="true"></span>Minimums only</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="order" aria-labelledby="order-title">
+    <h2 id="order-title">Which debt each method kills first</h2>
+    <p class="section__lede">
+      The order is the method. Avalanche works down from the highest rate; snowball from the smallest balance.
+      The month in each column is the month that debt reaches zero.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Payoff order by method" tabindex="0">
+        <table class="opts opts--order" id="orderTable">
+          <thead>
+            <tr>
+              <th scope="col">Debt</th>
+              <th scope="col">Balance</th>
+              <th scope="col">APR</th>
+              <th scope="col">Minimum</th>
+              <th scope="col">Avalanche</th>
+              <th scope="col">Snowball</th>
+            </tr>
+          </thead>
+          <tbody id="orderBody">
+            <tr><th scope="row">—</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="extra-payments" aria-labelledby="extra-title">
+    <h2 id="extra-title">The extra payment matters more than the order</h2>
+    <p class="section__lede">
+      The same debts, the same rates, the same two methods — only the extra payment changes. Read the right-hand
+      column first: it is what the choice of order is worth at each level. Then read the dates.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Extra payment sensitivity" tabindex="0">
+        <table class="opts opts--extra" id="extraTable">
+          <thead>
+            <tr>
+              <th scope="col">Extra a month</th>
+              <th scope="col">Avalanche</th>
+              <th scope="col">Snowball</th>
+              <th scope="col">Order worth</th>
+            </tr>
+          </thead>
+          <tbody id="extraBody">
+            <tr><th scope="row">$200</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">
+        At $0 of extra payment both methods still roll each closed minimum into the next debt, so the total
+        payment stays at the starting minimums. Paying literally only the required minimum and letting each
+        payment fall away is the separate baseline in the results panel.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Each month, every balance is charged interest at its APR divided by twelve. The budget then pays every
+      minimum, and whatever is left goes to one target debt. When a debt reaches zero its minimum does not
+      disappear from the budget — it moves to the next target. The only difference between the two methods is
+      which debt is the target.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Monthly interest</p>
+        <p class="formula__math">balance × APR ÷ 12</p>
+        <p class="formula__alt">Charged on every debt before any payment. On a $6,800 card at 27.99% that is $159 a month.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The budget</p>
+        <p class="formula__math">Σ minimums + extra</p>
+        <p class="formula__alt">Fixed for the whole run, which is what makes the rollover work: a closed debt's minimum stays in the pot.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Each month</p>
+        <p class="formula__math">pay every minimum → send the remainder to the target</p>
+        <p class="formula__alt">If the remainder clears the target, it continues down the order in the same month.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Avalanche order</p>
+        <p class="formula__math">sort by APR, highest first</p>
+        <p class="formula__alt">The minimum-interest order, mathematically, for a fixed budget.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Snowball order</p>
+        <p class="formula__math">sort by balance, smallest first</p>
+        <p class="formula__alt">The earliest-visible-win order. It costs more interest whenever the smallest balance is not the highest rate.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Minimums only</p>
+        <p class="formula__math">budget = the live sum of minimums</p>
+        <p class="formula__alt">No extra and no rollover: each payment falls away when its debt closes. This is the control the other two are measured against.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the example debts</h3>
+    <p>
+      Four debts total <strong>$35,400</strong> at a balance-weighted 12.23% APR: a $6,800 card at 27.99% with a
+      $200 minimum, a $2,400 store card at 21.99% with $75, a $9,800 car loan at 9.5% with $235, and a $16,400
+      student loan at 5.9% with $190. The minimums come to $700, and with $200 on top the budget is
+      <strong>$900</strong> a month.
+    </p>
+    <p>
+      <strong>Avalanche</strong> sends the extra at the card: it clears in month 22, then the store card in 26,
+      the car loan in 34 and the student loan in 48. Interest over the four years: <strong>$7,445</strong>.
+      <strong>Snowball</strong> starts on the store card instead — gone in month 10, which feels good — then the
+      card in 26, the car in 34 and the student loan in 48. Interest: <strong>$7,707</strong>. Both finish in the
+      same month; the avalanche is <strong>$262</strong> cheaper.
+    </p>
+    <p>
+      Now the comparison that matters. Paying only the required minimum each month and letting each payment fall
+      away as its debt closes takes <strong>113 months</strong> and <strong>$15,249</strong> of interest. The
+      $200 of extra payment is worth <strong>65 months and $7,804</strong> — thirty times what the choice of order
+      is worth on these debts.
+    </p>
+
+    <h3>When the order is worth more</h3>
+    <p>
+      The order earns its keep when the balances and rates point in different directions. In the card-heavy
+      example — $12,500 at 27.99%, $5,200 at 23.99%, a $2,900 store card at 19.99% and a $7,400 car loan at 8.9%,
+      with the same $900 budget — snowball clears the store card in month 12 and looks like progress, while
+      avalanche keeps hammering the 27.99% balance. Avalanche finishes in 44 months and $12,260 of interest;
+      snowball takes 45 months and $13,967. The order is worth <strong>$1,708</strong> there, and a month.
+    </p>
+    <p>
+      Snowball is not irrational. A closed account is a real psychological event, and a plan you follow beats a
+      cheaper plan you abandon. What the calculator will not do is pretend the arithmetic favors it: on money
+      alone, the avalanche is always level or ahead.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Late fees, annual fees, balance-transfer fees and promotional APRs that expire — all of these change the effective rate.</li>
+      <li>New borrowing on a card you are trying to pay off, which is the most common reason a plan fails.</li>
+      <li>Consolidation loans, hardship programs and settlement offers, which replace the inputs rather than the method.</li>
+      <li>Tax treatment of forgiven debt, which in the US can be taxable income.</li>
+      <li>Anything about which debt to take on, or whether to borrow — this page only orders payments you already owe.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is the debt avalanche or the debt snowball better?</summary>
+      <p>
+        The avalanche always costs less interest, and that is arithmetic rather than opinion: with the same money
+        each month, sending it to the highest rate first cannot produce a higher interest bill than sending it to
+        a lower rate. On the example debts here — $35,400 across a card, a store card, a car loan and a student
+        loan, with $900 a month — the avalanche costs $7,445 of interest and the snowball $7,707. The difference
+        is $262. The snowball's advantage is not in the numbers but in whether you keep going.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How much does the payoff order actually save?</summary>
+      <p>
+        Usually a few hundred dollars, not thousands, because the order only redistributes money you were going to
+        pay anyway. It grows when the balances and rates are far apart: swap in the card-heavy example from the
+        presets and the avalanche saves $1,708 and finishes a month earlier. If two debts share the highest rate
+        or the smallest balance, both methods behave identically until one of them closes.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does the calculator roll a paid-off minimum into the next debt?</summary>
+      <p>
+        Yes, for both the avalanche and the snowball, because that is what the method is: the budget stays the
+        same every month and the payment of a closed debt attacks the next target. The minimums-only row
+        deliberately does not do this — it pays only what each statement asks and stops paying a debt once it is
+        gone, which is why it takes 113 months against 48 with the same starting minimums.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What if my minimum payment is less than the interest?</summary>
+      <p>
+        Then the balance grows even while you pay it, and no ordering can fix that. The calculator says so when it
+        detects it: on a $6,800 card at 27.99%, the monthly interest is $159 and a $100 minimum would leave the
+        balance rising by $59 a month. The only way out is a bigger payment, a lower rate or a hardship
+        arrangement with the lender.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is not counted?</summary>
+      <p>
+        Late fees, annual fees, balance-transfer fees and promotional rates that expire, new borrowing, missed
+        payments, tax treatment of forgiven debt, and any negotiation with a lender. Interest is charged at a
+        constant APR to the cent and the payment is assumed to arrive on time every month. Consolidation loans and
+        hardship programs change the inputs rather than the method.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does paying the smallest balance first ever win on money?</summary>
+      <p>
+        Only when the smallest balance is also the highest rate, in which case both methods pick the same first
+        target. If the smallest balance carries a lower rate, snowball always pays more interest than avalanche
+        with the same budget — the calculator shows exactly how much. What snowball buys is a closed account
+        sooner and a visible win, which is worth something, just not something that shows up in the interest
+        column.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Card APRs: the example's 27.99% is near the top of the range US issuers charge on new general-purpose cards; the average sits in the low twenties.</li>
+      <li>Store cards and personal loans: 20% to 25% is common for retail cards; personal loans are usually lower if your credit is good.</li>
+      <li>Car loans: 8% to 10% for a used car in recent years, depending on credit and term.</li>
+      <li>Student loans: 5% to 7% for federal graduate and undergraduate loans issued recently.</li>
+      <li>Minimums: issuers usually ask for 1% to 3% of the balance with a floor around $25 to $35; the examples use realistic statement amounts.</li>
+      <li>Interest: charged monthly at APR ÷ 12, not daily. A daily-average-balance lender will differ by a few dollars a year.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not a lender or a
+      credit counselor, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h7"/></svg>
+        </span>
+        <span class="brand__text">Debt Payoff Math</span>
+      </p>
+      <p class="muted">Which debt to pay first, and what the order is worth. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Debt Payoff Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

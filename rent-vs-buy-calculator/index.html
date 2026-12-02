@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rent vs. Buy Calculator — What Each Path Leaves You With</title>
+<meta name="description" content="Compare renting and buying on the same starting cash: mortgage, taxes, upkeep and selling costs against rent, with the wealth each path leaves after 1 to 30 years." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/rent-vs-buy-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Rent or Own Math" />
+<meta property="og:title" content="Rent vs. Buy Calculator — What Each Path Leaves You With" />
+<meta property="og:description" content="The same cash buys a house or stays invested. Price both paths month by month and see which one ends up ahead, and when." />
+<meta property="og:url" content="https://naekisa.github.io/rent-vs-buy-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Rent vs. Buy — Wealth After N Years Calculator" />
+<meta name="twitter:description" content="Mortgage, property tax, upkeep and selling costs against rent and an invested portfolio, with the crossover year." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 20 16 46h9v34h50V46h9Z' fill='%23fff'/%3E%3Cpath d='M40 80V60h20v20' fill='%230f766e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/rent-vs-buy-calculator/#app",
+      "name": "Rent vs. Buy Calculator — What Each Path Leaves You With",
+      "url": "https://naekisa.github.io/rent-vs-buy-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compares renting a home with buying one over a chosen number of years, starting from the same cash: mortgage payment and amortization, property tax, insurance, HOA, maintenance and selling costs against rent, renters insurance and an invested portfolio.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Monthly mortgage amortization with a fixed rate and term",
+        "Property tax and maintenance that rise with the house",
+        "Rent that rises every year, plus renters insurance",
+        "Buying costs at the start and selling costs at the end",
+        "The cash you do not put into a house invested at your own return",
+        "Wealth after 1 to 30 years and the month buying catches up"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/rent-vs-buy-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it cheaper to rent or to buy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on how long you stay, and not much else. On the defaults here — a $420,000 house with 10% down at 6.5%, $2,100 of rent rising 3% a year, 3% appreciation and a 5% return on the money not put into the house — renting is $30,329 ahead after ten years, and buying only pulls ahead in year 16 and 3 months. Hold the same house thirty years and buying is $225,058 ahead. Between those two numbers is the whole argument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does buying start so far behind?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the round trip through a house costs money before the house does anything. Closing costs of 2.5% and selling costs of 6% are 8.5% of the price, or $35,700 on a $420,000 home, and they are gone whether the house appreciates or not. Add the fact that the first years of a mortgage are mostly interest, and the buyer's early equity grows more slowly than most people expect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What return does the calculator assume on the money not spent on a house?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Five percent a year, after nothing in particular: a deliberately modest figure, because the point is to compare paths rather than to predict markets. The renter's portfolio starts with the down payment and closing costs and receives, every month, whatever the owner spends beyond the rent. Raise it to 7% and on the defaults buying never catches up inside thirty years; set it to 0% and the renter's cash sits idle, which flatters buying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator count the mortgage interest tax deduction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Tax treatment is left out on purpose, because it depends on your filing status, your other deductions and where you live, and this site does not give tax advice. If you itemize and deduct mortgage interest and property tax, the real cost of owning is lower than shown. The same applies to the capital-gains exclusion on a primary home, which is also excluded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is not counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Private mortgage insurance below 20% down, the mortgage interest and property tax deductions, capital-gains tax, HOA special assessments, the cost of moving, the value of being able to renovate, rent control, and the risk that a house needs a roof or a furnace in year six. Maintenance is entered as a percentage of value a year, which is a planning figure, not a warranty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I sell early?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The holding-period table prices every exit from one year to thirty. Selling inside the first few years is usually the worst case for buying, because the closing and selling costs have had no time to be repaid; on the defaults the buyer is $36,696 behind after one year and $37,871 behind at three. The gap closes slowly, then quickly once the mortgage balance falls and rent has risen past the fixed payment."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Rent or Own Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </span>
+      <span class="brand__text">Rent or Own Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#holding">Years you stay</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Rent or buy: what each one leaves you with after the years you actually stay</h1>
+      <p class="hero__lede">
+        A mortgage payment is not the cost of owning a house, and rent is not money thrown away. Put the same
+        cash into both paths — one buys a house, the other stays invested — and follow them month by month.
+        What you compare at the end is not a payment but what you are worth.
+      </p>
+      <ul class="hero__facts">
+        <li>Same starting cash</li>
+        <li>Real amortization</li>
+        <li>Rent that rises</li>
+        <li>Buying and selling costs</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The house</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="price">Purchase price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="price" name="price" type="number" inputmode="decimal" min="0" step="5000" value="420000" />
+              </div>
+              <p class="hint">The price you would pay today, not what the seller is asking.</p>
+            </div>
+            <div class="field">
+              <label for="appreciation">Home price growth</label>
+              <div class="input-wrap">
+                <input id="appreciation" name="appreciation" type="number" inputmode="decimal" min="-10" max="15" step="0.1" value="3.0" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">Long-run US house prices have risen about 3% to 4% a year before inflation. Local markets differ by a lot.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Mortgage and closing</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="downPct">Down payment</label>
+              <div class="input-wrap">
+                <input id="downPct" name="downPct" type="number" inputmode="decimal" min="0" max="100" step="1" value="10" />
+                <span class="unit">%</span>
+              </div>
+              <p class="hint">The cash you put in. Below 20% most US lenders add mortgage insurance, which this calculator does not charge.</p>
+            </div>
+            <div class="field">
+              <label for="closingPct">Closing costs</label>
+              <div class="input-wrap">
+                <input id="closingPct" name="closingPct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.5" />
+                <span class="unit">% of price</span>
+              </div>
+              <p class="hint">Lender fees, title, appraisal, recording and prepaid interest. Usually 2% to 5%.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="rate">Mortgage rate</label>
+              <div class="input-wrap">
+                <input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="25" step="0.05" value="6.5" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">Fixed rate, before any mortgage insurance.</p>
+            </div>
+            <div class="field">
+              <label for="termYears">Loan term</label>
+              <div class="input-wrap">
+                <select id="termYears" name="termYears">
+                  <option value="10">10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="25">25 years</option>
+                  <option value="30" selected>30 years</option>
+                  <option value="40">40 years</option>
+                </select>
+              </div>
+              <p class="hint">A shorter term lifts the payment and cuts the interest sharply.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>What owning costs every year</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="taxPct">Property tax</label>
+              <div class="input-wrap">
+                <input id="taxPct" name="taxPct" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="1.1" />
+                <span class="unit">% of value / yr</span>
+              </div>
+              <p class="hint">The US effective average is near 1.1%; Texas and New Jersey are above 2%, California well under 1%.</p>
+            </div>
+            <div class="field">
+              <label for="insurance">Home insurance</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="insurance" name="insurance" type="number" inputmode="decimal" min="0" step="50" value="1800" />
+                <span class="unit">/ yr</span>
+              </div>
+              <p class="hint">Hazard insurance and, if required, flood insurance.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="maintPct">Maintenance</label>
+              <div class="input-wrap">
+                <input id="maintPct" name="maintPct" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="1.0" />
+                <span class="unit">% of value / yr</span>
+              </div>
+              <p class="hint">The old rule of thumb is 1% of value a year: roof, furnace, water heater, paint, appliances. It arrives unevenly.</p>
+            </div>
+            <div class="field">
+              <label for="hoa">HOA dues</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="hoa" name="hoa" type="number" inputmode="decimal" min="0" step="5" value="0" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">Zero for a house with no association. Special assessments are not counted.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Renting instead</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="rent">Rent</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="rent" name="rent" type="number" inputmode="decimal" min="0" step="50" value="2100" />
+                <span class="unit">/ mo</span>
+              </div>
+              <p class="hint">For a home you would otherwise buy — the same number of bedrooms, the same area.</p>
+            </div>
+            <div class="field">
+              <label for="rentGrowth">Rent increase</label>
+              <div class="input-wrap">
+                <input id="rentGrowth" name="rentGrowth" type="number" inputmode="decimal" min="-5" max="15" step="0.1" value="3.0" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">Applied at the start of each year. A fixed rent is a real advantage of some leases.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rentersIns">Renters insurance</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="rentersIns" name="rentersIns" type="number" inputmode="decimal" min="0" step="1" value="15" />
+              <span class="unit">/ mo</span>
+            </div>
+            <p class="hint">Contents and liability. Much less than home insurance because the building is not yours.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Selling and investing</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sellPct">Selling costs</label>
+              <div class="input-wrap">
+                <input id="sellPct" name="sellPct" type="number" inputmode="decimal" min="0" max="12" step="0.1" value="6.0" />
+                <span class="unit">% of sale</span>
+              </div>
+              <p class="hint">Commission, transfer tax and seller-side fees. Six percent is the usual US total.</p>
+            </div>
+            <div class="field">
+              <label for="investReturn">Return on invested cash</label>
+              <div class="input-wrap">
+                <input id="investReturn" name="investReturn" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="5.0" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">What the money does if it is not in a house. Five percent is a cautious long-run figure, not a prediction.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="horizonYears">Years you stay</label>
+              <div class="input-wrap">
+                <select id="horizonYears" name="horizonYears">
+                  <option value="3">3 years</option>
+                  <option value="5">5 years</option>
+                  <option value="7">7 years</option>
+                  <option value="10" selected>10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="30">30 years</option>
+                </select>
+              </div>
+              <p class="hint">The input that decides the answer. The table below prices every exit.</p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <div class="input-wrap">
+                <select id="currency" aria-label="Currency">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — euro (€)</option>
+                  <option value="GBP">GBP — pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar ($)</option>
+                  <option value="AUD">AUD — Australian dollar ($)</option>
+                  <option value="NZD">NZD — New Zealand dollar ($)</option>
+                  <option value="INR">INR — Indian rupee (₹)</option>
+                  <option value="KRW">KRW — won (₩)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Which path leaves you ahead</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter a house and a rent to compare the two.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Buying leaves you</span>
+            <span class="kpi__value" id="statBuy">—</span>
+            <span class="kpi__sub" id="statBuySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Renting leaves you</span>
+            <span class="kpi__value" id="statRent">—</span>
+            <span class="kpi__sub" id="statRentSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Difference</span>
+            <span class="kpi__value" id="statGap">—</span>
+            <span class="kpi__sub" id="statGapSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Month one, all-in</span>
+            <span class="kpi__value" id="statMonthly">—</span>
+            <span class="kpi__sub" id="statMonthlySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cash to close</span>
+            <span class="kpi__value" id="statCash">—</span>
+            <span class="kpi__sub" id="statCashSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Net sale at the end</span>
+            <span class="kpi__value" id="statSale">—</span>
+            <span class="kpi__sub" id="statSaleSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Buying pulls ahead</span>
+            <span class="kpi__value" id="statBreakEven">—</span>
+            <span class="kpi__sub" id="statBreakEvenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Mortgage interest paid</span>
+            <span class="kpi__value" id="statInterest">—</span>
+            <span class="kpi__sub" id="statInterestSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Where the money goes over the years you stay</p>
+        <div class="opts-wrap" role="region" aria-label="Buying and renting side by side" tabindex="0">
+        <table class="opts opts--compare" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Path</th>
+              <th scope="col">Cash in</th>
+              <th scope="col">Paid over the years</th>
+              <th scope="col">Value at the end</th>
+              <th scope="col">Still owed</th>
+              <th scope="col">Net wealth</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Buying</th><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>The house and the cash</dt><dd id="detailCash">—</dd></div>
+          <div><dt>Paid over the period</dt><dd id="detailPayments">—</dd></div>
+          <div><dt>The mortgage</dt><dd id="detailLoan">—</dd></div>
+          <div><dt>Selling</dt><dd id="detailSale">—</dd></div>
+          <div><dt>Crossover</dt><dd id="detailBreakEven">—</dd></div>
+        </dl>
+
+        <p class="payback" id="breakEvenNote" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, legal, or tax advice. Mortgage insurance, tax
+          deductions and capital-gains tax are excluded — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="wealth-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">What each path is worth as the years pass</h2>
+    <p class="section__lede">
+      One line is a house you could sell, net of the loan and the commission. The other is the portfolio that
+      started with the same down payment and collected whatever the owner spent beyond the rent. Where they
+      cross is the year buying stops being the expensive choice.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--buy" aria-hidden="true"></span>Buying</li>
+        <li class="legend__item"><span class="legend__key legend__key--rent" aria-hidden="true"></span>Renting</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="holding" aria-labelledby="holding-title">
+    <h2 id="holding-title">The same house at every holding period</h2>
+    <p class="section__lede">
+      A home is not a good or a bad purchase on its own; it is a good or a bad purchase for a number of years.
+      This table reprices both paths for each exit, with the same prices, rent and return.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Wealth by holding period" tabindex="0">
+        <table class="opts opts--holding" id="holdingTable">
+          <thead>
+            <tr>
+              <th scope="col">Years</th>
+              <th scope="col">Buying</th>
+              <th scope="col">Renting</th>
+              <th scope="col">Ahead</th>
+            </tr>
+          </thead>
+          <tbody id="holdingBody">
+            <tr><th scope="row">10</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="holdingNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      The question is not which monthly payment is smaller. It is this: if you start with the same cash, follow
+      the same number of years and count every dollar that leaves and every asset that is left, which path
+      leaves you worth more? Both paths are simulated month by month, because mortgages amortize monthly and
+      rent only steps up once a year.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Monthly mortgage payment</p>
+        <p class="formula__math">P × r ÷ (1 − (1 + r)<sup>−n</sup>)</p>
+        <p class="formula__alt">P is the loan, r the rate ÷ 12, n the term in months. The payment stays fixed; what it buys changes.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">What owning costs a month</p>
+        <p class="formula__math">payment + tax + insurance + HOA + upkeep</p>
+        <p class="formula__alt">Tax and upkeep are a share of the house's value, so they grow as it appreciates. Insurance and HOA are held flat.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">What renting costs a month</p>
+        <p class="formula__math">rent × (1 + g)<sup>year − 1</sup> + renters insurance</p>
+        <p class="formula__alt">Rent steps up once each year; g is entered by you.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The renter's portfolio</p>
+        <p class="formula__math">balance × (1 + i ÷ 12) + (owner − renter)</p>
+        <p class="formula__alt">Starts at the down payment plus closing costs. Each month the difference in outlay is invested, or drawn back out if rent is the dearer one.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">What the buyer owns</p>
+        <p class="formula__math">value × (1 − selling %) − loan balance</p>
+        <p class="formula__alt">The house is marked at what it appreciated to, then sold: commission and fees come off, then the bank.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The comparison</p>
+        <p class="formula__math">buyer's ending wealth − renter's ending wealth</p>
+        <p class="formula__alt">Positive means buying won, negative means renting did. The crossover month is the first month that turns positive.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      A $420,000 house with 10% down is a $378,000 loan at 6.5% for 30 years: <strong>$2,389</strong> a month of
+      principal and interest. Property tax at 1.1% of value adds $385 in the first month, insurance $150 and
+      maintenance at 1% of value $350, so owning costs <strong>$3,276</strong> in month one. Closing costs at
+      2.5% plus the $42,000 down payment mean <strong>$52,500</strong> leaves your account on day one.
+    </p>
+    <p>
+      Renting the same home costs $2,100 plus $15 of renters insurance, and the rent rises 3% each year. Over ten
+      years the owner pays <strong>$407,453</strong> — of which $286,706 is mortgage payment, and only $57,546 of
+      that is principal rather than interest — while the renter pays <strong>$290,690</strong>. The renter also
+      invests the $52,500 and the $1,161 a month the owner spends beyond rent, which at 5% becomes
+      <strong>$240,453</strong>.
+    </p>
+    <p>
+      The house is worth <strong>$564,445</strong> after ten years of 3% appreciation. Selling it costs 6%, or
+      $33,867, and $320,454 is still owed to the bank, so the owner walks away with <strong>$210,124</strong>.
+      Renting is ahead by <strong>$30,329</strong>. The crossover is in <strong>year 16 and 3 months</strong>,
+      and by year 30 buying is $225,058 ahead.
+    </p>
+
+    <h3>What moves the answer</h3>
+    <p>
+      Four inputs matter more than the other twenty. <strong>How long you stay</strong> is the largest: the
+      buyer is $36,696 behind after one year and $37,871 behind after three, because the 8.5% round trip through
+      closing and selling has not been repaid; the gap is $8,503 at fifteen years and becomes a $34,469 lead at
+      twenty. <strong>Home appreciation</strong> comes next: at 5% a year instead of 3%, buying is $69,057 ahead
+      at ten years and crosses over in year four and a half. <strong>The return on the money not spent</strong>
+      is the mirror image: at 7%, renting is $68,286 ahead at ten years and buying never catches up inside
+      thirty. <strong>Rent</strong> is the fourth: at $2,500 instead of $2,100, buying is $40,017 ahead after ten
+      years and the crossover moves to year six.
+    </p>
+    <p>
+      The mortgage rate matters less than people expect over a long horizon, because a lower payment is partly
+      offset by buying more house. At 5% instead of 6.5% the payment falls to $2,029, owning costs $2,916 a
+      month, and buying is $38,558 ahead after ten years — a real effect, but a smaller one than the holding
+      period or the appreciation rate.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Private mortgage insurance, which is charged below 20% down and can add 0.3% to 1.5% of the loan a year.</li>
+      <li>The mortgage interest and property tax deductions, and the capital-gains exclusion on a primary home — tax treatment is out of scope.</li>
+      <li>HOA special assessments, which arrive without warning and are not a monthly number.</li>
+      <li>Moving costs, both ways, and the value of being able to renovate or keep a pet.</li>
+      <li>Rent control and lease security, which can be worth a lot in some cities and nothing in others.</li>
+      <li>Liquidity: a house takes months to sell, and selling at the wrong moment is expensive.</li>
+      <li>Local variation in closing costs, property tax, insurance and appreciation, which can exceed every effect above.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is it cheaper to rent or to buy?</summary>
+      <p>
+        It depends on how long you stay, and not much else. On the defaults here — a $420,000 house with 10% down
+        at 6.5%, $2,100 of rent rising 3% a year, 3% appreciation and a 5% return on the money not put into the
+        house — renting is $30,329 ahead after ten years, and buying only pulls ahead in year 16 and 3 months.
+        Hold the same house thirty years and buying is $225,058 ahead. Between those two numbers is the whole
+        argument.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does buying start so far behind?</summary>
+      <p>
+        Because the round trip through a house costs money before the house does anything. Closing costs of 2.5%
+        and selling costs of 6% are 8.5% of the price, or $35,700 on a $420,000 home, and they are gone whether
+        the house appreciates or not. Add the fact that the first years of a mortgage are mostly interest, and
+        the buyer's early equity grows more slowly than most people expect.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What return does the calculator assume on the money not spent on a house?</summary>
+      <p>
+        Five percent a year, after nothing in particular: a deliberately modest figure, because the point is to
+        compare paths rather than to predict markets. The renter's portfolio starts with the down payment and
+        closing costs and receives, every month, whatever the owner spends beyond the rent. Raise it to 7% and on
+        the defaults buying never catches up inside thirty years; set it to 0% and the renter's cash sits idle,
+        which flatters buying.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does the calculator count the mortgage interest tax deduction?</summary>
+      <p>
+        No. Tax treatment is left out on purpose, because it depends on your filing status, your other deductions
+        and where you live, and this site does not give tax advice. If you itemize and deduct mortgage interest
+        and property tax, the real cost of owning is lower than shown. The same applies to the capital-gains
+        exclusion on a primary home, which is also excluded.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is not counted?</summary>
+      <p>
+        Private mortgage insurance below 20% down, the mortgage interest and property tax deductions,
+        capital-gains tax, HOA special assessments, the cost of moving, the value of being able to renovate, rent
+        control, and the risk that a house needs a roof or a furnace in year six. Maintenance is entered as a
+        percentage of value a year, which is a planning figure, not a warranty.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What if I sell early?</summary>
+      <p>
+        The holding-period table prices every exit from one year to thirty. Selling inside the first few years is
+        usually the worst case for buying, because the closing and selling costs have had no time to be repaid;
+        on the defaults the buyer is $36,696 behind after one year and $37,871 behind at three. The gap closes
+        slowly, then quickly once the mortgage balance falls and rent has risen past the fixed payment.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Mortgage rate: 6.5% for a 30-year fixed loan sits in the middle of the range US lenders have quoted over the past several years. Your own quote beats it.</li>
+      <li>Closing costs: 2% to 5% of the price, depending on state and loan; 2.5% is a plain-vanilla purchase with a conventional loan.</li>
+      <li>Selling costs: about 6% of the sale price in the US, mostly commission plus transfer taxes and title.</li>
+      <li>Property tax: an effective US average near 1.1% of value, from published state-level effective-rate surveys.</li>
+      <li>Maintenance: the long-standing 1%-of-value-a-year planning rule. Real spending is lumpy and front-loaded in older houses.</li>
+      <li>Appreciation: 3% a year, near the long-run nominal growth of US house prices, not a forecast for any city.</li>
+      <li>Rent growth: 3% a year, near long-run US rent inflation. Investment return: 5% a year, deliberately below the long-run stock market figure.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not a lender, a
+      broker or an adviser, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+        </span>
+        <span class="brand__text">Rent or Own Math</span>
+      </p>
+      <p class="muted">What a home leaves you with, not just what it costs a month. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Rent or Own Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -15,6 +15,8 @@ its own folder so more can be added without touching the others.
 - Tankless vs tank water heater: https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/
 - Metal vs asphalt shingle roof: https://naekisa.github.io/metal-vs-shingle-roof-calculator/
 - Mortgage refinance break-even: https://naekisa.github.io/refinance-break-even-calculator/
+- Rent vs buy: https://naekisa.github.io/rent-vs-buy-calculator/
+- Debt avalanche vs snowball: https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/
 
 Everything is plain static HTML/CSS/JS. No build step, no backend and no CDN. The only third-party
 script is the Google Analytics 4 tag (`G-G8QQCY7FJ4`) present on every page; calculator inputs are
@@ -27,7 +29,7 @@ never sent anywhere and nothing is stored about them.
 ├── index.html                 hub page (tool cards)
 ├── styles.css                 hub styles
 ├── robots.txt                 allow all + every sitemap
-├── sitemap.xml                hub and the eleven app URLs
+├── sitemap.xml                hub and the thirteen app URLs
 ├── ev-charge-calculator/      app 1 — EV charging cost & gas savings
 ├── car-buy-vs-lease-calculator/    app 2 — cash vs loan vs lease true cost
 ├── solar-battery-payback-calculator/ app 3 — solar + battery payback
@@ -39,6 +41,8 @@ never sent anywhere and nothing is stored about them.
 ├── tankless-vs-tank-water-heater-calculator/  app 9 — tankless vs tank water heater
 ├── metal-vs-shingle-roof-calculator/  app 10 — metal vs asphalt shingle roof
 ├── refinance-break-even-calculator/   app 11 — mortgage refinance break-even
+├── rent-vs-buy-calculator/       app 12 — rent or buy wealth after N years
+├── debt-avalanche-vs-snowball-calculator/  app 13 — debt payoff order
 │   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
 │   ├── styles.css
 │   ├── calc.js                pure calculation core (no DOM)
@@ -47,11 +51,15 @@ never sent anywhere and nothing is stored about them.
 │   ├── privacy.html
 │   ├── contact.html
 │   ├── sitemap.xml            the app's own sitemap
-│   └── tests/                 QuickJS unit tests, DOM-stub UI tests, render checks
+│   └── tests/                 QuickJS unit tests, Python parity model, render checks
 └── tests/
     ├── site_check.py          static checks for the hub and cross-page links
     ├── hub_render.py          Playwright render check + screenshots for the hub
+    ├── check_2026_12_03.py    static + Playwright checks for apps 12 and 13
     └── calc_parity.py         independent Python models vs calc.js (apps 5–11)
+
+Each app 12/13 folder also carries `tests/calc.test.js` (QuickJS) and `tests/parity.py`
+(independent Python model, randomised).
 ```
 
 ## Run locally

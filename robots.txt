@@ -13,3 +13,5 @@ Sitemap: https://naekisa.github.io/ev-vs-hybrid-tco-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/metal-vs-shingle-roof-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/refinance-break-even-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/rent-vs-buy-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/sitemap.xml

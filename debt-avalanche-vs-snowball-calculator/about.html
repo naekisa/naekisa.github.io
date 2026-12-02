@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Debt Payoff Math</title>
+<meta name="description" content="What the debt avalanche vs. snowball calculator does, how interest, minimums and rollover are modeled, and which assumptions it uses or leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Debt Payoff Math" />
+<meta property="og:url" content="https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M20 34h60M20 50h44M20 66h30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Debt Payoff Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h7"/></svg>
+      </span>
+      <span class="brand__text">Debt Payoff Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>The order of your debts is worth a few hundred dollars. The size of your payment is worth thousands</h1>
+    <p class="hero__lede">
+      Debt Payoff Math simulates every month of three payoff plans — avalanche, snowball and minimums only — and
+      reports the interest, the debt-free month and the order in which each debt actually clears.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      Enter up to four debts with their balances, APRs and the minimum each statement asks for, then say how much
+      extra you can put on top. The calculator runs the avalanche (highest rate first) and the snowball (smallest
+      balance first) at the same monthly budget, plus a minimums-only run with no extra payment and no rollover.
+      For each plan you get total interest, the month the last debt clears, total paid, and the month each debt
+      reaches zero.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The six steps are printed on the <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Interest:</strong> each balance is charged APR ÷ 12 every month before anything is paid.</li>
+      <li><strong>Budget:</strong> the sum of your minimums plus your extra payment, held constant for the whole run.</li>
+      <li><strong>Minimums first:</strong> every debt gets its minimum, capped at what is owed.</li>
+      <li><strong>Target:</strong> the remainder goes to the highest rate or the smallest balance, and continues down that order if the target closes inside the month.</li>
+      <li><strong>Rollover:</strong> a closed debt's minimum stays in the budget and attacks the next target.</li>
+      <li><strong>Minimums only:</strong> the control run, where the budget shrinks as debts close and nothing is rolled over.</li>
+    </ul>
+
+    <h2>Why the two methods differ so little</h2>
+    <p>
+      On the example debts — $35,400 at a weighted 12.23% APR, $900 a month — the avalanche finishes in 48 months
+      and $7,445 of interest, the snowball in 48 months and $7,707. Both orders pay the same $42,000-odd; the
+      difference is the <strong>$262</strong> of interest that the higher-rate debt would have charged while you
+      were busy clearing the smaller one.
+    </p>
+    <p>
+      The gap widens when the balances and the rates disagree. The card-heavy example in the presets has a $2,900
+      store card at 19.99% sitting next to a $12,500 card at 27.99%: snowball clears the store card by month 12,
+      avalanche keeps paying the big card down, and the difference is <strong>$1,708</strong> and one month. Even
+      then, the extra payment is the larger lever: minimums only takes 113 months and $15,249 on the example
+      debts.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> late and annual fees, balance-transfer offers and expiring
+      promotional rates, new borrowing, missed payments, consolidation loans, hardship programs and the tax
+      treatment of forgiven debt. Each of those changes the effective rate, and none of them is knowable from the
+      numbers you type.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Card and store card:</strong> 27.99% and 21.99%, near the top of what US issuers charge, because the people who need this calculator usually hold the expensive kind.</li>
+      <li><strong>Car loan:</strong> 9.5% for a used-car loan with average credit.</li>
+      <li><strong>Student loan:</strong> 5.9%, a recent federal rate.</li>
+      <li><strong>Minimums:</strong> realistic statement amounts, roughly 1% to 3% of each balance with a floor.</li>
+      <li><strong>Extra:</strong> $200 a month, which is a common figure and enough to make the comparison interesting.</li>
+    </ul>
+    <p>
+      Your own statements beat every one of these. The examples exist to give you a comparison to correct, not to
+      describe your finances.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any lender, card issuer, debt settlement company or credit counselor, and no
+      company pays for a favourable result. Advertising funds hosting and is kept out of the numbers. No debt
+      product is recommended anywhere on the site.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula, an amortization step or a default looks wrong, write with the number and a source. The content
+      of this calculator was checked in December 2026.
+    </p>
+
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. The values you enter never
+      leave your browser, and nothing on this site is a recommendation to borrow, lend, buy or rent.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h7"/></svg>
+        </span>
+        <span class="brand__text">Debt Payoff Math</span>
+      </p>
+      <p class="muted">Which debt to pay first, and what the order is worth. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Debt Payoff Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Rent or Own Math</title>
+<meta name="description" content="What the rent vs. buy calculator does, how the mortgage, tax, upkeep, rent and selling figures are built, and which assumptions it uses or leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/rent-vs-buy-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Rent or Own Math" />
+<meta property="og:url" content="https://naekisa.github.io/rent-vs-buy-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 20 16 46h9v34h50V46h9Z' fill='%23fff'/%3E%3Cpath d='M40 80V60h20v20' fill='%230f766e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Rent or Own Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </span>
+      <span class="brand__text">Rent or Own Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A house is a good purchase for the years you stay in it, and a poor one for the years you do not</h1>
+    <p class="hero__lede">
+      Rent or Own Math compares the two paths from the same starting cash, month by month, and reports what each
+      one leaves you worth — not which monthly payment is smaller.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      Enter a house, a mortgage and the costs that come with owning it; enter the rent for the home you would
+      otherwise buy. The calculator runs both paths at the same time: the buyer pays principal, interest, property
+      tax, insurance, HOA dues and maintenance, and sells at the end; the renter pays rent and renters insurance
+      and invests the down payment, the closing costs and whatever the owner spends beyond the rent. At any year
+      you choose, the two ending wealth figures are compared.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The six steps are printed on the <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Mortgage:</strong> a fixed-rate amortization at the rate and term you enter, with a payment that never changes.</li>
+      <li><strong>Owning:</strong> payment plus property tax and maintenance as a share of the house's value, plus insurance and HOA dues.</li>
+      <li><strong>Renting:</strong> rent that steps up once a year, plus renters insurance.</li>
+      <li><strong>The portfolio:</strong> the down payment and closing costs invested at your return, plus or minus the monthly difference in outlay.</li>
+      <li><strong>The house:</strong> marked at what it appreciated to, less selling costs and the loan balance.</li>
+      <li><strong>The answer:</strong> ending wealth on each path, and the first month the buyer is ahead.</li>
+    </ul>
+
+    <h2>Why the answer depends on the holding period</h2>
+    <p>
+      On the defaults — $420,000, 10% down at 6.5%, $2,100 of rent rising 3% a year, 3% appreciation and a 5%
+      return — the buyer is <strong>$36,696</strong> behind after one year and <strong>$37,871</strong> behind
+      after three, because the 8.5% of the price that closing and selling consume has had no time to be repaid.
+      At ten years the gap is <strong>$30,329</strong>; at fifteen it is <strong>$8,503</strong>; at twenty the
+      buyer is <strong>$34,469</strong> ahead; at thirty, <strong>$225,058</strong> ahead.
+    </p>
+    <p>
+      The crossover on those numbers is year 16 and 3 months. Nothing about the house changes at that point:
+      the mortgage balance has fallen, the rent has risen past the fixed payment, and the appreciation has
+      compounded on a larger base than the renter's portfolio.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> private mortgage insurance, the mortgage interest and
+      property tax deductions, capital-gains tax, HOA special assessments, moving costs, rent control, and the
+      risk of an expensive repair in a bad year. Several of those can move the decision more than a percentage
+      point of rate does.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Mortgage:</strong> 30-year fixed at 6.5%, a mid-range US quote from recent years.</li>
+      <li><strong>Closing:</strong> 2.5% of the price; <strong>selling:</strong> 6% of the sale price, the usual US total with commission.</li>
+      <li><strong>Property tax:</strong> 1.1% of value a year, near the US effective average; <strong>maintenance:</strong> 1% of value a year.</li>
+      <li><strong>Appreciation:</strong> 3% a year, near long-run nominal US house-price growth.</li>
+      <li><strong>Rent:</strong> $2,100 a month for a comparable home, rising 3% a year; renters insurance $15 a month.</li>
+      <li><strong>Investment return:</strong> 5% a year, intentionally below the long-run stock market figure.</li>
+    </ul>
+    <p>
+      Your own quote, tax bill and market beat every one of these. The defaults exist to give you a comparison to
+      correct, not to describe your city.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any lender, brokerage, landlord or real-estate agent, and no company pays
+      for a favourable result. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula, a conversion or a default looks wrong, write with the number and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. The values you enter never
+      leave your browser, and nothing on this site is a recommendation to borrow, lend, buy or rent.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+        </span>
+        <span class="brand__text">Rent or Own Math</span>
+      </p>
+      <p class="muted">What a home leaves you with. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Rent or Own Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
