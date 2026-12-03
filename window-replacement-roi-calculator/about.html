@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Window Payback Math</title>
+<meta name="description" content="What the window replacement calculator does, how U-factor, solar heat gain and degree days become dollars, and which assumptions it deliberately leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/window-replacement-roi-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Window Payback Math" />
+<meta property="og:url" content="https://naekisa.github.io/window-replacement-roi-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Crect x='22' y='18' width='56' height='64' rx='4' fill='%23fff'/%3E%3Cpath d='M50 18v64M22 50h56' stroke='%230f766e' stroke-width='6'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Window Payback Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></svg>
+      </span>
+      <span class="brand__text">Window Payback Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>The glass is the easy part to price. Whether it pays for itself is the part nobody quotes</h1>
+    <p class="hero__lede">
+      Window Payback Math turns a window's U-factor and solar heat gain coefficient into therms, kWh and dollars
+      for your own climate and fuel, then puts that yearly saving against the price of the glass — both the full
+      installed cost and the premium over the standard units you might buy anyway.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      Enter the number of windows, their glass area, and the U-factor and solar heat gain coefficient of the old
+      and the new units. Choose a climate or type in your own heating and cooling degree days, say how the house
+      is heated and cooled, and put in the fuel prices from your bills. The calculator returns the energy the
+      windows use now, the energy they would use afterwards, the money between the two, and how long that money
+      takes to repay the price.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The six steps are printed on the <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Conduction:</strong> U-factor times glass area times degree days times 24 — the Btu that cross the glass in a year.</li>
+      <li><strong>Fuel:</strong> those Btu divided by the heating system's seasonal efficiency and the heat in a therm, gallon or kWh.</li>
+      <li><strong>Solar gain:</strong> solar heat gain coefficient times glass area times the sun falling on it, all year, priced as cooling.</li>
+      <li><strong>Cooling:</strong> conduction plus solar gain, divided by the air conditioner's SEER, in kWh.</li>
+      <li><strong>The saving:</strong> old windows' bills minus new windows' bills, in the same house and the same weather.</li>
+      <li><strong>Payback:</strong> the saving accumulated with escalating energy prices, against the net price and against the upgrade premium.</li>
+    </ul>
+
+    <h2>Two paybacks, because there are two questions</h2>
+    <p>
+      "Do new windows pay for themselves?" and "is it worth paying more for better glass?" are different
+      questions with different answers, and quoting only the first is how window sales get argued about. On the
+      defaults — 216 sq ft of single pane at U 1.10 replaced with double-pane low-E argon at U 0.28 — the saving
+      is <strong>$451</strong> a year, the full price is <strong>$13,800</strong> and the payback is
+      <strong>22 years and 10 months</strong>. The premium over standard units is <strong>$3,600</strong>, repaid
+      in <strong>7 years and 3 months</strong>.
+    </p>
+    <p>
+      Neither number is wrong. The first is what a homeowner asks before deciding whether to replace anything.
+      The second is what matters once a failed seal or a broken sash has made the replacement unavoidable, and
+      only the choice of glass is still open.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> the winter solar gain a lower SHGC gives up, air leakage
+      around frames, heat pump balance points, shading from trees and blinds, comfort, noise, resale value and
+      rebates that depend on a whole-house audit. Several of those can be worth more than the energy saving
+      itself.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Windows:</strong> 12 units of 18 sq ft of glass, single pane clear (U 1.10, SHGC 0.76) replaced with double-pane low-E argon (U 0.28, SHGC 0.25).</li>
+      <li><strong>Climate:</strong> 5,000 heating and 1,300 cooling degree days, near the middle of the US distribution.</li>
+      <li><strong>Heating and cooling:</strong> a 92% AFUE gas furnace at $1.30 a therm, and a SEER 14.3 air conditioner at $0.17 a kWh.</li>
+      <li><strong>Prices:</strong> $1,150 installed per high-performance window and $850 for a standard one. No incentive is applied: the federal 25C credit for windows ended for property placed in service after 31 December 2025.</li>
+      <li><strong>Escalation:</strong> energy prices rising 2.5% a year, close to the long-run US average.</li>
+    </ul>
+    <p>
+      Your own glazing label, utility bill and installer quote beat every one of these. The defaults exist to
+      give you a comparison to correct, not to describe your house.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any window manufacturer, dealer or installer, and no company pays for a
+      favourable result. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula, a conversion or a default looks wrong, write with the number and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. The values you enter never leave
+      your browser, and nothing on this site is a recommendation to buy or install anything.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></svg>
+        </span>
+        <span class="brand__text">Window Payback Math</span>
+      </p>
+      <p class="muted">What glass saves and what it costs, in the same units. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Window Payback Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

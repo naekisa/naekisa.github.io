@@ -55,6 +55,8 @@ APPS = [
     "refinance-break-even-calculator",
     "rent-vs-buy-calculator",
     "debt-avalanche-vs-snowball-calculator",
+    "home-equity-loan-vs-heloc-calculator",
+    "window-replacement-roi-calculator",
 ]
 card_links = [a["href"] for a in soup.select(".card__title a, .card__cta")]
 for slug in APPS:
@@ -66,7 +68,7 @@ for slug in APPS:
           f"hub: {slug}/ has a sitemap")
     check(os.path.exists(os.path.join(ROOT, slug, "styles.css")),
           f"hub: {slug}/ has its stylesheet")
-check("13 live" in soup.get_text(" "), "hub: live counter says thirteen")
+check("15 live" in soup.get_text(" "), "hub: live counter says fifteen")
 
 # every local link resolves to a file or directory
 broken = []
@@ -93,7 +95,7 @@ ld = json.loads(soup.find("script", type="application/ld+json").string)
 nodes = ld.get("@graph", [])
 check(any(n.get("@type") == "WebSite" for n in nodes), "hub: WebSite JSON-LD")
 items = next((n for n in nodes if n.get("@type") == "ItemList"), None)
-check(items is not None and len(items.get("itemListElement", [])) == 13, "hub: ItemList JSON-LD with thirteen tools")
+check(items is not None and len(items.get("itemListElement", [])) == 15, "hub: ItemList JSON-LD with fifteen tools")
 if items:
     urls = [e["item"]["url"] for e in items["itemListElement"]]
     for slug in APPS:
@@ -105,7 +107,7 @@ ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [loc.text for loc in tree.getroot().findall("sm:url/sm:loc", ns)]
 check("https://naekisa.github.io/" in locs, "root sitemap: hub URL")
 check("https://naekisa.github.io/ev-charge-calculator/" in locs, "root sitemap: app URL")
-check(len(locs) == 14, f"root sitemap: fourteen URLs ({len(locs)})")
+check(len(locs) == 16, f"root sitemap: sixteen URLs ({len(locs)})")
 for slug in APPS:
     check(f"https://naekisa.github.io/{slug}/" in locs, f"root sitemap: {slug}", str(locs))
 

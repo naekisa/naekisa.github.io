@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Equity Borrowing Math</title>
+<meta name="description" content="What the home equity loan vs. HELOC calculator does, how the payments, draw period, repayment period and cost of credit are built, and which assumptions it leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Equity Borrowing Math" />
+<meta property="og:url" content="https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 18 14 45h9v36h54V45h9Z' fill='%23fff'/%3E%3Cpath d='M36 60h28M50 46v28' stroke='%230f766e' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Equity Borrowing Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9 18.5v-5h6v5"/></svg>
+      </span>
+      <span class="brand__text">Equity Borrowing Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A smaller payment is not a cheaper loan, and a line of credit is built to make you think it is</h1>
+    <p class="hero__lede">
+      Equity Borrowing Math prices a fixed second mortgage and a variable line on the same amount, then measures
+      what the credit has actually cost at any point — payments made, balance still owed and fees together.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      Enter the house, the mortgage still owed and the amount you want to take out. Then enter the terms of a
+      fixed-rate home equity loan and of a HELOC. The calculator runs both schedules month by month and reports
+      the payment in each phase, the interest over the whole term, and the cost of credit at the year you choose.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The six steps are printed on the <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Borrowing room:</strong> the home's value times a combined loan-to-value limit, less the first mortgage.</li>
+      <li><strong>The loan:</strong> a fixed-rate amortization at the rate and term you enter, with a payment that never moves.</li>
+      <li><strong>The draw:</strong> interest only on the borrowed balance, for as many years as you enter.</li>
+      <li><strong>The repayment:</strong> the balance amortized over the repayment period at the line's rate.</li>
+      <li><strong>Fees:</strong> the loan's closing costs at the start; the line's closing fee and annual fee as they are paid.</li>
+      <li><strong>The answer:</strong> the cost of credit each month, and the month the line stops being the cheaper of the two.</li>
+    </ul>
+
+    <h2>Why the horizon matters more than the rate</h2>
+    <p>
+      On the defaults — $60,000 borrowed, a 15-year loan at 8.25% and a line at 8% with a 10-year draw and 20
+      years of repayment — the line is cheaper for the first 51 months. At three years it has cost
+      <strong>$705</strong> less than the fixed loan. At five years the loan is <strong>$667</strong> ahead, at
+      ten years <strong>$8,911</strong>, and once the loan is repaid at fifteen it has cost
+      <strong>$45,975</strong> in total against the line's <strong>$71,377</strong>.
+    </p>
+    <p>
+      Nothing about the line changes at month 51. It is the same rate against the same balance. What changes is
+      that the fixed loan's interest has been falling every month while the line's has not, because the loan is
+      repaying principal and the line, in its draw period, is not.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> the itemized deduction for home equity interest, early-closure
+      fees, state recording costs, variable-rate caps, negative amortization, and the risk that a lender freezes an
+      unused line. Several of those can move the decision more than a quarter point of rate does.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>House:</strong> $500,000, with $280,000 still owed — 56% loan-to-value and $145,000 of borrowing room at 85% across all loans.</li>
+      <li><strong>Fixed loan:</strong> 8.25% for 15 years, with closing costs at 2% of the amount.</li>
+      <li><strong>Line:</strong> 8.00% variable, a 10-year interest-only draw, 20 years of repayment, and a $50 annual fee.</li>
+      <li><strong>Structure:</strong> no rate change in the default schedule; the stress tests add one, two and three points.</li>
+    </ul>
+    <p>
+      Your own quote, credit score and property beat every one of these. The defaults exist to give you a
+      comparison to correct, not to describe your lender.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any bank, credit union, broker or lender, and no company pays for a
+      favourable result. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula, a conversion or a default looks wrong, write with the number and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. The values you enter never leave
+      your browser, and nothing on this site is a recommendation to borrow, lend or refinance.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9 18.5v-5h6v5"/></svg>
+        </span>
+        <span class="brand__text">Equity Borrowing Math</span>
+      </p>
+      <p class="muted">What borrowing against a house costs. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Equity Borrowing Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

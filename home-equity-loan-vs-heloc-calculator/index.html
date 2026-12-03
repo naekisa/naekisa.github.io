@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home Equity Loan vs. HELOC Calculator — What Each Costs</title>
+<meta name="description" content="Compare a fixed home equity loan with a variable HELOC on the same amount: the payment in each phase, the interest, the fees and the true cost of credit at any year." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Equity Borrowing Math" />
+<meta property="og:title" content="Home Equity Loan vs. HELOC Calculator — What Each Costs" />
+<meta property="og:description" content="The same $60,000 out of the same house: a fixed second mortgage against a ten-year interest-only draw. Payments, interest, fees and the cost of credit by year." />
+<meta property="og:url" content="https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Home Equity Loan vs. HELOC — Cost of Credit Calculator" />
+<meta name="twitter:description" content="A lower payment that never touches the balance is not a saving. Price both products on the same amount and see the year the line turns dearer." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M50 18 14 45h9v36h54V45h9Z' fill='%23fff'/%3E%3Cpath d='M36 60h28M50 46v28' stroke='%230f766e' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/#app",
+      "name": "Home Equity Loan vs. HELOC Calculator — What Each Costs",
+      "url": "https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compares a fixed-rate home equity loan with a variable-rate HELOC on the same borrowed amount: the monthly payment in each phase, interest over the full schedule, fees, and the net cost of credit at any month.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Borrowing room from the home's value, the mortgage and a combined loan-to-value limit",
+        "Fixed-rate amortization for the home equity loan",
+        "Interest-only draw period and amortizing repayment period for the HELOC",
+        "Cost of credit month by month, so a lower payment is not mistaken for a saving",
+        "The month the line stops being the cheaper product",
+        "A rate-shock table at +1, +2 and +3 points"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a HELOC cheaper than a home equity loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the defaults here — $60,000 borrowed, a fixed loan at 8.25% for 15 years and a line at 8% with a 10-year interest-only draw and 20 years of repayment — the line is cheaper at first and dearer later. Its payment is $400 a month against $582, and at three years the line has cost $705 less. That flips in month 51, and by ten years the line has cost $48,500 against the loan's $39,589. Over the full schedules the loan charges $44,775 of interest and the line $108,447."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is a lower HELOC payment not a saving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "During the draw period the payment is interest only, so none of it reduces the $60,000. The fixed loan charges a higher rate but starts repaying principal in month one, so its interest falls every month while the line's stays at the same balance. A smaller payment buys cash flow, not progress. The calculator reports cost of credit — payments made, plus the balance still owed, plus fees, less the amount borrowed — so the two products are compared on the same footing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the HELOC draw period ends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The balance stops being interest-only and is amortized over the repayment period — twenty years by default here — so the payment rises from $400 to $502 in month 121. That is the moment the product gets expensive: a 20-year loan on a balance that never shrank accrues $60,448 of interest on top of the $48,000 already paid during the draw. Lenders usually offer a longer repayment period, which lowers the payment and raises the interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the cost of credit calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For every month it adds up the payments made so far, the balance still owed, and the fees paid, then subtracts the amount borrowed. At month zero that is just the fees; for a fully repaid loan it is the total interest plus fees. In between it answers a useful question: if you settled the balance this month, what would the borrowing have cost you? Comparing total payments alone would flatter whichever product pays slower."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator count the tax deduction for home equity interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Since the 2017 tax law, interest on home equity debt is deductible only when the money was used to buy, build or substantially improve the home that secures it, and only inside the mortgage-interest limits. Whether your loan qualifies depends on how you spend it and on your own return, and this site does not give tax advice. If your interest is deductible, the real after-tax cost of both products is lower than shown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which product has lower closing costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the line. A fixed home equity loan is priced like a mortgage, with an appraisal, title work and recording fees that commonly run 2% to 5% of the amount — 2%, or $1,200, is entered here. Many HELOCs have no closing costs at all, but carry an annual fee, here $50 a year, and often an early-closure fee if you pay the line off and close it within two or three years. That early-closure fee is not counted by this calculator."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Equity Borrowing Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9 18.5v-5h6v5"/></svg>
+      </span>
+      <span class="brand__text">Equity Borrowing Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#horizons">By year</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>A fixed home equity loan or a line of credit: what each costs to borrow the same money</h1>
+      <p class="hero__lede">
+        Both take cash out of the same house. The loan hands it over at a fixed rate and starts repaying
+        principal in the first month. The line lets you draw for years paying interest only, then asks for the
+        balance over a repayment period. The payments are easy to compare — the cost of the credit is not.
+      </p>
+      <ul class="hero__facts">
+        <li>Same amount borrowed</li>
+        <li>Fixed against variable</li>
+        <li>Draw and repayment phases</li>
+        <li>Cost of credit by year</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The house and the request</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="homeValue">Home value</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="homeValue" name="homeValue" type="number" inputmode="decimal" min="0" step="5000" value="500000" />
+              </div>
+              <p class="hint">A recent appraisal or a conservative estimate of what it would sell for.</p>
+            </div>
+            <div class="field">
+              <label for="mortgageBalance">Mortgage still owed</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="mortgageBalance" name="mortgageBalance" type="number" inputmode="decimal" min="0" step="1000" value="280000" />
+              </div>
+              <p class="hint">The first mortgage's payoff balance, from your latest statement.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="maxCltv">Combined loan-to-value limit</label>
+              <div class="input-wrap">
+                <input id="maxCltv" name="maxCltv" type="number" inputmode="decimal" min="50" max="100" step="5" value="85" />
+                <span class="unit">%</span>
+              </div>
+              <p class="hint">Most US lenders stop at 80% to 90% of the home's value across all loans. 85% is a common second-mortgage cap.</p>
+            </div>
+            <div class="field">
+              <label for="amount">Amount borrowed</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="1000" value="60000" />
+              </div>
+              <p class="hint">The same figure is applied to both products, so the comparison is like for like.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>The fixed-rate home equity loan</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="helRate">Interest rate</label>
+              <div class="input-wrap">
+                <input id="helRate" name="helRate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="8.25" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">Fixed for the whole term. Second-mortgage rates usually sit above first-mortgage rates.</p>
+            </div>
+            <div class="field">
+              <label for="helTerm">Term</label>
+              <div class="input-wrap">
+                <select id="helTerm" name="helTerm">
+                  <option value="5">5 years</option>
+                  <option value="7">7 years</option>
+                  <option value="10">10 years</option>
+                  <option value="12">12 years</option>
+                  <option value="15" selected>15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="25">25 years</option>
+                  <option value="30">30 years</option>
+                </select>
+              </div>
+              <p class="hint">Fifteen and twenty years are the usual choices. A shorter term costs more per month and much less in interest.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="helClosing">Closing costs</label>
+              <div class="input-wrap">
+                <input id="helClosing" name="helClosing" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2" />
+                <span class="unit">% of loan</span>
+              </div>
+              <p class="hint">Appraisal, title search, recording and lender fees. Commonly 2% to 5% of the amount borrowed.</p>
+            </div>
+            <div class="field">
+              <label for="helFlatFee">Other loan fees</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="helFlatFee" name="helFlatFee" type="number" inputmode="decimal" min="0" step="50" value="0" />
+              </div>
+              <p class="hint">An application or origination fee quoted as a flat amount rather than a percentage.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>The line of credit</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="helocRate">Interest rate</label>
+              <div class="input-wrap">
+                <input id="helocRate" name="helocRate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="8.00" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">The current rate, usually the prime rate plus a margin. It moves with the index.</p>
+            </div>
+            <div class="field">
+              <label for="drawYears">Draw period</label>
+              <div class="input-wrap">
+                <select id="drawYears" name="drawYears">
+                  <option value="0">none</option>
+                  <option value="5">5 years</option>
+                  <option value="7">7 years</option>
+                  <option value="10" selected>10 years</option>
+                </select>
+              </div>
+              <p class="hint">Interest-only years at the start. Ten years is the standard US HELOC structure.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="repayYears">Repayment period</label>
+              <div class="input-wrap">
+                <select id="repayYears" name="repayYears">
+                  <option value="5">5 years</option>
+                  <option value="10">10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20" selected>20 years</option>
+                  <option value="25">25 years</option>
+                  <option value="30">30 years</option>
+                </select>
+              </div>
+              <p class="hint">How the balance is amortized once the draw ends. A longer period lowers the payment and raises the interest.</p>
+            </div>
+            <div class="field">
+              <label for="rateChange">Rate change</label>
+              <div class="input-wrap">
+                <input id="rateChange" name="rateChange" type="number" inputmode="decimal" min="-3" max="6" step="0.25" value="0" />
+                <span class="unit">pts</span>
+              </div>
+              <p class="hint">A stress test applied to the whole schedule — the draw payments rise too. Leave at zero for the rate shown in the quote.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="helocClosing">Closing costs</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="helocClosing" name="helocClosing" type="number" inputmode="decimal" min="0" step="25" value="0" />
+              </div>
+              <p class="hint">Many lenders waive these on a line. If yours charges, put the figure here.</p>
+            </div>
+            <div class="field">
+              <label for="helocAnnual">Annual fee</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="helocAnnual" name="helocAnnual" type="number" inputmode="decimal" min="0" step="10" value="50" />
+                <span class="unit">/ yr</span>
+              </div>
+              <p class="hint">Charged whether you use the line or not. Some lenders waive it if you keep a balance.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Your comparison</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="horizonYears">Years until you settle it</label>
+              <div class="input-wrap">
+                <select id="horizonYears" name="horizonYears">
+                  <option value="3">3 years</option>
+                  <option value="5">5 years</option>
+                  <option value="7">7 years</option>
+                  <option value="10" selected>10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="25">25 years</option>
+                </select>
+              </div>
+              <p class="hint">When you sell the house, refinance or otherwise clear the debt. The table below prices every horizon.</p>
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <div class="input-wrap">
+                <select id="currency" aria-label="Currency">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — euro (€)</option>
+                  <option value="GBP">GBP — pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar ($)</option>
+                  <option value="AUD">AUD — Australian dollar ($)</option>
+                  <option value="NZD">NZD — New Zealand dollar ($)</option>
+                  <option value="INR">INR — Indian rupee (₹)</option>
+                  <option value="KRW">KRW — won (₩)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Which one costs less</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter a home and an amount to compare the two.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Borrowing room</span>
+            <span class="kpi__value" id="statRoom">—</span>
+            <span class="kpi__sub" id="statRoomSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Loan payment</span>
+            <span class="kpi__value" id="statHelPay">—</span>
+            <span class="kpi__sub" id="statHelPaySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Line payment, draw</span>
+            <span class="kpi__value" id="statLineNow">—</span>
+            <span class="kpi__sub" id="statLineNowSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Line payment, after</span>
+            <span class="kpi__value" id="statLineAfter">—</span>
+            <span class="kpi__sub" id="statLineAfterSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Loan interest</span>
+            <span class="kpi__value" id="statHelInterest">—</span>
+            <span class="kpi__sub" id="statHelInterestSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Line interest</span>
+            <span class="kpi__value" id="statLineInterest">—</span>
+            <span class="kpi__sub" id="statLineInterestSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Gap at your horizon</span>
+            <span class="kpi__value" id="statCheaper">—</span>
+            <span class="kpi__sub" id="statCheaperSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Line paid like the loan</span>
+            <span class="kpi__value" id="statSame">—</span>
+            <span class="kpi__sub" id="statSameSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">The same amount through each product</p>
+        <div class="opts-wrap" role="region" aria-label="Home equity loan against the line of credit" tabindex="0">
+        <table class="opts opts--equity" id="compareTable">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Payment now</th>
+              <th scope="col">After draw</th>
+              <th scope="col">Cost of credit</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><th scope="row">Home equity loan</th><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="chart-note">Cost of credit is the payments made so far plus the balance still owed plus fees, less the amount borrowed, at the year you chose.</p>
+
+        <dl class="breakdown">
+          <div><dt>Home value</dt><dd id="detailHouse">—</dd></div>
+          <div><dt>Borrowing</dt><dd id="detailBorrow">—</dd></div>
+          <div><dt>Fixed loan payment</dt><dd id="detailHel">—</dd></div>
+          <div><dt>Line payment</dt><dd id="detailHeloc">—</dd></div>
+          <div><dt>Balance at your horizon</dt><dd id="detailBalance">—</dd></div>
+          <div><dt>Cost of credit, loan</dt><dd id="detailCostHel">—</dd></div>
+          <div><dt>Cost of credit, line</dt><dd id="detailCostHeloc">—</dd></div>
+          <div><dt>Line cheaper until</dt><dd id="detailBreak">—</dd></div>
+          <div><dt>Line paid like the loan</dt><dd id="detailSame">—</dd></div>
+        </dl>
+
+        <p class="payback" id="breakEvenNote" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, legal, or tax advice. The interest deduction,
+          early-closure fees and lender-specific pricing are excluded — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="cost-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">What the borrowing has cost you, month by month</h2>
+    <p class="section__lede">
+      Each line adds up the payments made so far, the balance still owed and the fees paid, then subtracts the
+      amount borrowed. Where the line sits below the fixed loan, borrowing through it has been cheaper to that
+      point. Where it crosses above, the lower payment has stopped buying anything.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--hel" aria-hidden="true"></span>Home equity loan</li>
+        <li class="legend__item"><span class="legend__key legend__key--heloc" aria-hidden="true"></span>HELOC</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="horizons" aria-labelledby="horizon-title">
+    <h2 id="horizon-title">The answer depends on when the debt ends</h2>
+    <p class="section__lede">
+      Most people do not keep a second mortgage for its full term. They sell, refinance or pay it off. The same
+      house and the same $60,000 are repriced below for every exit from three years to twenty-five.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Cost of credit by horizon" tabindex="0">
+        <table class="opts opts--horizon" id="horizonTable">
+          <thead>
+            <tr>
+              <th scope="col">Years</th>
+              <th scope="col">Fixed loan</th>
+              <th scope="col">HELOC</th>
+              <th scope="col">Cheaper</th>
+            </tr>
+          </thead>
+          <tbody id="horizonBody">
+            <tr><th scope="row">10</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="horizonNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="rate-risk" aria-labelledby="risk-title">
+    <h2 id="risk-title">What a variable rate does to the comparison</h2>
+    <p class="section__lede">
+      The fixed loan's payment never changes. The line's does: one point of rate on a $60,000 balance is $50 a
+      month, charged in the draw period as well as the repayment one, and nothing about the schedule waits for
+      the draw to end. This is what the lower starting rate pays you for, and the table is the bill.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="What a rate change does to the line" tabindex="0">
+        <table class="opts opts--shock" id="shockTable">
+          <thead>
+            <tr>
+              <th scope="col">Rate change</th>
+              <th scope="col">Payment after draw</th>
+              <th scope="col">Interest, all years</th>
+              <th scope="col">Cheaper at your horizon</th>
+              <th scope="col">Line cheaper until</th>
+            </tr>
+          </thead>
+          <tbody id="shockBody">
+            <tr><th scope="row">no change</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="shockNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      The two products are not comparable by payment. One is a 15-year fixed loan with a payment that never
+      moves; the other is a 10-year interest-only draw followed by a 20-year repayment. Comparing what leaves
+      your account each month rewards whichever product pays back the least, which is not the same as buying
+      the money cheaply. So both are simulated month by month and measured by what the credit has cost at a
+      chosen point.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">How much you can borrow</p>
+        <p class="formula__math">home × limit − mortgage</p>
+        <p class="formula__alt">The home's value times the maximum combined loan-to-value, less what the first mortgage still owes.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Fixed loan payment</p>
+        <p class="formula__math">P × r ÷ (1 − (1 + r)<sup>−n</sup>)</p>
+        <p class="formula__alt">P the amount, r the rate ÷ 12, n the term in months. Principal and interest, unchanged for the life of the loan.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Line payment during the draw</p>
+        <p class="formula__math">balance × rate ÷ 12</p>
+        <p class="formula__alt">Interest only. The balance stays at the amount borrowed, so the payment does too — until the rate moves.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Line payment after the draw</p>
+        <p class="formula__math">P × r ÷ (1 − (1 + r)<sup>−n</sup>)</p>
+        <p class="formula__alt">The same amortization formula applied to whatever balance is left, over the repayment period.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cost of credit at month m</p>
+        <p class="formula__math">payments + balance + fees − amount</p>
+        <p class="formula__alt">What the borrowing would have cost if you settled it that month. Fees are charged when they are paid: the loan's at the start, the line's annual fee monthly.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The turning point</p>
+        <p class="formula__math">first m where line &gt; loan</p>
+        <p class="formula__alt">The month the line's cost of credit rises above the fixed loan's. Before it, the line is genuinely cheaper; after it, only the payment is smaller.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      A $500,000 house with $280,000 still owed has $220,000 of equity and $145,000 of borrowing room at 85%
+      combined loan-to-value. Borrow $60,000 and the house is at 68% across both loans.
+    </p>
+    <p>
+      The fixed loan at 8.25% for 15 years costs <strong>$582</strong> a month; over the term that is
+      <strong>$44,775</strong> of interest, and closing costs at 2% add <strong>$1,200</strong>. The line at
+      8.00% costs <strong>$400</strong> a month for the first 120 months — all of it interest, none of it
+      principal — and then <strong>$502</strong> a month for 240 months as the $60,000 is repaid. The interest
+      comes to <strong>$108,447</strong>, and the $50 annual fee to $500 in the first decade.
+    </p>
+    <p>
+      At ten years the loan has cost <strong>$39,589</strong> and the line <strong>$48,500</strong>, even though
+      the line's payments are $182 a month smaller. Over the first three years the line is the cheaper one, by
+      <strong>$705</strong>. It stops being cheaper in <strong>month 51</strong>, when four and a quarter years
+      of interest-only payments have bought no reduction at all.
+    </p>
+    <p>
+      There is a third option that neither product's own schedule shows: take the line and pay it as if it were
+      the loan. At <strong>$582</strong> a month the line clears in <strong>175 months</strong> with
+      <strong>$41,808</strong> of interest — five months sooner and $2,967 cheaper than the fixed loan, because
+      the line's rate is a quarter point lower. That works only while the payment is affordable and the rate
+      stays put.
+    </p>
+
+    <h3>What moves the answer</h3>
+    <p>
+      <strong>The rate spread</strong> decides the early years and <strong>the repayment period</strong> decides
+      the later ones. Two points on the line — a realistic move for a prime-based variable rate — take its
+      ten-year cost from $48,500 to $60,500, and cut the months in which it is cheaper from 51 to 13.
+      <strong>How long you keep the debt</strong> does the rest: at three years the line wins by $705, at five
+      the loan wins by $667, at ten by $8,911, and at fifteen the loan is finished while the line still has
+      $71,377 of cost behind it.
+    </p>
+    <p>
+      <strong>The amount borrowed</strong> scales both sides almost linearly, so it changes the size of the gap
+      rather than which product wins. <strong>Closing costs</strong> are the one place the line usually wins
+      outright: at 2% the loan pays $1,200 up front, which is more than the line's first-year advantage on a
+      small balance.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>The itemized deduction for home equity interest, which since 2017 applies only to money used to buy, build or improve the home.</li>
+      <li>Early-closure fees, usually a few hundred dollars if you pay the line off and close it within two or three years.</li>
+      <li>Appraisal, title and recording costs that vary by state, and lender credits that move the rate.</li>
+      <li>The line's interest-only minimum, which allows paying less than the interest if your lender permits it — that is negative amortization and is not modelled.</li>
+      <li>Variable-rate caps and floors, which limit how far and how fast the line's rate can move.</li>
+      <li>The risk that the lender freezes or reduces an unused line, which happens in falling housing markets.</li>
+      <li>Any use of the money that changes the home's value, which would change the collateral behind both products.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is a HELOC cheaper than a home equity loan?</summary>
+      <p>
+        On the defaults here — $60,000 borrowed, a fixed loan at 8.25% for 15 years and a line at 8% with a
+        10-year interest-only draw and 20 years of repayment — the line is cheaper at first and dearer later.
+        Its payment is $400 a month against $582, and at three years the line has cost $705 less. That flips in
+        month 51, and by ten years the line has cost $48,500 against the loan's $39,589. Over the full
+        schedules the loan charges $44,775 of interest and the line $108,447.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is a lower HELOC payment not a saving?</summary>
+      <p>
+        During the draw period the payment is interest only, so none of it reduces the $60,000. The fixed loan
+        charges a higher rate but starts repaying principal in month one, so its interest falls every month
+        while the line's stays at the same balance. A smaller payment buys cash flow, not progress. The
+        calculator reports cost of credit — payments made, plus the balance still owed, plus fees, less the
+        amount borrowed — so the two products are compared on the same footing.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What happens when the HELOC draw period ends?</summary>
+      <p>
+        The balance stops being interest-only and is amortized over the repayment period — twenty years by
+        default here — so the payment rises from $400 to $502 in month 121. That is the moment the product gets
+        expensive: a 20-year loan on a balance that never shrank accrues $60,448 of interest on top of the
+        $48,000 already paid during the draw. Lenders usually offer a longer repayment period, which lowers the
+        payment and raises the interest.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How is the cost of credit calculated?</summary>
+      <p>
+        For every month it adds up the payments made so far, the balance still owed, and the fees paid, then
+        subtracts the amount borrowed. At month zero that is just the fees; for a fully repaid loan it is the
+        total interest plus fees. In between it answers a useful question: if you settled the balance this
+        month, what would the borrowing have cost you? Comparing total payments alone would flatter whichever
+        product pays slower.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does the calculator count the tax deduction for home equity interest?</summary>
+      <p>
+        No. Since the 2017 tax law, interest on home equity debt is deductible only when the money was used to
+        buy, build or substantially improve the home that secures it, and only inside the mortgage-interest
+        limits. Whether your loan qualifies depends on how you spend it and on your own return, and this site
+        does not give tax advice. If your interest is deductible, the real after-tax cost of both products is
+        lower than shown.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Which product has lower closing costs?</summary>
+      <p>
+        Usually the line. A fixed home equity loan is priced like a mortgage, with an appraisal, title work and
+        recording fees that commonly run 2% to 5% of the amount — 2%, or $1,200, is entered here. Many HELOCs
+        have no closing costs at all, but carry an annual fee, here $50 a year, and often an early-closure fee
+        if you pay the line off and close it within two or three years. That early-closure fee is not counted by
+        this calculator.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Second-mortgage rates: 8.25% fixed for a home equity loan and 8.00% for a line sit in the range US lenders advertised through 2025 and 2026. Your own quote beats them.</li>
+      <li>Combined loan-to-value: most US lenders cap all loans secured by a home at 80% to 90% of its value; 85% is the common ceiling for a second mortgage or line.</li>
+      <li>Structure: a 10-year draw and a 20-year repayment period is the standard HELOC shape; fixed home equity loans are usually written for 5 to 20 years.</li>
+      <li>Closing costs: 2% of the amount is a plain-vanilla fixed second mortgage. Lines frequently waive closing costs and charge an annual fee instead.</li>
+      <li>Fees: the line's annual fee is charged monthly in the model, so a ten-year horizon carries ten years of it.</li>
+      <li>Degree of precision: everything here is monthly arithmetic on the figures you enter. There is no credit score, property condition, state recording cost or lender margin hiding in the numbers.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not a lender, a
+      broker or an adviser, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9 18.5v-5h6v5"/></svg>
+        </span>
+        <span class="brand__text">Equity Borrowing Math</span>
+      </p>
+      <p class="muted">What borrowing against a house costs, not just what it costs a month. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Equity Borrowing Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

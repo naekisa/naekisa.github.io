@@ -15,3 +15,5 @@ Sitemap: https://naekisa.github.io/metal-vs-shingle-roof-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/refinance-break-even-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/rent-vs-buy-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/window-replacement-roi-calculator/sitemap.xml

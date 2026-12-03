@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Window Replacement ROI Calculator — Savings &amp; Payback</title>
+<meta name="description" content="What new windows save on heating and cooling, what they cost after rebates, and how long the saving takes to pay them back — on the full price and on the upgrade premium." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/window-replacement-roi-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Window Payback Math" />
+<meta property="og:title" content="Window Replacement ROI Calculator — Savings &amp; Payback" />
+<meta property="og:description" content="U-factor, solar heat gain and degree days turned into dollars, on your own windows and fuel — with the payback on the full price and on the upgrade premium." />
+<meta property="og:url" content="https://naekisa.github.io/window-replacement-roi-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Window Replacement Payback Calculator" />
+<meta name="twitter:description" content="216 sq ft of single pane against double low-E: $451 a year of heat and cooling, a 22-year payback on the full price and 7 years on the upgrade premium." />
+
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Crect x='22' y='18' width='56' height='64' rx='4' fill='%23fff'/%3E%3Cpath d='M50 18v64M22 50h56' stroke='%230f766e' stroke-width='6'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/window-replacement-roi-calculator/#app",
+      "name": "Window Replacement ROI Calculator — Energy Savings & Payback",
+      "url": "https://naekisa.github.io/window-replacement-roi-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Estimates the heating and cooling energy saved by replacing windows of a given U-factor and solar heat gain coefficient, prices it at the household's own fuel and electricity rates, and reports payback on the full installed price and on the premium over standard replacement windows.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Degree-day conduction loss from U-factor and glass area",
+        "Solar heat gain from SHGC and the sun on the glass",
+        "Gas, propane, heat pump or resistance heating at its own efficiency",
+        "Cooling removed at the air conditioner's SEER",
+        "US or metric units for area, degree days and solar radiation",
+        "Payback on the full price and on the upgrade premium, with energy-price escalation"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/window-replacement-roi-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do new windows pay for themselves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On energy alone, slowly. On the defaults here — 216 sq ft of single-pane glass replaced with double-pane low-E argon units at $1,150 a window — the saving is $451 a year, and the $13,800 takes 22 years and 10 months to come back. If the windows are being replaced anyway, the number that matters is the premium over standard units: $3,600, repaid in 7 years and 3 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do single-pane windows lose so much heat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because glass with no coating and one pane has a U-factor near 1.10, meaning it passes 1.10 Btu an hour for every square foot and every degree Fahrenheit of difference. Across 216 sq ft and 5,000 heating degree days that is 28.5 million Btu a year escaping — about 310 therms of gas before the furnace's own efficiency is counted. A double-pane low-E unit at U 0.28 loses a quarter as much."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a lower solar heat gain coefficient always save money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and the calculator is deliberately one-sided about it. Lower SHGC cuts summer cooling, which is why it is priced here, but it also cuts the free winter sun that helps heat the house. In a cold climate with a big south-facing window, that trade can be close to even. The estimate below therefore leans slightly conservative in heating-dominated homes: it counts the summer saving and none of the winter loss."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the payback calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The annual energy saving is accumulated month by month with the energy price rising at the rate you choose, and compared with the windows' net price. Two prices are reported: the full installed cost after rebates and credits, and the difference between high-performance units and the standard windows you would otherwise buy. The second is the honest payback when the old windows have failed and have to be replaced regardless."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the federal tax credit included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, because there is no longer one to include. The Energy Efficient Home Improvement Credit paid 30% of a window's cost up to $600, but it ended for property placed in service after 31 December 2025. The rebate fields start at zero for that reason. State and utility programmes still exist in some places — put yours in and the payback shortens. This site does not give tax advice, and the rules are worth checking against current IRS guidance before you rely on them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is not counted in the payback?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comfort, condensation, noise, fading of furniture, the resale value of new windows, and the value of a window that actually opens. Those are real reasons to replace windows, and none of them show up in an energy payback. Nor does the estimate count air leakage around a badly installed frame, which can matter more than the glass itself."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Window Payback Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></svg>
+      </span>
+      <span class="brand__text">Window Payback Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#years">By year</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>What new windows save, what they cost, and how long the saving takes to repay it</h1>
+      <p class="hero__lede">
+        A window's U-factor says how fast heat gets out; its solar heat gain coefficient says how much sun
+        gets in. Multiply those by the glass area and the weather where you live, price the result in the fuel
+        you actually burn, and the energy case is arithmetic. Whether it covers the price of the glass is the
+        part most quotes leave out.
+      </p>
+      <ul class="hero__facts">
+        <li>US &amp; metric units</li>
+        <li>Degree-day method</li>
+        <li>Gas, propane or heat pump</li>
+        <li>Full price and upgrade premium</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your numbers</h2>
+          <div class="segmented" role="group" aria-label="Unit system">
+            <button type="button" class="seg is-active" data-units="us" aria-pressed="true">US</button>
+            <button type="button" class="seg" data-units="metric" aria-pressed="false">Metric</button>
+          </div>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The windows</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="windowCount">How many windows</label>
+              <div class="input-wrap">
+                <input id="windowCount" name="windowCount" type="number" inputmode="numeric" min="0" max="200" step="1" value="12" />
+              </div>
+              <p class="hint">Count each unit that comes out of the wall. A picture window with two casements beside it in one frame is usually three units to a dealer.</p>
+            </div>
+            <div class="field">
+              <label for="areaPerWindow">Average glass area</label>
+              <div class="input-wrap">
+                <input id="areaPerWindow" name="areaPerWindow" type="number" inputmode="decimal" min="0" step="0.5" value="18" />
+                <span class="unit" id="areaUnit">sq ft</span>
+              </div>
+              <p class="hint" id="areaHint">Glass area, not the rough opening: a 5 ft × 3.6 ft window is about 18 sq ft of glass.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="oldGlazing">The windows you have</label>
+            <div class="input-wrap">
+              <select id="oldGlazing" name="oldGlazing">
+                <option value="single_clear" selected>Single pane, clear — U 1.10, SHGC 0.76</option>
+                <option value="single_storm">Single pane with a storm window — U 0.50, SHGC 0.70</option>
+                <option value="double_alu">Double pane, clear, metal frame — U 0.49, SHGC 0.60</option>
+                <option value="double_wood">Double pane, clear, wood or vinyl — U 0.45, SHGC 0.55</option>
+                <option value="double_lowe">Double pane, low-E — U 0.35, SHGC 0.30</option>
+                <option value="custom">Custom — enter the figures below</option>
+              </select>
+            </div>
+            <p class="hint">Typical NFRC ratings for whole units, frame included. Your glazing label or the manufacturer's data sheet beats these.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="oldU">Current U-factor</label>
+              <div class="input-wrap">
+                <input id="oldU" name="oldU" type="number" inputmode="decimal" min="0.05" max="2.5" step="0.01" value="1.10" />
+                <span class="unit">Btu/h·ft²·°F</span>
+              </div>
+              <p class="hint">Lower is better. Single pane is near 1.1; the best triple glazing is near 0.15.</p>
+            </div>
+            <div class="field">
+              <label for="oldShgc">Current solar heat gain</label>
+              <div class="input-wrap">
+                <input id="oldShgc" name="oldShgc" type="number" inputmode="decimal" min="0" max="1" step="0.01" value="0.76" />
+              </div>
+              <p class="hint">The share of the sun's heat that comes through. Clear glass is about 0.75; low-E coatings cut it to 0.25.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newGlazing">The windows you would buy</label>
+            <div class="input-wrap">
+              <select id="newGlazing" name="newGlazing">
+                <option value="double_lowe_argon" selected>Double pane, low-E, argon — U 0.28, SHGC 0.25</option>
+                <option value="double_lowe_krypton">Double pane, low-E, krypton — U 0.22, SHGC 0.24</option>
+                <option value="triple_argon">Triple pane, low-E, argon — U 0.18, SHGC 0.22</option>
+                <option value="triple_krypton">Triple pane, low-E, krypton — U 0.15, SHGC 0.20</option>
+                <option value="custom">Custom — enter the figures below</option>
+              </select>
+            </div>
+            <p class="hint">What the quote actually specifies. A high-performance frame matters as much as the glass, and a cheap unit with the same glass rarely matches the label.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="newU">New U-factor</label>
+              <div class="input-wrap">
+                <input id="newU" name="newU" type="number" inputmode="decimal" min="0.05" max="2.5" step="0.01" value="0.28" />
+                <span class="unit">Btu/h·ft²·°F</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="newShgc">New solar heat gain</label>
+              <div class="input-wrap">
+                <input id="newShgc" name="newShgc" type="number" inputmode="decimal" min="0" max="1" step="0.01" value="0.25" />
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>The climate</legend>
+
+          <div class="field">
+            <label for="climate">Where the house is</label>
+            <div class="input-wrap">
+              <select id="climate" name="climate">
+                <option value="cold">Cold — Minneapolis, around 7,900 HDD</option>
+                <option value="mixed" selected>Mixed — Ohio, around 5,700 HDD</option>
+                <option value="marine">Marine — Seattle, around 4,800 HDD</option>
+                <option value="hot">Hot — Phoenix, around 4,700 CDD</option>
+                <option value="mild">Mild — around 2,500 HDD</option>
+                <option value="custom">Custom — enter the figures below</option>
+              </select>
+            </div>
+            <p class="hint">Presets are approximate 30-year degree-day normals. Your utility's own figures, or a nearby weather station, are better.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="hdd">Heating degree days</label>
+              <div class="input-wrap">
+                <input id="hdd" name="hdd" type="number" inputmode="decimal" min="0" step="100" value="5000" />
+                <span class="unit" id="ddUnitH">°F-day</span>
+              </div>
+              <p class="hint">Degree days below 65°F, over a year. The colder and longer the winter, the higher this is.</p>
+            </div>
+            <div class="field">
+              <label for="cdd">Cooling degree days</label>
+              <div class="input-wrap">
+                <input id="cdd" name="cdd" type="number" inputmode="decimal" min="0" step="100" value="1300" />
+                <span class="unit" id="ddUnitC">°F-day</span>
+              </div>
+              <p class="hint">Degree days above 65°F. Zero in a house without air conditioning, which makes the cooling saving nothing.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="solarFactor">Sun on the glass a year</label>
+            <div class="input-wrap">
+              <input id="solarFactor" name="solarFactor" type="number" inputmode="decimal" min="0" step="5000" value="65000" />
+              <span class="unit" id="solarUnit">Btu/ft²</span>
+            </div>
+            <p class="hint">Annual solar radiation arriving at the glass, after the mix of orientations in a typical house. About 45,000 in the cloudy north, 65,000 in a mixed climate, 95,000 in the sunny southwest.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Heating and cooling</legend>
+
+          <div class="field">
+            <label for="heatFuel">How the house is heated</label>
+            <div class="input-wrap">
+              <select id="heatFuel" name="heatFuel">
+                <option value="gas" selected>Natural gas furnace or boiler</option>
+                <option value="propane">Propane furnace or boiler</option>
+                <option value="heatpump">Heat pump</option>
+                <option value="electric">Electric resistance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="heatEff" id="heatEffLabel">Furnace efficiency</label>
+              <div class="input-wrap">
+                <input id="heatEff" name="heatEff" type="number" inputmode="decimal" min="50" max="100" step="1" value="92" />
+                <span class="unit" id="heatEffUnit">% AFUE</span>
+              </div>
+              <p class="hint">Seasonal efficiency, not the peak figure on the badge. A condensing furnace is 90% to 98%; a heat pump's HSPF2 is about a third of its COP.</p>
+            </div>
+            <div class="field">
+              <label for="seer">Air conditioner efficiency</label>
+              <div class="input-wrap">
+                <input id="seer" name="seer" type="number" inputmode="decimal" min="6" max="40" step="0.1" value="14.3" />
+                <span class="unit">SEER</span>
+              </div>
+              <p class="hint">SEER2 for a unit sold after 2023. A 20-year-old system may be near 10.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="fieldGasPrice">
+              <label for="gasPrice">Gas price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="gasPrice" name="gasPrice" type="number" inputmode="decimal" min="0" step="0.01" value="1.30" />
+                <span class="unit">/ therm</span>
+              </div>
+              <p class="hint">The delivered price on your bill, including supply and delivery charges.</p>
+            </div>
+            <div class="field" id="fieldPropanePrice" hidden>
+              <label for="propanePrice">Propane price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="propanePrice" name="propanePrice" type="number" inputmode="decimal" min="0" step="0.05" value="2.60" />
+                <span class="unit">/ gal</span>
+              </div>
+              <p class="hint">What a delivered gallon costs you, not the seasonal contract headline.</p>
+            </div>
+            <div class="field">
+              <label for="electricity">Electricity price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="electricity" name="electricity" type="number" inputmode="decimal" min="0" step="0.01" value="0.17" />
+                <span class="unit">/ kWh</span>
+              </div>
+              <p class="hint">All-in residential rate. Cooling always uses this; so does a heat pump's heating.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>What they cost</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="costPerWindow">Installed price per window</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="costPerWindow" name="costPerWindow" type="number" inputmode="decimal" min="0" step="50" value="1150" />
+              </div>
+              <p class="hint">Supply and installation, whole unit. A typical US replacement runs $600 to $1,800 depending on size, frame and glass.</p>
+            </div>
+            <div class="field">
+              <label for="basicCost">Standard window price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="basicCost" name="basicCost" type="number" inputmode="decimal" min="0" step="50" value="850" />
+              </div>
+              <p class="hint">What a plain double-pane unit would cost installed. The difference is the premium that buys the performance.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="incentivePct">Rebate or credit</label>
+              <div class="input-wrap">
+                <input id="incentivePct" name="incentivePct" type="number" inputmode="decimal" min="0" max="100" step="5" value="0" />
+                <span class="unit">% of cost</span>
+              </div>
+              <p class="hint">The federal 25C credit for windows ended with property placed in service after 31 December 2025, so this starts at zero. State and utility programmes still exist in places.</p>
+            </div>
+            <div class="field">
+              <label for="incentiveCap">Rebate cap</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="incentiveCap" name="incentiveCap" type="number" inputmode="decimal" min="0" step="50" value="0" />
+              </div>
+              <p class="hint">The ceiling on that rebate. Leave it at zero when there is none.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Your comparison</legend>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="horizonYears">Years to look ahead</label>
+              <div class="input-wrap">
+                <select id="horizonYears" name="horizonYears">
+                  <option value="10">10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="25" selected>25 years</option>
+                  <option value="30">30 years</option>
+                </select>
+              </div>
+              <p class="hint">How long you expect to stay, or the life you expect from the units. Vinyl-sealed double pane often lasts 20 to 25 years.</p>
+            </div>
+            <div class="field">
+              <label for="escalation">Energy prices rise</label>
+              <div class="input-wrap">
+                <input id="escalation" name="escalation" type="number" inputmode="decimal" min="-2" max="12" step="0.5" value="2.5" />
+                <span class="unit">% / yr</span>
+              </div>
+              <p class="hint">Applied to both fuels. The long-run US average for gas and electricity is close to general inflation.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Energy savings against the price</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter your windows and their price to see the payback.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Saved a year</span>
+            <span class="kpi__value" id="statSaving">—</span>
+            <span class="kpi__sub" id="statSavingSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Net price</span>
+            <span class="kpi__value" id="statCost">—</span>
+            <span class="kpi__sub" id="statCostSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Payback, full price</span>
+            <span class="kpi__value" id="statPayback">—</span>
+            <span class="kpi__sub" id="statPaybackSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Payback, upgrade premium</span>
+            <span class="kpi__value" id="statPaybackPremium">—</span>
+            <span class="kpi__sub" id="statPaybackPremiumSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Net saving at 25 years</span>
+            <span class="kpi__value" id="statNet">—</span>
+            <span class="kpi__sub" id="statNetSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Net on the premium</span>
+            <span class="kpi__value" id="statNetPremium">—</span>
+            <span class="kpi__sub" id="statNetPremiumSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Share of the window bill</span>
+            <span class="kpi__value" id="statEnergy">—</span>
+            <span class="kpi__sub" id="statEnergySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">CO₂ avoided</span>
+            <span class="kpi__value" id="statCo2">—</span>
+            <span class="kpi__sub" id="statCo2Sub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">What the windows cost to run, a year</p>
+        <div class="opts-wrap" role="region" aria-label="Energy through the windows now and with the new units" tabindex="0">
+        <table class="opts opts--energy" id="energyTable">
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col">Now</th>
+              <th scope="col">New</th>
+              <th scope="col">Saved</th>
+            </tr>
+          </thead>
+          <tbody id="energyBody">
+            <tr><th scope="row">Heating energy</th><td>—</td><td>—</td><td><strong>—</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="chart-note">Heating is the heat that escapes through the glass, divided by the heating system's seasonal efficiency. Cooling is the heat that comes in, conduction plus sun, divided by the air conditioner's SEER.</p>
+
+        <dl class="breakdown">
+          <div><dt>Glass area</dt><dd id="detailArea">—</dd></div>
+          <div><dt>Old glass</dt><dd id="detailOld">—</dd></div>
+          <div><dt>New glass</dt><dd id="detailNew">—</dd></div>
+          <div><dt>Heating efficiency</dt><dd id="detailHeatEff">—</dd></div>
+          <div><dt>Cooling efficiency</dt><dd id="detailSeer">—</dd></div>
+          <div><dt>Fuel prices</dt><dd id="detailPrice">—</dd></div>
+          <div><dt>Price after credit</dt><dd id="detailCost">—</dd></div>
+          <div><dt>Upgrade premium</dt><dd id="detailPremium">—</dd></div>
+        </dl>
+
+        <p class="payback" id="breakEvenNote" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, legal, or tax advice. Comfort, resale value, air
+          leakage and winter solar gain are excluded — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="savings-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">When the saving catches up with the price</h2>
+    <p class="section__lede">
+      The rising line is the energy money, accumulated and escalated. The two flat lines are what the windows
+      cost: the full net price, and the premium over the standard units you would otherwise have bought. Where
+      the rising line crosses each one is that payback.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--saved" aria-hidden="true"></span>Savings, accumulated</li>
+        <li class="legend__item"><span class="legend__key legend__key--full" aria-hidden="true"></span>Full price</li>
+        <li class="legend__item"><span class="legend__key legend__key--premium" aria-hidden="true"></span>Upgrade premium</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="years" aria-labelledby="year-title">
+    <h2 id="year-title">The same windows at every horizon</h2>
+    <p class="section__lede">
+      Windows are bought for twenty years or more, so the honest question is not whether they pay back this
+      year but whether they pay back before they are replaced again. Both prices are shown at each horizon:
+      positive means the savings have covered it.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Net saving by horizon" tabindex="0">
+        <table class="opts opts--years" id="yearTable">
+          <thead>
+            <tr>
+              <th scope="col">Years</th>
+              <th scope="col">Savings</th>
+              <th scope="col">Net, full price</th>
+              <th scope="col">Net, premium</th>
+            </tr>
+          </thead>
+          <tbody id="yearBody">
+            <tr><th scope="row">25</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="yearNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="what-if" aria-labelledby="whatif-title">
+    <h2 id="whatif-title">How far up the glass ladder is worth climbing</h2>
+    <p class="section__lede">
+      Each step costs more and saves less than the one before, because the first layer of coating does most of
+      the work. This table holds the climate, the fuel and the price per window constant and changes only the
+      new unit's U-factor.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Payback at different U-factors" tabindex="0">
+        <table class="opts opts--whatif" id="whatIfTable">
+          <thead>
+            <tr>
+              <th scope="col">New U-factor</th>
+              <th scope="col">Saved a year</th>
+              <th scope="col">Payback, full</th>
+              <th scope="col">Payback, premium</th>
+            </tr>
+          </thead>
+          <tbody id="whatIfBody">
+            <tr><th scope="row">U 0.28</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note" id="whatIfNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the energy saving is calculated</h2>
+    <p>
+      Heat crosses a window in two ways, and both are counted. Conduction is proportional to the U-factor, the
+      glass area and the difference between inside and outside — in practice, the degree days of the climate.
+      Radiation is the sun: the solar heat gain coefficient times the glass area times the sunshine that falls
+      on it. The first is a loss in winter and a gain in summer; the second is a gain all year, which is why it
+      is priced only as cooling.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Heat lost through the glass</p>
+        <p class="formula__math">U × area × HDD × 24</p>
+        <p class="formula__alt">U in Btu per hour per square foot per °F, HDD in °F-days. The 24 turns a daily figure into a year of hours.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Fuel the furnace must burn</p>
+        <p class="formula__math">Btu ÷ efficiency ÷ heat per unit</p>
+        <p class="formula__alt">AFUE for gas and propane, HSPF2 ÷ 3.412 as an average COP for a heat pump, 100% for resistance heat. Therms, gallons or kWh follow from the fuel.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Heat gained in summer</p>
+        <p class="formula__math">U × area × CDD × 24 + SHGC × area × sun</p>
+        <p class="formula__alt">Conduction plus radiation. The second term carries the sun straight through the glass and does not depend on the outdoor temperature.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cooling electricity</p>
+        <p class="formula__math">Btu ÷ SEER ÷ 1,000</p>
+        <p class="formula__alt">SEER is Btu moved per watt-hour, so the result is kWh. An older unit with a lower SEER makes every Btu of window gain dearer.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The saving</p>
+        <p class="formula__math">(old heat + old cool) − (new heat + new cool)</p>
+        <p class="formula__alt">The same house, the same weather and the same prices, with only the glass changed.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Payback</p>
+        <p class="formula__math">ln(1 + price × g ÷ saving) ÷ ln(1 + g)</p>
+        <p class="formula__alt">With the saving escalated at g a year. At zero escalation it is simply the price divided by the yearly saving.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      Twelve windows with 18 square feet of glass each is <strong>216 sq ft</strong>. At U 1.10 — single pane,
+      clear — and 5,000 heating degree days, that glass passes <strong>28.5 million Btu</strong> a year, which a
+      92% furnace turns into <strong>310 therms</strong>, or <strong>$403</strong> at $1.30 a therm. In summer
+      the same glass admits 7.4 million Btu by conduction and 10.7 million by sun, and a SEER 14.3 air
+      conditioner removes it for <strong>1,265 kWh</strong>, or <strong>$215</strong>.
+    </p>
+    <p>
+      Double-pane low-E argon at U 0.28 and SHGC 0.25 changes the picture: <strong>79 therms</strong> and
+      <strong>$103</strong> for heating, <strong>377 kWh</strong> and <strong>$64</strong> for cooling. The
+      saving is <strong>$451 a year</strong>, 73% of what the windows cost to run.
+    </p>
+    <p>
+      At $1,150 a window the twelve units cost <strong>$13,800</strong>. With energy prices rising 2.5% a year,
+      that is repaid in <strong>22 years and 10 months</strong>, and 25 years leaves <strong>$1,610</strong>
+      ahead. If the old windows had to be replaced anyway and a standard unit costs $850, the premium for the
+      performance is <strong>$3,600</strong> — repaid in <strong>7 years and 3 months</strong>, and worth
+      <strong>$11,810</strong> over 25 years.
+    </p>
+
+    <h3>What moves the answer</h3>
+    <p>
+      <strong>What you are replacing</strong> matters most. Starting from U 1.10 the saving is $451 a year;
+      starting from double-pane clear at U 0.49 it is $152, and starting from low-E at U 0.35 barely $40,
+      because the window is no longer the weak point of the wall. <strong>The climate</strong>
+      comes next: 7,900 heating degree days in Minneapolis raise the heating saving by more than half against
+      5,000, while Phoenix's 4,700 cooling degree days shift the money to the cooling side and make SHGC the
+      number that matters. <strong>The fuel</strong> decides what a Btu is worth. At $1.30 a therm, gas
+      at 92% AFUE delivers a kWh of heat for about $0.048; resistance electricity at $0.17 a kWh costs three and
+      a half times as much for the same heat, and a heat pump at HSPF2 8.5 about 40% more than gas. The same
+      window saving is worth that much more in each case.
+    </p>
+    <p>
+      <strong>The glass's own U-factor</strong> is the weakest lever at the top end. Going from U 0.28 to U 0.15
+      — triple pane with krypton — adds $58 a year here, which is why it rarely pays for itself on energy alone
+      and is usually bought for comfort or sound. <strong>The price per window</strong> is the other side: at
+      $800 instead of $1,150 the full-price payback falls from 22 years to 16.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Winter solar gain lost by a lower SHGC, which would reduce the heating saving in sunny cold climates.</li>
+      <li>Air leakage around frames and sashes, which is often a larger loss than the glass and is fixed by installation, not specification.</li>
+      <li>Comfort, condensation, noise, UV fading and the resale value of new windows — real, and not priced.</li>
+      <li>Shading, trees, blinds and orientation, which the single "sun on the glass" figure smooths out.</li>
+      <li>Heat pump balance points and the way a heat pump's efficiency falls in cold weather.</li>
+      <li>Rebates that depend on the whole-house audit rather than the window itself.</li>
+      <li>Price changes in gas, propane and electricity beyond the one escalation rate you enter.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Do new windows pay for themselves?</summary>
+      <p>
+        On energy alone, slowly. On the defaults here — 216 sq ft of single-pane glass replaced with double-pane
+        low-E argon units at $1,150 a window — the saving is $451 a year, and the $13,800 takes 22 years and 10
+        months to come back. If the windows are being replaced anyway, the number that matters is the premium
+        over standard units: $3,600, repaid in 7 years and 3 months.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why do single-pane windows lose so much heat?</summary>
+      <p>
+        Because glass with no coating and one pane has a U-factor near 1.10, meaning it passes 1.10 Btu an hour
+        for every square foot and every degree Fahrenheit of difference. Across 216 sq ft and 5,000 heating
+        degree days that is 28.5 million Btu a year escaping — about 310 therms of gas before the furnace's own
+        efficiency is counted. A double-pane low-E unit at U 0.28 loses a quarter as much.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does a lower solar heat gain coefficient always save money?</summary>
+      <p>
+        No, and the calculator is deliberately one-sided about it. Lower SHGC cuts summer cooling, which is why
+        it is priced here, but it also cuts the free winter sun that helps heat the house. In a cold climate with
+        a big south-facing window, that trade can be close to even. The estimate below therefore leans slightly
+        conservative in heating-dominated homes: it counts the summer saving and none of the winter loss.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How is the payback calculated?</summary>
+      <p>
+        The annual energy saving is accumulated month by month with the energy price rising at the rate you
+        choose, and compared with the windows' net price. Two prices are reported: the full installed cost after
+        rebates and credits, and the difference between high-performance units and the standard windows you
+        would otherwise buy. The second is the honest payback when the old windows have failed and have to be
+        replaced regardless.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is the federal tax credit included?</summary>
+      <p>
+        No, because there is no longer one to include. The Energy Efficient Home Improvement Credit paid 30% of
+        a window's cost up to $600, but it ended for property placed in service after 31 December 2025. The
+        rebate fields start at zero for that reason. State and utility programmes still exist in some places —
+        put yours in and the payback shortens. This site does not give tax advice, and the rules are worth
+        checking against current IRS guidance before you rely on them.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is not counted in the payback?</summary>
+      <p>
+        Comfort, condensation, noise, fading of furniture, the resale value of new windows, and the value of a
+        window that actually opens. Those are real reasons to replace windows, and none of them show up in an
+        energy payback. Nor does the estimate count air leakage around a badly installed frame, which can matter
+        more than the glass itself.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>U-factors and solar heat gain coefficients: whole-unit NFRC ratings typical of each glazing family, frame included. Single pane clear is near U 1.10; double low-E argon near U 0.28; the best triple glazing near U 0.15.</li>
+      <li>Degree days: approximate 30-year climate normals for the named cities, in °F-days. A nearby weather station or your utility's own figures are more precise.</li>
+      <li>Solar radiation: an annual figure for the glass after the orientation mix of a typical house — lower in cloudy climates, higher in the sunny southwest. It is a planning number, not a site measurement.</li>
+      <li>Heating efficiency: 92% AFUE for a modern condensing gas furnace, 90% for propane, 100% for resistance heat, and HSPF2 ÷ 3.412 as the average COP of a heat pump.</li>
+      <li>Energy prices: $1.30 a therm for gas, $0.17 a kWh for electricity and $2.60 a gallon for propane sit near recent US residential averages. Your bill is the only figure that matters.</li>
+      <li>Prices: $1,150 installed per window for the high-performance unit and $850 for a standard one are mid-range US replacement prices, varying a lot with size, frame material and region.</li>
+      <li>Incentives: none by default. The federal 25C credit for windows ended for property placed in service after 31 December 2025; state and utility rebates vary by where you live.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not a window
+      dealer, an installer or an energy auditor, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></svg>
+        </span>
+        <span class="brand__text">Window Payback Math</span>
+      </p>
+      <p class="muted">What glass saves and what it costs, in the same units. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Window Payback Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
