@@ -17,6 +17,8 @@ its own folder so more can be added without touching the others.
 - Mortgage refinance break-even: https://naekisa.github.io/refinance-break-even-calculator/
 - Rent vs buy: https://naekisa.github.io/rent-vs-buy-calculator/
 - Debt avalanche vs snowball: https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/
+- Home equity loan vs HELOC: https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/
+- Window replacement ROI: https://naekisa.github.io/window-replacement-roi-calculator/
 
 Everything is plain static HTML/CSS/JS. No build step, no backend and no CDN. The only third-party
 script is the Google Analytics 4 tag (`G-G8QQCY7FJ4`) present on every page; calculator inputs are
@@ -28,8 +30,10 @@ never sent anywhere and nothing is stored about them.
 /
 ├── index.html                 hub page (tool cards)
 ├── styles.css                 hub styles
-├── robots.txt                 allow all + every sitemap
-├── sitemap.xml                hub and the thirteen app URLs
+├── robots.txt                 allow all (search + AI crawlers) + every sitemap
+├── sitemap.xml                hub and the fifteen app URLs
+├── llms.txt                   plain-text summary for AI answer engines
+├── assets/og/                 1200x630 Open Graph card per page (og:image, twitter:image)
 ├── ev-charge-calculator/      app 1 — EV charging cost & gas savings
 ├── car-buy-vs-lease-calculator/    app 2 — cash vs loan vs lease true cost
 ├── solar-battery-payback-calculator/ app 3 — solar + battery payback
@@ -43,6 +47,8 @@ never sent anywhere and nothing is stored about them.
 ├── refinance-break-even-calculator/   app 11 — mortgage refinance break-even
 ├── rent-vs-buy-calculator/       app 12 — rent or buy wealth after N years
 ├── debt-avalanche-vs-snowball-calculator/  app 13 — debt payoff order
+├── home-equity-loan-vs-heloc-calculator/  app 14 — home equity loan vs HELOC
+├── window-replacement-roi-calculator/  app 15 — window replacement ROI
 │   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
 │   ├── styles.css
 │   ├── calc.js                pure calculation core (no DOM)

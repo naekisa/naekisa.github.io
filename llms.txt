@@ -1,0 +1,34 @@
+# Naekisa Tools
+
+> Free, independent browser calculators for everyday money decisions in the United States: EV charging and fuel cost, buying vs. leasing a car, solar and battery payback, heat pumps, commuting, backup power, short-term rentals, roofs, refinancing, rent vs. buy, debt payoff, home equity and windows.
+
+Key facts
+
+- Each calculator is a static HTML/JavaScript page that runs entirely in the browser. Inputs are never sent to a server and never stored; there is no account, no sign-up and no login.
+- One third-party script appears on the site: Google Analytics 4 (`G-G8QQCY7FJ4`), used only to count visits. There are no ads and no affiliate scripts.
+- Figures are estimates for planning only, not financial, legal, tax or medical advice. The default currency is the US dollar and the default units are US customary.
+- Publisher: an independent site; contact naekisa@gmail.com.
+- Machine-readable index: https://naekisa.github.io/sitemap.xml
+
+## Calculators
+
+- [Car Buy vs. Lease vs. Cash Calculator — True Cost Comparison](https://naekisa.github.io/car-buy-vs-lease-calculator/): Free calculator that compares paying cash, taking an auto loan and leasing a car over the same period: total paid, loan balance, resale value, opportunity cost and net cost per month and mile.
+- [Commute vs. Remote Work Cost & Time Calculator](https://naekisa.github.io/commute-cost-calculator/): Free calculator for the real cost of commuting: fuel, wear, parking and tolls per year, plus the hours lost — and what each work-from-home day saves you.
+- [Debt Avalanche vs. Snowball Calculator — Interest and Payoff Date](https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/): Put your real balances, APRs and minimums in one place and see how much the payoff order is worth: avalanche against snowball, with the month each debt clears.
+- [EV Charging Cost Calculator — Gas vs. Electric Savings](https://naekisa.github.io/ev-charge-calculator/): Free EV charging cost calculator: compare electricity and gasoline per mile, month, year and five years, with Level 1, 2 and DC fast charging times and time-of-use rates.
+- [EV vs. Hybrid vs. Gas 5-Year Total Cost Calculator](https://naekisa.github.io/ev-vs-hybrid-tco-calculator/): Free calculator comparing five-year total cost of ownership for an electric car, a hybrid and a gas car: price, resale value, electricity, gasoline and upkeep per mile.
+- [Heat Pump vs. Gas Furnace Calculator — Heating Cost & Payback](https://naekisa.github.io/heat-pump-vs-gas-furnace-calculator/): Free calculator comparing a heat pump and a gas furnace: annual heating cost from home size, climate, AFUE and HSPF2, installed cost after incentives, payback and the break-even electricity price.
+- [Home Battery Backup vs. Gas Generator Cost Calculator](https://naekisa.github.io/home-backup-power-calculator/): Size a home backup and compare a battery system with a gas generator: kWh needed for your essentials, installed cost, fuel, maintenance and cost per outage hour.
+- [Home Equity Loan vs. HELOC Calculator — What Each Costs](https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/): Compare a fixed home equity loan with a variable HELOC on the same amount: the payment in each phase, the interest, the fees and the true cost of credit at any year.
+- [Metal vs. Asphalt Shingle Roof Cost & Lifespan Calculator](https://naekisa.github.io/metal-vs-shingle-roof-calculator/): Compare a metal roof and an asphalt shingle roof over the years you plan to stay: installed cost, replacements, upkeep and energy savings, with the break-even year.
+- [Mortgage Refinance Break-Even & Total Cost Calculator](https://naekisa.github.io/refinance-break-even-calculator/): Work out when a mortgage refinance pays for itself: the new payment, the closing costs, the true break-even month and what you have paid plus still owe after any number of years.
+- [Rent vs. Buy Calculator — What Each Path Leaves You With](https://naekisa.github.io/rent-vs-buy-calculator/): Compare renting and buying on the same starting cash: mortgage, taxes, upkeep and selling costs against rent, with the wealth each path leaves after 1 to 30 years.
+- [Airbnb Break-Even Occupancy Calculator — Short-Term Rental](https://naekisa.github.io/rental-break-even-calculator/): Free calculator for short-term rental break-even: the nights and occupancy you need to cover fixed costs, the net income at any occupancy, and how it compares with a long-term let.
+- [Solar + Battery Payback Calculator — Bill Offset & Break-Even](https://naekisa.github.io/solar-battery-payback-calculator/): Free calculator for solar plus a home battery: net cost after incentives, year-by-year bill offset, payback in years and cumulative savings over 25 years, with battery payback on its own.
+- [Tankless vs. Tank Water Heater 10-Year Cost Calculator](https://naekisa.github.io/tankless-vs-tank-water-heater-calculator/): Free calculator comparing a tankless and a storage water heater over 10 and 15 years: installed price, UEF, energy cost, replacements, payback and the flow you need.
+- [Window Replacement ROI Calculator — Savings & Payback](https://naekisa.github.io/window-replacement-roi-calculator/): What new windows save on heating and cooling, what they cost after rebates, and how long the saving takes to pay them back — on the full price and on the upgrade premium.
+
+## Site
+
+- [Naekisa Tools hub](https://naekisa.github.io/): the index of all 15 calculators.
+- [Contact page](https://naekisa.github.io/ev-charge-calculator/contact.html) and [privacy policy](https://naekisa.github.io/ev-charge-calculator/privacy.html): every calculator carries its own pair, with the same address and policy.
