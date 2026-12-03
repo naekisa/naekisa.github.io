@@ -104,7 +104,8 @@ for slug in APPS:
 
     # JSON-LD parses
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', index, re.S)
-    check(len(blocks) == 1, f"{slug}: one JSON-LD block")
+    check(len(blocks) >= 1, f"{slug}: JSON-LD blocks present", len(blocks))
+    types = []
     for block in blocks:
         try:
             data = json.loads(block)
@@ -112,8 +113,9 @@ for slug in APPS:
         except Exception as exc:  # noqa: BLE001
             check(False, f"{slug}: JSON-LD parses", exc)
             data = {}
-        types = [n["@type"] for n in data.get("@graph", [])]
-        check("WebApplication" in types and "FAQPage" in types, f"{slug}: WebApplication + FAQPage", types)
+        types += [n["@type"] for n in data.get("@graph", [])]
+    check(types.count("WebApplication") == 1 and types.count("FAQPage") == 1,
+          f"{slug}: one WebApplication + FAQPage", types)
 
     # every input is labelled
     unlabelled = []

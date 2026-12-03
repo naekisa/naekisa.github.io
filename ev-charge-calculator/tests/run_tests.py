@@ -331,9 +331,10 @@ def static_checks():
         check(not dupes, f"{page}: no duplicate ids", str(dupes))
 
         # no external script/style/CDN (canonical and social URLs are expected)
+        ALLOWED_EXTERNAL = ("https://www.googletagmanager.com/gtag/js",)
         ext = []
         for el in soup.find_all("script", src=True):
-            if el["src"].startswith(("http://", "https://", "//")):
+            if el["src"].startswith(("http://", "https://", "//")) and not el["src"].startswith(ALLOWED_EXTERNAL):
                 ext.append(el["src"])
         for el in soup.find_all("img", src=True):
             if el["src"].startswith(("http://", "https://", "//")):
@@ -387,6 +388,13 @@ def static_checks():
                     broken.append(f"{page} → {href}")
                 continue
             file_part, _, anchor = href.partition("#")
+            if file_part.startswith("../"):
+                # links to the hub or to a sibling calculator
+                outside = os.path.normpath(os.path.join(ROOT, file_part))
+                if not (os.path.isfile(os.path.join(outside, "index.html"))
+                        or os.path.isfile(outside)):
+                    broken.append(f"{page} → {href} (missing target)")
+                continue
             file_part = file_part.lstrip("./")
             target = file_part or page
             if target not in pages:

@@ -28,7 +28,7 @@ never sent anywhere and nothing is stored about them.
 
 ```
 /
-├── index.html                 hub page (tool cards)
+├── index.html                 hub page (tool cards in four categories)
 ├── styles.css                 hub styles
 ├── robots.txt                 allow all (search + AI crawlers) + every sitemap
 ├── sitemap.xml                hub and the fifteen app URLs
@@ -49,7 +49,7 @@ never sent anywhere and nothing is stored about them.
 ├── debt-avalanche-vs-snowball-calculator/  app 13 — debt payoff order
 ├── home-equity-loan-vs-heloc-calculator/  app 14 — home equity loan vs HELOC
 ├── window-replacement-roi-calculator/  app 15 — window replacement ROI
-│   ├── index.html             calculator, results, five-year chart, formulas, FAQ, JSON-LD
+│   ├── index.html             calculator, results, chart, formulas, worked example, FAQ, related links, JSON-LD
 │   ├── styles.css
 │   ├── calc.js                pure calculation core (no DOM)
 │   ├── app.js                 form parsing, formatting, rendering, SVG chart
@@ -62,6 +62,8 @@ never sent anywhere and nothing is stored about them.
     ├── site_check.py          static checks for the hub and cross-page links
     ├── hub_render.py          Playwright render check + screenshots for the hub
     ├── check_2026_12_03.py    static + Playwright checks for apps 12 and 13
+    ├── check_2026_12_04.py    static + Playwright checks for apps 14 and 15
+    ├── check_2026_12_04_links.py  hub categories, related links, 1440/390 layout, overflow
     └── calc_parity.py         independent Python models vs calc.js (apps 5–11)
 
 Each app 12/13 folder also carries `tests/calc.test.js` (QuickJS) and `tests/parity.py`
@@ -114,10 +116,14 @@ headless Chromium at 1440px and 390px, exercise the calculator, and save screens
 
 1. Create `/<slug>/` with its own `index.html`, assets, policy pages if it needs them, and
    `sitemap.xml`.
-2. Add a card to the `cards` grid in the root `index.html`, and an `ItemList` entry to its JSON-LD.
+2. Add a card to the matching category's `cards` grid in the root `index.html` (cars, home energy,
+   homes, or borrowing), bump the category count in `.cat-nav`, and add an `ItemList` entry to the
+   hub's JSON-LD.
 3. Add the URLs to the root `sitemap.xml`, and the app's sitemap to the `Sitemap:` lines in
    `robots.txt`.
 4. Give every page an absolute canonical URL `https://naekisa.github.io/<slug>/…`.
+5. Add a `#related` section with three sibling calculators and a link back to the hub, and add the
+   new app to three existing apps' related lists so no page is orphaned.
 
 ## Before publishing changes
 

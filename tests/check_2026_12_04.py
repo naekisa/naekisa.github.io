@@ -106,7 +106,8 @@ for slug in APPS:
     check("naekisa@gmail.com" in read(f"{slug}/contact.html"), f"{slug}: contact email")
 
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', index, re.S)
-    check(len(blocks) == 1, f"{slug}: one JSON-LD block", len(blocks))
+    check(len(blocks) >= 1, f"{slug}: JSON-LD blocks present", len(blocks))
+    types = []
     for block in blocks:
         try:
             data = json.loads(block)
@@ -114,8 +115,9 @@ for slug in APPS:
         except Exception as exc:  # noqa: BLE001
             check(False, f"{slug}: JSON-LD parses", exc)
             data = {}
-        types = [n["@type"] for n in data.get("@graph", [])]
-        check("WebApplication" in types and "FAQPage" in types, f"{slug}: WebApplication + FAQPage", types)
+        types += [n["@type"] for n in data.get("@graph", [])]
+    check(types.count("WebApplication") == 1 and types.count("FAQPage") == 1,
+          f"{slug}: one WebApplication + FAQPage", types)
 
     unlabelled = []
     for field in soup.find_all(["input", "select", "textarea"]):

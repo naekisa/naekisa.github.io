@@ -392,13 +392,16 @@ def static_checks():
                     broken.append(f"{page} → {href} (missing anchor)")
                 continue
             file_part, _, anchor = href.partition("#")
+            if file_part.startswith("../"):
+                # links to the hub or to a sibling calculator
+                outside = os.path.normpath(os.path.join(ROOT, file_part))
+                if not (os.path.isfile(os.path.join(outside, "index.html"))
+                        or os.path.isfile(outside)):
+                    broken.append(f"{page} → {href} (missing target)")
+                continue
             file_part = file_part.lstrip("./")
             if file_part in ("", page):
                 target = page
-            elif file_part in ("../", ".."):
-                if not os.path.exists(os.path.join(ROOT, "..", "index.html")):
-                    broken.append(f"{page} → {href} (hub missing)")
-                continue
             elif file_part in PAGES:
                 target = file_part
             else:

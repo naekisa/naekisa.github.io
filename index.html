@@ -32,7 +32,7 @@
 <meta name="twitter:image:alt" content="Naekisa Tools — free calculators for everyday money decisions" />
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M52 16 30 54h14l-4 30 24-40H49z' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=5" />
 
 <script type="application/ld+json">
 {
@@ -298,329 +298,353 @@
       <p class="section__count">15 live</p>
     </div>
 
-    <div class="cards">
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">EV · Car costs</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+    <ul class="cat-nav" aria-label="Tool categories">
+      <li><a href="#cat-cars">Cars &amp; driving <span>4</span></a></li>
+      <li><a href="#cat-home-energy">Home energy &amp; resilience <span>5</span></a></li>
+      <li><a href="#cat-property">Homes &amp; property <span>3</span></a></li>
+      <li><a href="#cat-money">Borrowing &amp; debt <span>3</span></a></li>
+    </ul>
+    <div class="categories">
+      <section class="category" id="cat-cars" aria-labelledby="cat-cars-title">
+        <div class="category__head">
+          <h3 class="category__title" id="cat-cars-title">Cars &amp; driving</h3>
+          <p class="category__lede">What a car costs to charge, finance and run — before the monthly payment hides it.</p>
         </div>
-        <h3 class="card__title">
-          <a href="ev-charge-calculator/">EV Charging Cost &amp; Gas vs. Electric Savings Calculator</a>
-        </h3>
-        <p class="card__desc">
-          What does it actually cost to charge an electric car — and what do you save against a
-          gasoline car? Compare cost per mile, per month, per year and over five years, with real
-          electricity and fuel prices.
-        </p>
-        <ul class="card__list">
-          <li>mi/kWh, kWh/100&nbsp;mi or kWh/100&nbsp;km against MPG or L/100&nbsp;km</li>
-          <li>Time-of-use off-peak and on-peak rates, plus a public-charging share</li>
-          <li>Level 1, Level 2 and DC fast charging time for your battery</li>
-          <li>CO₂ avoided and an optional price-premium payback</li>
-        </ul>
-        <a class="card__cta" href="ev-charge-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Car · Buy or lease</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        <div class="cards">
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">EV · Car costs</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="ev-charge-calculator/">EV Charging Cost &amp; Gas vs. Electric Savings Calculator</a>
+            </h4>
+            <p class="card__desc">
+              What does it actually cost to charge an electric car — and what do you save against a
+              gasoline car? Compare cost per mile, per month, per year and over five years, with real
+              electricity and fuel prices.
+            </p>
+            <ul class="card__list">
+              <li>mi/kWh, kWh/100&nbsp;mi or kWh/100&nbsp;km against MPG or L/100&nbsp;km</li>
+              <li>Time-of-use off-peak and on-peak rates, plus a public-charging share</li>
+              <li>Level 1, Level 2 and DC fast charging time for your battery</li>
+              <li>CO₂ avoided and an optional price-premium payback</li>
+            </ul>
+            <a class="card__cta" href="ev-charge-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Car · Buy or lease</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="car-buy-vs-lease-calculator/">Auto Loan vs. Lease vs. Cash True Cost Calculator</a>
+            </h4>
+            <p class="card__desc">
+              The monthly payment hides almost everything. Compare paying cash, financing and leasing the
+              same car over the same months, counting the loan you still owe, the car you still own and the
+              return you gave up on the money.
+            </p>
+            <ul class="card__list">
+              <li>Net cost, per month and per mile, for all three options</li>
+              <li>Remaining loan balance counted when the loan outlives the period</li>
+              <li>Lease mileage limits, excess-mileage charges and the turn-in fee</li>
+              <li>Optional buyout at lease end, with a month-by-month chart</li>
+            </ul>
+            <a class="card__cta" href="car-buy-vs-lease-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Car · Total cost</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="ev-vs-hybrid-tco-calculator/">EV vs. Hybrid vs. Gas 5-Year Total Cost of Ownership Calculator</a>
+            </h4>
+            <p class="card__desc">
+              Fuel is not the whole bill. Put an electric car, a hybrid and a gas car on the same miles and the same
+              years, and add up what each one loses in value, burns per mile and costs to insure — then see the
+              mileage at which the answer flips.
+            </p>
+            <ul class="card__list">
+              <li>Purchase price less resale value after the horizon</li>
+              <li>Electricity per mile with charging losses, against MPG</li>
+              <li>Insurance, registration and maintenance per year</li>
+              <li>Break-even annual mileage between the three</li>
+            </ul>
+            <a class="card__cta" href="ev-vs-hybrid-tco-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Work · Commuting</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="commute-cost-calculator/">Commute vs. Remote Work Cost &amp; Time Calculator</a>
+            </h4>
+            <p class="card__desc">
+              The drive to work is paid twice — at the pump and the parking meter, and in hours. Price a whole
+              working year, then see what each work-from-home day actually saves.
+            </p>
+            <ul class="card__list">
+              <li>Fuel, wear, parking and tolls for the year</li>
+              <li>Hours spent commuting, and the cost of one commute day</li>
+              <li>Money and hours saved per remote day</li>
+              <li>Annual cost at 0 to 7 remote days, with time priced</li>
+            </ul>
+            <a class="card__cta" href="commute-cost-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
         </div>
-        <h3 class="card__title">
-          <a href="car-buy-vs-lease-calculator/">Auto Loan vs. Lease vs. Cash True Cost Calculator</a>
-        </h3>
-        <p class="card__desc">
-          The monthly payment hides almost everything. Compare paying cash, financing and leasing the
-          same car over the same months, counting the loan you still owe, the car you still own and the
-          return you gave up on the money.
-        </p>
-        <ul class="card__list">
-          <li>Net cost, per month and per mile, for all three options</li>
-          <li>Remaining loan balance counted when the loan outlives the period</li>
-          <li>Lease mileage limits, excess-mileage charges and the turn-in fee</li>
-          <li>Optional buyout at lease end, with a month-by-month chart</li>
-        </ul>
-        <a class="card__cta" href="car-buy-vs-lease-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Solar</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+      </section>
+      <section class="category" id="cat-home-energy" aria-labelledby="cat-home-energy-title">
+        <div class="category__head">
+          <h3 class="category__title" id="cat-home-energy-title">Home energy &amp; resilience</h3>
+          <p class="category__lede">Solar, heating, hot water, windows and backup power — the systems on one utility bill.</p>
         </div>
-        <h3 class="card__title">
-          <a href="solar-battery-payback-calculator/">Solar + Home Battery Payback &amp; Bill Offset Calculator</a>
-        </h3>
-        <p class="card__desc">
-          What does a solar quote really pay back, and does the battery earn its keep? Enter the system,
-          your bill and the export rate to see the break-even year, the bill after solar and 25 years of
-          cumulative savings.
-        </p>
-        <ul class="card__list">
-          <li>Net cost after a percentage incentive</li>
-          <li>Self-consumption, export credits and round-trip battery losses</li>
-          <li>Payback with escalating electricity prices</li>
-          <li>Battery payback calculated on its own</li>
-        </ul>
-        <a class="card__cta" href="solar-battery-payback-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Heating</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        <div class="cards">
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Solar</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="solar-battery-payback-calculator/">Solar + Home Battery Payback &amp; Bill Offset Calculator</a>
+            </h4>
+            <p class="card__desc">
+              What does a solar quote really pay back, and does the battery earn its keep? Enter the system,
+              your bill and the export rate to see the break-even year, the bill after solar and 25 years of
+              cumulative savings.
+            </p>
+            <ul class="card__list">
+              <li>Net cost after a percentage incentive</li>
+              <li>Self-consumption, export credits and round-trip battery losses</li>
+              <li>Payback with escalating electricity prices</li>
+              <li>Battery payback calculated on its own</li>
+            </ul>
+            <a class="card__cta" href="solar-battery-payback-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Heating</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="heat-pump-vs-gas-furnace-calculator/">Heat Pump vs. Gas Furnace Heating Cost Calculator</a>
+            </h4>
+            <p class="card__desc">
+              An efficient heat pump is not automatically a cheaper one. Compare the two systems on the same
+              house and climate, at the electricity and gas prices you actually pay, with the payback and the
+              price at which the answer flips.
+            </p>
+            <ul class="card__list">
+              <li>AFUE and HSPF2 converted into real delivered-heat costs</li>
+              <li>Cost per MMBtu for each system, side by side</li>
+              <li>Installed cost after incentives and the payback year</li>
+              <li>Break-even electricity and gas prices</li>
+            </ul>
+            <a class="card__cta" href="heat-pump-vs-gas-furnace-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Hot water</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="tankless-vs-tank-water-heater-calculator/">Tankless vs. Tank Water Heater 10-Year Cost Calculator</a>
+            </h4>
+            <p class="card__desc">
+              A tankless water heater saves energy. Whether it saves money depends on how much hot water you use and
+              what the temperature rise is. Price both over ten and fifteen years, with replacements and descaling.
+            </p>
+            <ul class="card__list">
+              <li>Energy from daily gallons and the incoming-to-target rise</li>
+              <li>Gas therms or electric kWh at your own rate</li>
+              <li>Ten-year and fifteen-year totals, replacements included</li>
+              <li>Payback, and the peak GPM, BTU/h and kW a tankless needs</li>
+            </ul>
+            <a class="card__cta" href="tankless-vs-tank-water-heater-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Windows</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="window-replacement-roi-calculator/">Window Replacement Energy Savings &amp; Payback Calculator</a>
+            </h4>
+            <p class="card__desc">
+              U-factor says how fast heat escapes, solar heat gain says how much sun comes in, and degree days say how
+              much of either your climate asks for. Price new windows on your own fuel and rates, then see how long
+              the saving takes to pay for them.
+            </p>
+            <ul class="card__list">
+              <li>Old and new glazing from presets, or your own U-factor and SHGC</li>
+              <li>Gas, propane, heat pump or resistance heat at its own seasonal efficiency</li>
+              <li>Payback on the full price and on the premium over standard windows</li>
+              <li>US or metric, and a table of what each step up the glass ladder is worth</li>
+            </ul>
+            <a class="card__cta" href="window-replacement-roi-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Backup power</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="home-backup-power-calculator/">Home Battery Backup vs. Gas Generator Cost Calculator</a>
+            </h4>
+            <p class="card__desc">
+              Which keeps the lights on for less? Add up the appliances that must run, and compare a battery
+              with a generator on the same load and the same outage profile.
+            </p>
+            <ul class="card__list">
+              <li>Essential load built appliance by appliance</li>
+              <li>Battery kWh after depth of discharge and efficiency</li>
+              <li>Installed cost, fuel, maintenance and cost per outage hour</li>
+              <li>Break-even in outage hours, with ten-year totals</li>
+            </ul>
+            <a class="card__cta" href="home-backup-power-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
         </div>
-        <h3 class="card__title">
-          <a href="heat-pump-vs-gas-furnace-calculator/">Heat Pump vs. Gas Furnace Heating Cost Calculator</a>
-        </h3>
-        <p class="card__desc">
-          An efficient heat pump is not automatically a cheaper one. Compare the two systems on the same
-          house and climate, at the electricity and gas prices you actually pay, with the payback and the
-          price at which the answer flips.
-        </p>
-        <ul class="card__list">
-          <li>AFUE and HSPF2 converted into real delivered-heat costs</li>
-          <li>Cost per MMBtu for each system, side by side</li>
-          <li>Installed cost after incentives and the payback year</li>
-          <li>Break-even electricity and gas prices</li>
-        </ul>
-        <a class="card__cta" href="heat-pump-vs-gas-furnace-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Work · Commuting</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+      </section>
+      <section class="category" id="cat-property" aria-labelledby="cat-property-title">
+        <div class="category__head">
+          <h3 class="category__title" id="cat-property-title">Homes &amp; property</h3>
+          <p class="category__lede">A roof, a rental, and the rent-or-buy question.</p>
         </div>
-        <h3 class="card__title">
-          <a href="commute-cost-calculator/">Commute vs. Remote Work Cost &amp; Time Calculator</a>
-        </h3>
-        <p class="card__desc">
-          The drive to work is paid twice — at the pump and the parking meter, and in hours. Price a whole
-          working year, then see what each work-from-home day actually saves.
-        </p>
-        <ul class="card__list">
-          <li>Fuel, wear, parking and tolls for the year</li>
-          <li>Hours spent commuting, and the cost of one commute day</li>
-          <li>Money and hours saved per remote day</li>
-          <li>Annual cost at 0 to 7 remote days, with time priced</li>
-        </ul>
-        <a class="card__cta" href="commute-cost-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Backup power</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        <div class="cards">
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Roof</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="metal-vs-shingle-roof-calculator/">Metal vs. Asphalt Shingle Roof Cost &amp; Lifespan Calculator</a>
+            </h4>
+            <p class="card__desc">
+              A metal roof costs about twice as much on the day it goes on. Whether it costs less to own depends on how
+              long you stay: price both materials on the same roof, with the replacements each one actually needs.
+            </p>
+            <ul class="card__list">
+              <li>Installed cost per roofing square, with tear-off and pitch factor</li>
+              <li>Replacements scheduled at each material's rated life</li>
+              <li>Upkeep and metal energy savings, both inflated</li>
+              <li>Totals at ten to fifty years, and the year metal pulls ahead</li>
+            </ul>
+            <a class="card__cta" href="metal-vs-shingle-roof-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Rental · Occupancy</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="rental-break-even-calculator/">Short-Term Rental Break-Even Occupancy Calculator</a>
+            </h4>
+            <p class="card__desc">
+              A short-term rental is a small hotel with a mortgage. Work out the nights each month must be
+              booked to cover the fixed costs, and what is left above them.
+            </p>
+            <ul class="card__list">
+              <li>Contribution per night after platform and processing fees</li>
+              <li>Cleaning fee against cleaning cost, spread over the stay</li>
+              <li>Break-even nights and break-even occupancy</li>
+              <li>Monthly net at 0% to 100% occupancy, and the long-term let compared</li>
+            </ul>
+            <a class="card__cta" href="rental-break-even-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Rent or buy</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="rent-vs-buy-calculator/">Rent vs. Buy Calculator — What Each Path Leaves You With</a>
+            </h4>
+            <p class="card__desc">
+              A mortgage payment is not the cost of owning a house, and rent is not money thrown away. Start both
+              paths with the same cash and follow them month by month to see which one leaves you worth more, and when.
+            </p>
+            <ul class="card__list">
+              <li>Real amortization, property tax and upkeep that rise with the house</li>
+              <li>Rent that steps up every year, plus renters insurance</li>
+              <li>Closing costs at the start, commission at the end</li>
+              <li>The down payment invested instead, and the crossover year</li>
+            </ul>
+            <a class="card__cta" href="rent-vs-buy-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
         </div>
-        <h3 class="card__title">
-          <a href="home-backup-power-calculator/">Home Battery Backup vs. Gas Generator Cost Calculator</a>
-        </h3>
-        <p class="card__desc">
-          Which keeps the lights on for less? Add up the appliances that must run, and compare a battery
-          with a generator on the same load and the same outage profile.
-        </p>
-        <ul class="card__list">
-          <li>Essential load built appliance by appliance</li>
-          <li>Battery kWh after depth of discharge and efficiency</li>
-          <li>Installed cost, fuel, maintenance and cost per outage hour</li>
-          <li>Break-even in outage hours, with ten-year totals</li>
-        </ul>
-        <a class="card__cta" href="home-backup-power-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Rental · Occupancy</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+      </section>
+      <section class="category" id="cat-money" aria-labelledby="cat-money-title">
+        <div class="category__head">
+          <h3 class="category__title" id="cat-money-title">Borrowing &amp; debt</h3>
+          <p class="category__lede">Refinancing, home equity, and the order to pay debts off.</p>
         </div>
-        <h3 class="card__title">
-          <a href="rental-break-even-calculator/">Short-Term Rental Break-Even Occupancy Calculator</a>
-        </h3>
-        <p class="card__desc">
-          A short-term rental is a small hotel with a mortgage. Work out the nights each month must be
-          booked to cover the fixed costs, and what is left above them.
-        </p>
-        <ul class="card__list">
-          <li>Contribution per night after platform and processing fees</li>
-          <li>Cleaning fee against cleaning cost, spread over the stay</li>
-          <li>Break-even nights and break-even occupancy</li>
-          <li>Monthly net at 0% to 100% occupancy, and the long-term let compared</li>
-        </ul>
-        <a class="card__cta" href="rental-break-even-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Car · Total cost</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+        <div class="cards">
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Mortgage</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="refinance-break-even-calculator/">Mortgage Refinance Break-Even &amp; Total Cost Calculator</a>
+            </h4>
+            <p class="card__desc">
+              A lower payment is not a saving until it has repaid the closing costs. Compare keeping the loan with
+              refinancing it on everything you pay plus what you still owe, and see what a longer term costs in interest.
+            </p>
+            <ul class="card__list">
+              <li>New payment, and the true break-even month</li>
+              <li>Closing costs paid in cash or added to the balance</li>
+              <li>Interest saved and net result at two to thirty years</li>
+              <li>The rate at which the refinance would break even</li>
+            </ul>
+            <a class="card__cta" href="refinance-break-even-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Home · Equity borrowing</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="home-equity-loan-vs-heloc-calculator/">Home Equity Loan vs. HELOC Cost Calculator</a>
+            </h4>
+            <p class="card__desc">
+              Both take money out of the same house. One hands it over at a fixed rate and starts repaying from month
+              one; the other charges interest only for a decade, then asks for the balance back. Compare what the
+              borrowing actually costs, not what it costs a month.
+            </p>
+            <ul class="card__list">
+              <li>Borrowing room from the home's value, the mortgage and a combined LTV limit</li>
+              <li>Payments in the draw period and after it, with a rate-shock table at +1 to +3 points</li>
+              <li>Interest, fees and the cost of credit at any year you choose</li>
+              <li>The month the line stops being the cheaper product</li>
+            </ul>
+            <a class="card__cta" href="home-equity-loan-vs-heloc-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card__top">
+              <span class="tag">Debt · Payoff order</span>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h4 class="card__title">
+              <a href="debt-avalanche-vs-snowball-calculator/">Debt Avalanche vs. Snowball Calculator</a>
+            </h4>
+            <p class="card__desc">
+              Highest rate first or smallest balance first? Both pay every minimum and throw the rest at one debt.
+              Put your real balances, rates and minimums in and see the interest, the debt-free month and what the
+              order is actually worth next to a bigger payment.
+            </p>
+            <ul class="card__list">
+              <li>Up to four debts, interest charged monthly to the cent</li>
+              <li>Total interest, debt-free month and total paid for each method</li>
+              <li>Minimums-only baseline, so the extra payment is priced too</li>
+              <li>Payoff order by month, and a table of extra payments from $0 to $1,000</li>
+            </ul>
+            <a class="card__cta" href="debt-avalanche-vs-snowball-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
+          </article>
         </div>
-        <h3 class="card__title">
-          <a href="ev-vs-hybrid-tco-calculator/">EV vs. Hybrid vs. Gas 5-Year Total Cost of Ownership Calculator</a>
-        </h3>
-        <p class="card__desc">
-          Fuel is not the whole bill. Put an electric car, a hybrid and a gas car on the same miles and the same
-          years, and add up what each one loses in value, burns per mile and costs to insure — then see the
-          mileage at which the answer flips.
-        </p>
-        <ul class="card__list">
-          <li>Purchase price less resale value after the horizon</li>
-          <li>Electricity per mile with charging losses, against MPG</li>
-          <li>Insurance, registration and maintenance per year</li>
-          <li>Break-even annual mileage between the three</li>
-        </ul>
-        <a class="card__cta" href="ev-vs-hybrid-tco-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Hot water</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
-        </div>
-        <h3 class="card__title">
-          <a href="tankless-vs-tank-water-heater-calculator/">Tankless vs. Tank Water Heater 10-Year Cost Calculator</a>
-        </h3>
-        <p class="card__desc">
-          A tankless water heater saves energy. Whether it saves money depends on how much hot water you use and
-          what the temperature rise is. Price both over ten and fifteen years, with replacements and descaling.
-        </p>
-        <ul class="card__list">
-          <li>Energy from daily gallons and the incoming-to-target rise</li>
-          <li>Gas therms or electric kWh at your own rate</li>
-          <li>Ten-year and fifteen-year totals, replacements included</li>
-          <li>Payback, and the peak GPM, BTU/h and kW a tankless needs</li>
-        </ul>
-        <a class="card__cta" href="tankless-vs-tank-water-heater-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Roof</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
-        </div>
-        <h3 class="card__title">
-          <a href="metal-vs-shingle-roof-calculator/">Metal vs. Asphalt Shingle Roof Cost &amp; Lifespan Calculator</a>
-        </h3>
-        <p class="card__desc">
-          A metal roof costs about twice as much on the day it goes on. Whether it costs less to own depends on how
-          long you stay: price both materials on the same roof, with the replacements each one actually needs.
-        </p>
-        <ul class="card__list">
-          <li>Installed cost per roofing square, with tear-off and pitch factor</li>
-          <li>Replacements scheduled at each material's rated life</li>
-          <li>Upkeep and metal energy savings, both inflated</li>
-          <li>Totals at ten to fifty years, and the year metal pulls ahead</li>
-        </ul>
-        <a class="card__cta" href="metal-vs-shingle-roof-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Mortgage</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
-        </div>
-        <h3 class="card__title">
-          <a href="refinance-break-even-calculator/">Mortgage Refinance Break-Even &amp; Total Cost Calculator</a>
-        </h3>
-        <p class="card__desc">
-          A lower payment is not a saving until it has repaid the closing costs. Compare keeping the loan with
-          refinancing it on everything you pay plus what you still owe, and see what a longer term costs in interest.
-        </p>
-        <ul class="card__list">
-          <li>New payment, and the true break-even month</li>
-          <li>Closing costs paid in cash or added to the balance</li>
-          <li>Interest saved and net result at two to thirty years</li>
-          <li>The rate at which the refinance would break even</li>
-        </ul>
-        <a class="card__cta" href="refinance-break-even-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Rent or buy</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
-        </div>
-        <h3 class="card__title">
-          <a href="rent-vs-buy-calculator/">Rent vs. Buy Calculator — What Each Path Leaves You With</a>
-        </h3>
-        <p class="card__desc">
-          A mortgage payment is not the cost of owning a house, and rent is not money thrown away. Start both
-          paths with the same cash and follow them month by month to see which one leaves you worth more, and when.
-        </p>
-        <ul class="card__list">
-          <li>Real amortization, property tax and upkeep that rise with the house</li>
-          <li>Rent that steps up every year, plus renters insurance</li>
-          <li>Closing costs at the start, commission at the end</li>
-          <li>The down payment invested instead, and the crossover year</li>
-        </ul>
-        <a class="card__cta" href="rent-vs-buy-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Debt · Payoff order</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
-        </div>
-        <h3 class="card__title">
-          <a href="debt-avalanche-vs-snowball-calculator/">Debt Avalanche vs. Snowball Calculator</a>
-        </h3>
-        <p class="card__desc">
-          Highest rate first or smallest balance first? Both pay every minimum and throw the rest at one debt.
-          Put your real balances, rates and minimums in and see the interest, the debt-free month and what the
-          order is actually worth next to a bigger payment.
-        </p>
-        <ul class="card__list">
-          <li>Up to four debts, interest charged monthly to the cent</li>
-          <li>Total interest, debt-free month and total paid for each method</li>
-          <li>Minimums-only baseline, so the extra payment is priced too</li>
-          <li>Payoff order by month, and a table of extra payments from $0 to $1,000</li>
-        </ul>
-        <a class="card__cta" href="debt-avalanche-vs-snowball-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Equity borrowing</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
-        </div>
-        <h3 class="card__title">
-          <a href="home-equity-loan-vs-heloc-calculator/">Home Equity Loan vs. HELOC Cost Calculator</a>
-        </h3>
-        <p class="card__desc">
-          Both take money out of the same house. One hands it over at a fixed rate and starts repaying from month
-          one; the other charges interest only for a decade, then asks for the balance back. Compare what the
-          borrowing actually costs, not what it costs a month.
-        </p>
-        <ul class="card__list">
-          <li>Borrowing room from the home's value, the mortgage and a combined LTV limit</li>
-          <li>Payments in the draw period and after it, with a rate-shock table at +1 to +3 points</li>
-          <li>Interest, fees and the cost of credit at any year you choose</li>
-          <li>The month the line stops being the cheaper product</li>
-        </ul>
-        <a class="card__cta" href="home-equity-loan-vs-heloc-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="card">
-        <div class="card__top">
-          <span class="tag">Home · Windows</span>
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>Live</span>
-        </div>
-        <h3 class="card__title">
-          <a href="window-replacement-roi-calculator/">Window Replacement Energy Savings &amp; Payback Calculator</a>
-        </h3>
-        <p class="card__desc">
-          U-factor says how fast heat escapes, solar heat gain says how much sun comes in, and degree days say how
-          much of either your climate asks for. Price new windows on your own fuel and rates, then see how long
-          the saving takes to pay for them.
-        </p>
-        <ul class="card__list">
-          <li>Old and new glazing from presets, or your own U-factor and SHGC</li>
-          <li>Gas, propane, heat pump or resistance heat at its own seasonal efficiency</li>
-          <li>Payback on the full price and on the premium over standard windows</li>
-          <li>US or metric, and a table of what each step up the glass ladder is worth</li>
-        </ul>
-        <a class="card__cta" href="window-replacement-roi-calculator/">Open the calculator <span aria-hidden="true">→</span></a>
-      </article>
+      </section>
     </div>
   </section>
 

@@ -70,6 +70,49 @@ for slug in APPS:
           f"hub: {slug}/ has its stylesheet")
 check("15 live" in soup.get_text(" "), "hub: live counter says fifteen")
 
+# the fifteen cards are grouped into named categories
+categories = soup.select("#tools .category")
+check(len(categories) == 4, f"hub: four tool categories ({len(categories)})")
+cat_slugs = []
+for cat in categories:
+    heading = cat.select_one(".category__title")
+    check(heading is not None and heading.get_text(strip=True), f"hub: category has a title ({cat.get('id')})")
+    cards = cat.select(".cards .card")
+    check(len(cards) >= 3, f"hub: category {cat.get('id')} holds at least three cards ({len(cards)})")
+    for link in cat.select(".card__title a"):
+        cat_slugs.append(link["href"].split("/")[0])
+check(sorted(cat_slugs) == sorted(APPS), "hub: every tool sits in exactly one category", str(sorted(cat_slugs)))
+check(len(soup.select("#tools .card")) == 15, "hub: fifteen cards inside the categories")
+cat_ids = [c.get("id") for c in categories]
+nav_targets = [a["href"].lstrip("#") for a in soup.select(".cat-nav a")]
+check(nav_targets == cat_ids, "hub: category nav points at every category in order", str(nav_targets))
+
+# every calculator links to two or three siblings from a visible related section
+app_links = {}
+for slug in APPS:
+    app = BeautifulSoup(read(os.path.join(slug, "index.html")), "html.parser")
+    related = app.select("#related .related-item")
+    check(len(related) == 3, f"{slug}: three related calculators ({len(related)})")
+    targets = []
+    for item in related:
+        href = item.find("a", href=True)["href"] if item.find("a", href=True) else ""
+        check(href.startswith("../") and href.endswith("/"), f"{slug}: related link is a sibling folder", href)
+        target = href[3:].rstrip("/")
+        targets.append(target)
+        check(target in APPS, f"{slug}: related target is a published calculator", target)
+        check(target != slug, f"{slug}: does not link to itself")
+        check(item.select_one(".related-item__title") is not None and
+              item.select_one(".related-item__desc") is not None,
+              f"{slug}: related card has a title and a description")
+    check(len(set(targets)) == 3, f"{slug}: related links are distinct", str(targets))
+    check(app.select_one("#related a[href='../']") is not None, f"{slug}: links back to the hub")
+    app_links[slug] = set(targets)
+
+inbound = {slug: sum(slug in targets for targets in app_links.values()) for slug in APPS}
+check(all(count >= 1 for count in inbound.values()),
+      "hub: every calculator is linked from at least one sibling", str(inbound))
+check(not set(APPS) - set(app_links), "hub: related sections cover all calculators")
+
 # every local link resolves to a file or directory
 broken = []
 for a in soup.find_all("a", href=True):

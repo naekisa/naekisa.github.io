@@ -151,6 +151,30 @@ a:hover { color: var(--teal-2); }
   border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
 }
 
+/* categories */
+.cat-nav {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  list-style: none; padding: 0; margin: 18px 0 4px;
+}
+.cat-nav a {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink-2);
+  text-decoration: none; font-size: 0.86rem; font-weight: 600;
+}
+.cat-nav a:hover { border-color: var(--teal); color: var(--teal); }
+.cat-nav span { color: var(--muted); font-size: 0.76rem; font-weight: 600; }
+
+.categories { margin-top: 22px; }
+.category { margin-top: 30px; scroll-margin-top: 84px; }
+.category__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.category__title { font-size: 1.08rem; margin: 0; letter-spacing: -0.012em; }
+.category__lede { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.category .cards { margin-top: 16px; }
+
 /* cards */
 .cards {
   display: grid;
@@ -186,7 +210,10 @@ a:hover { color: var(--teal-2); }
 }
 .status__dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16); }
 
-.card__title { font-size: 1.22rem; margin-bottom: 10px; }
+.card__title {
+  font-size: 1.22rem; line-height: 1.18; letter-spacing: -0.022em;
+  font-weight: 700; margin: 0 0 10px;
+}
 .card__title a { color: var(--ink); text-decoration: none; }
 .card__title a:hover { color: var(--teal); }
 .card__title--muted { color: var(--muted); font-size: 1.05rem; font-weight: 650; }
@@ -271,6 +298,11 @@ a:hover { color: var(--teal-2); }
   margin-bottom: 14px;
 }
 .brand--footer { margin: 0 0 4px; font-size: 0.95rem; }
+@media (max-width: 640px) {
+  .cat-nav a { padding: 7px 12px; }
+  .category { margin-top: 26px; }
+}
+
 .site-footer p { margin: 0; }
 .site-footer .muted { max-width: 46ch; font-size: 0.82rem; }
 .footer-nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
