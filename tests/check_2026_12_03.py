@@ -159,12 +159,17 @@ for slug in APPS:
               index.count('class="debt"'))
 
 # hub
+# the hub grows every time a calculator is added, so its counts are read from
+# the page rather than fixed to the number of tools that existed on 2026-12-03
 hub = BeautifulSoup(read("index.html"), "html.parser")
-check(hub.select(".section__count")[0].get_text(strip=True) == "13 live", "hub: 13 live")
-check(len(hub.select(".card__title a")) == 13, "hub: thirteen cards", len(hub.select(".card__title a")))
+CARDS = len(hub.select(".card__title a"))
+check(hub.select(".section__count")[0].get_text(strip=True) == f"{CARDS} live",
+      f"hub: {CARDS} live", hub.select(".section__count")[0].get_text(strip=True))
+check(CARDS >= 13, "hub: at least thirteen cards", CARDS)
 for slug in APPS:
     check(len(hub.select(f'a[href^="{slug}/"]')) >= 2, f"hub: card links to {slug}")
-check(len(ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()) == 14, "hub sitemap: 14 urls")
+check(len(ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()) == CARDS + 1,
+      "hub sitemap: one url per tool plus the hub")
 check("rent-vs-buy-calculator" in read("sitemap.xml"), "hub sitemap: rent vs buy")
 check("debt-avalanche-vs-snowball-calculator" in read("sitemap.xml"), "hub sitemap: debt payoff")
 
@@ -294,7 +299,7 @@ with sync_playwright() as p:
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         resp = page.goto(base, wait_until="networkidle")
         check(resp.status == 200, f"hub {label}: HTTP 200", resp.status)
-        check(page.locator(".card__title a").count() == 13, f"hub {label}: thirteen cards",
+        check(page.locator(".card__title a").count() == CARDS, f"hub {label}: {CARDS} cards",
               page.locator(".card__title a").count())
         for slug in APPS:
             check(page.locator(f'a[href^="{slug}/"]').count() >= 2, f"hub {label}: link to {slug}")
