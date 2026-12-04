@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Deductible Math</title>
+<meta name="description" content="What the deductible break-even calculator models: premium saved, claim-free break-even, expected cost per year, and the odds of being ahead over a chosen horizon." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/deductible-break-even-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Deductible Math" />
+<meta property="og:url" content="https://naekisa.github.io/deductible-break-even-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M16 60l6-16h34l10 8h18v10z' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='34' cy='64' r='7' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='70' cy='64' r='7' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Deductible Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h2l2-5h7l3 3h4v2"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      </span>
+      <span class="brand__text">Deductible Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A deductible is a small yearly saving against a large rare bill</h1>
+    <p class="hero__lede">
+      Deductible Math prices a ladder of auto insurance deductibles against the one you hold now: the premium saved,
+      the claim-free years it takes to recover, the expected cost per year and the odds of finishing ahead.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      Enter the deductibles and annual premiums your insurer quotes — usually four rungs — and choose the one you hold
+      today. Add a claim rate and a horizon. For each other rung the calculator reports what it saves a year, what it
+      costs at each claim, how many claim-free years it takes to break even, what it costs in expectation per year,
+      and the chance of being ahead after the horizon you chose. A second table shows which rung is cheapest as the
+      claim rate changes.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The formulas are printed on the <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Premium saved:</strong> the premium now minus the premium at the higher deductible.</li>
+      <li><strong>Break-even:</strong> extra deductible ÷ premium saved, in claim-free years.</li>
+      <li><strong>Expected annual cost:</strong> premium + claim rate × deductible, with the deductible charged per claim, not per year.</li>
+      <li><strong>Odds:</strong> a Poisson claim count, so P(ahead) is the chance of few enough claims that the premium saved still covers them.</li>
+      <li><strong>The chart:</strong> premium saved × years − extra deductible × claims so far, drawn for no claims, one claim and two.</li>
+    </ul>
+
+    <h2>Why the average and the odds disagree</h2>
+    <p>
+      On the default table — $500 at $1,260 a year against $1,000 at $1,195 — the raise saves $65 a year and risks
+      $500 a claim. At one claim every ten years it is $15 a year better in expectation, and it is ahead after five
+      years about 61% of the time. Both numbers are right. One claim in those five years costs you more than seven
+      years of saving, so a small edge in the average comes with a large chance of a bad outcome and a small chance of
+      a very bad one.
+    </p>
+    <p>
+      That asymmetry is the whole subject. It is why the middle rung of the table usually wins, why the last step up
+      is rarely worth taking, and why the honest answer to "should I raise my deductible" begins with how much cash
+      you could produce on the day of a crash.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> claims surcharges and lost claims-free discounts, the effect of
+      a claim on renewal or non-renewal, total losses and diminished value, liability and uninsured-motorist cover,
+      glass and roadside coverages, state insurance rules, and premium inflation. It also assumes the deductible can
+      be paid in cash when a claim happens.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Ladder:</strong> $250, $500, $1,000 and $2,000 — the four rungs nearly every US carrier offers.</li>
+      <li><strong>Premiums:</strong> $1,330, $1,260, $1,195 and $1,115, a shape typical of full coverage for an adult driver with a clean record.</li>
+      <li><strong>Claim rate:</strong> one claim every ten years, close to the national average for collision and comprehensive claims.</li>
+      <li><strong>Horizon:</strong> five years, long enough for the premium saving to show and short enough to matter.</li>
+    </ul>
+    <p>
+      Your own declaration page beats every one of these. The examples exist to give you something to correct.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not an insurer, agency or broker, no company pays for a particular result, and nothing here is a
+      recommendation to buy, drop or change a policy. Advertising funds hosting and is kept out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula, a default or a claim-rate assumption looks wrong, write with the figure and a source. The content
+      of this calculator was checked in December 2026.
+    </p>
+
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. The values you enter never leave
+      your browser, and nothing on this site is a recommendation about insurance.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h2l2-5h7l3 3h4v2"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        <span class="brand__text">Deductible Math</span>
+      </p>
+      <p class="muted">What a higher deductible costs, saves and risks. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Deductible Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

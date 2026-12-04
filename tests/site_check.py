@@ -57,6 +57,8 @@ APPS = [
     "debt-avalanche-vs-snowball-calculator",
     "home-equity-loan-vs-heloc-calculator",
     "window-replacement-roi-calculator",
+    "15-vs-30-year-mortgage-calculator",
+    "deductible-break-even-calculator",
 ]
 card_links = [a["href"] for a in soup.select(".card__title a, .card__cta")]
 for slug in APPS:
@@ -68,9 +70,9 @@ for slug in APPS:
           f"hub: {slug}/ has a sitemap")
     check(os.path.exists(os.path.join(ROOT, slug, "styles.css")),
           f"hub: {slug}/ has its stylesheet")
-check("15 live" in soup.get_text(" "), "hub: live counter says fifteen")
+check("17 live" in soup.get_text(" "), "hub: live counter says seventeen")
 
-# the fifteen cards are grouped into named categories
+# the seventeen cards are grouped into named categories
 categories = soup.select("#tools .category")
 check(len(categories) == 4, f"hub: four tool categories ({len(categories)})")
 cat_slugs = []
@@ -82,7 +84,7 @@ for cat in categories:
     for link in cat.select(".card__title a"):
         cat_slugs.append(link["href"].split("/")[0])
 check(sorted(cat_slugs) == sorted(APPS), "hub: every tool sits in exactly one category", str(sorted(cat_slugs)))
-check(len(soup.select("#tools .card")) == 15, "hub: fifteen cards inside the categories")
+check(len(soup.select("#tools .card")) == 17, "hub: seventeen cards inside the categories")
 cat_ids = [c.get("id") for c in categories]
 nav_targets = [a["href"].lstrip("#") for a in soup.select(".cat-nav a")]
 check(nav_targets == cat_ids, "hub: category nav points at every category in order", str(nav_targets))
@@ -138,7 +140,7 @@ ld = json.loads(soup.find("script", type="application/ld+json").string)
 nodes = ld.get("@graph", [])
 check(any(n.get("@type") == "WebSite" for n in nodes), "hub: WebSite JSON-LD")
 items = next((n for n in nodes if n.get("@type") == "ItemList"), None)
-check(items is not None and len(items.get("itemListElement", [])) == 15, "hub: ItemList JSON-LD with fifteen tools")
+check(items is not None and len(items.get("itemListElement", [])) == 17, "hub: ItemList JSON-LD with seventeen tools")
 if items:
     urls = [e["item"]["url"] for e in items["itemListElement"]]
     for slug in APPS:
@@ -150,7 +152,7 @@ ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [loc.text for loc in tree.getroot().findall("sm:url/sm:loc", ns)]
 check("https://naekisa.github.io/" in locs, "root sitemap: hub URL")
 check("https://naekisa.github.io/ev-charge-calculator/" in locs, "root sitemap: app URL")
-check(len(locs) == 16, f"root sitemap: sixteen URLs ({len(locs)})")
+check(len(locs) == 18, f"root sitemap: eighteen URLs ({len(locs)})")
 for slug in APPS:
     check(f"https://naekisa.github.io/{slug}/" in locs, f"root sitemap: {slug}", str(locs))
 

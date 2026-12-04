@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Mortgage Term Math</title>
+<meta name="description" content="What the 15-year vs. 30-year mortgage calculator models: monthly payments, total interest, the break-even return on the difference, and what it leaves out." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://naekisa.github.io/15-vs-30-year-mortgage-calculator/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — Mortgage Term Math" />
+<meta property="og:url" content="https://naekisa.github.io/15-vs-30-year-mortgage-calculator/about.html" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M22 66V34l28-14 28 14v32' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Mortgage Term Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </span>
+      <span class="brand__text">Mortgage Term Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>The shorter loan saves interest. Whether it saves money depends on the difference</h1>
+    <p class="hero__lede">
+      Mortgage Term Math compares a 15-year and a 30-year fixed loan on the same balance, gives both paths the same
+      monthly outlay for 30 years, and reports the return at which they finish level.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      Enter the amount borrowed and the rate quoted for each term. The calculator returns the monthly principal and
+      interest, the total interest and total paid over each term, the monthly difference between them, and the
+      month the 30-year loan would clear if you paid it at the 15-year amount. Then it runs the comparison that
+      actually decides the question: the same money, every month, for thirty years, on both paths.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>
+      The formulas are printed on the <a href="index.html#how-it-works">main page</a>:
+    </p>
+    <ul>
+      <li><strong>Payment:</strong> <span class="math">L × i ÷ (1 − (1 + i)<sup>−n</sup>)</span>, with <em>i</em> the annual rate over twelve and <em>n</em> 180 or 360 months.</li>
+      <li><strong>Interest:</strong> the payment times the number of months, minus the amount borrowed.</li>
+      <li><strong>The 15-year path:</strong> pay the short payment for 180 months, then invest it for 180 more.</li>
+      <li><strong>The 30-year path:</strong> pay the long payment for 360 months and invest the difference every month.</li>
+      <li><strong>Break-even:</strong> the annual return at which those two terminal values are equal, found by bisection between 0% and 30%.</li>
+      <li><strong>The 30-year paid like a 15:</strong> the same amortisation loop, run at the 30-year rate with the 15-year payment.</li>
+    </ul>
+
+    <h2>Why the break-even return is the number to look at</h2>
+    <p>
+      On the default example — $400,000 at 6.00% over 15 years and 6.60% over 30 — the short loan costs $3,375.43 a
+      month and the long one $2,554.64. The 15-year saves <strong>$312,092</strong> of interest, and that is only
+      half the story, because the 30-year household keeps $820.79 a month to invest. At 7% a year that grows to
+      $1,001,342 by year 30; the 15-year household, debt-free after month 180, invests the whole payment for the
+      last fifteen years and ends with $1,069,883.
+    </p>
+    <p>
+      So the 30-year loses at 7% and wins at 8%, and the crossing point is <strong>7.59%</strong>. Below that
+      return, the mortgage is the better investment you have available. Above it, the portfolio is. That is a
+      cleaner question than "which payment is lower", and it is the one the calculator answers.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> closing costs and points, PMI, property tax, insurance, HOA
+      dues, the mortgage-interest deduction, tax on the investment returns, prepayment penalties, and any sale or
+      refinance before the term ends. Each of those can move the answer, and none of them is knowable from the
+      three numbers the calculator asks for.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Loan:</strong> $400,000, close to the median US purchase loan in recent years and just under the conforming limit.</li>
+      <li><strong>Rates:</strong> 6.00% for 15 years and 6.60% for 30 — a 0.60-point gap, mid-range for recent markets.</li>
+      <li><strong>Return:</strong> 7% a year nominal, a common planning figure for a diversified portfolio, not a forecast.</li>
+      <li><strong>Terms:</strong> fixed at 15 and 30 years, because that is the choice most buyers are actually offered.</li>
+    </ul>
+    <p>
+      Your lender's quote beats every one of these. The examples exist to give you something to correct.
+    </p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not affiliated with any lender, broker, mortgage originator or investment firm, and no company
+      pays for a particular answer. Advertising funds hosting and is kept out of the numbers. Nothing here is a
+      recommendation to borrow, lend, invest or refinance.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a formula, a payment or a default looks wrong, write with the figure and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. The values you enter never leave
+      your browser, and nothing on this site is a recommendation to borrow or to invest.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+        </span>
+        <span class="brand__text">Mortgage Term Math</span>
+      </p>
+      <p class="muted">Fifteen years or thirty, priced on the same loan and the same monthly cash. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Mortgage Term Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

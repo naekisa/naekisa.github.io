@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Auto Insurance Deductible Break-Even Calculator — $500 vs $1,000</title>
+<meta name="description" content="Raising a car insurance deductible saves premium every year and costs more at each claim. See the claim-free break-even years, the expected cost, and the odds." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/deductible-break-even-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Deductible Math" />
+<meta property="og:title" content="Auto Insurance Deductible Break-Even Calculator — $500 vs $1,000" />
+<meta property="og:description" content="The premium you save, the deductible you risk, and the number of claim-free years before a higher deductible has paid for itself." />
+<meta property="og:url" content="https://naekisa.github.io/deductible-break-even-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Auto Insurance Deductible Break-Even" />
+<meta name="twitter:description" content="How many claim-free years does a $500 → $1,000 deductible raise take to pay for itself, and what is it worth in expectation?" />
+
+<meta property="og:image" content="https://naekisa.github.io/assets/og/deductible-break-even-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Auto Insurance Deductible Break-Even Calculator" />
+<meta name="twitter:image" content="https://naekisa.github.io/assets/og/deductible-break-even-calculator.png" />
+<meta name="twitter:image:alt" content="Auto Insurance Deductible Break-Even Calculator" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M16 60l6-16h34l10 8h18v10z' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='34' cy='64' r='7' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='70' cy='64' r='7' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/deductible-break-even-calculator/#app",
+      "name": "Auto Insurance Deductible Break-Even Calculator",
+      "url": "https://naekisa.github.io/deductible-break-even-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Prices a ladder of auto insurance deductibles against the one you hold now: the premium saved each year, the claim-free break-even in years, the expected annual cost at a given claim rate, the chance of being ahead over a chosen horizon, and which deductible is cheapest at each claim frequency.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Four deductible and premium rungs, any one of them the status quo",
+        "Claim-free break-even in years, from extra deductible ÷ premium saved",
+        "Expected annual cost with claims charged per claim, not per year",
+        "Chance of being ahead after 3, 5 or 10 years from a Poisson claim count",
+        "A table of the cheapest deductible at seven claim frequencies"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/deductible-break-even-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a higher deductible take to pay off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the extra deductible by the premium it saves each year. Going from $500 to $1,000 usually saves somewhere around $50 to $90 a year on a full-coverage policy: on the example here it saves $65, so the $500 you would risk takes 7.7 claim-free years to recover. From $1,000 to $2,000 the saving is $145 for another $1,000 of risk, which takes 10.3 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a higher deductible cheaper in the long run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only up to a point, and the point depends on how often you claim. At one claim every ten years the $1,000 deductible costs $1,295 a year in expectation against $1,310 for the $500, so it is $15 better. The $2,000 deductible is $1,315, which is $5 worse than the $500. The discount an insurer gives for taking on more risk usually comes out smaller than the expected cost of that risk, which is why the middle rung usually wins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the chance I come out ahead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Higher than the expected-value arithmetic suggests. Raising $500 to $1,000 is ahead after five years as long as you file no claims at all, which happens about 61% of the time at one claim every ten years. That is the trade: you are ahead in most five-year stretches and behind in the ones where something happens, and when it happens the loss is several times the gain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the cheapest deductible change with claim frequency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the premium saving is fixed and the deductible is paid per claim. At half a claim per decade the $2,000 rung is cheapest; at one claim per decade the $1,000 rung is; at two claims per decade the $500 you already hold is; at three or more the $250 rung wins. Each step up the ladder is a bet that you will not be one of the drivers who claims."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does filing a claim raise my premium?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, yes, and this calculator does not model it. In most US states an at-fault claim follows the policy for three to five years and can raise the renewal premium, and a claims-free or accident-free discount can be lost at the same time. That surcharge is a second cost of using the policy and pushes the sensible claim threshold well above the deductible itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is not counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Claims surcharges and lost discounts, the effect of a claim on future eligibility or non-renewal, total losses and diminished value, liability and uninsured-motorist limits (which do not depend on the collision deductible), glass and roadside coverage, state rules on deductible disclosure, and the possibility that an insurer simply will not offer the highest deductible on your car. It also assumes you can pay the deductible in cash on the day."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://naekisa.github.io/#organization",
+      "name": "Naekisa Tools",
+      "url": "https://naekisa.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://naekisa.github.io/assets/og/home.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naekisa.github.io/deductible-break-even-calculator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naekisa.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Auto Insurance Deductible Break-Even Calculator",
+          "item": "https://naekisa.github.io/deductible-break-even-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Deductible Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h2l2-5h7l3 3h4v2"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      </span>
+      <span class="brand__text">Deductible Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#frequency">Claim rate</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>A higher deductible saves a little every year and costs a lot once</h1>
+      <p class="hero__lede">
+        The insurer prints a table of deductibles and premiums. Whether it is worth climbing that table depends on
+        how many claim-free years it takes to recover the extra money, and how often cars actually get damaged.
+        Enter the table and a claim rate, and see the break-even, the expected cost and the odds.
+      </p>
+      <ul class="hero__facts">
+        <li>Four deductible rungs</li>
+        <li>Claim-free break-even in years</li>
+        <li>Expected cost per year</li>
+        <li>Odds of being ahead</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your policy</h2>
+        </div>
+
+        <div class="field">
+          <label for="preset">Start from an example</label>
+          <div class="input-wrap">
+            <select id="preset" name="preset">
+              <option value="typical" selected>Typical full coverage</option>
+              <option value="cheapcar">Older car, lower premiums</option>
+              <option value="highpremium">New car, high premiums</option>
+            </select>
+          </div>
+          <p class="hint">Loading an example replaces the four rungs below. Everything stays editable.</p>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The deductible table</legend>
+          <div class="tier-list" id="tierList">
+            <div class="tier">
+              <div class="tier__head">
+                <span class="tier__num" aria-hidden="true">1</span>
+                <span class="tier__label">Rung 1</span>
+              </div>
+              <div class="tier__fields">
+                <div class="field">
+                  <label for="ded0">Deductible</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="ded0" name="ded0" type="number" inputmode="decimal" min="0" step="50" value="250" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="prem0">Premium a year</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="prem0" name="prem0" type="number" inputmode="decimal" min="0" step="10" value="1330" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier">
+              <div class="tier__head">
+                <span class="tier__num" aria-hidden="true">2</span>
+                <span class="tier__label">Rung 2</span>
+              </div>
+              <div class="tier__fields">
+                <div class="field">
+                  <label for="ded1">Deductible</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="ded1" name="ded1" type="number" inputmode="decimal" min="0" step="50" value="500" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="prem1">Premium a year</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="prem1" name="prem1" type="number" inputmode="decimal" min="0" step="10" value="1260" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier">
+              <div class="tier__head">
+                <span class="tier__num" aria-hidden="true">3</span>
+                <span class="tier__label">Rung 3</span>
+              </div>
+              <div class="tier__fields">
+                <div class="field">
+                  <label for="ded2">Deductible</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="ded2" name="ded2" type="number" inputmode="decimal" min="0" step="50" value="1000" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="prem2">Premium a year</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="prem2" name="prem2" type="number" inputmode="decimal" min="0" step="10" value="1195" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier">
+              <div class="tier__head">
+                <span class="tier__num" aria-hidden="true">4</span>
+                <span class="tier__label">Rung 4</span>
+              </div>
+              <div class="tier__fields">
+                <div class="field">
+                  <label for="ded3">Deductible</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="ded3" name="ded3" type="number" inputmode="decimal" min="0" step="50" value="2000" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="prem3">Premium a year</label>
+                  <div class="input-wrap">
+                    <span class="prefix currency">$</span>
+                    <input id="prem3" name="prem3" type="number" inputmode="decimal" min="0" step="10" value="1115" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="hint">Any rung can be your current one — pick it below. A zero premium leaves the rung in but meaningless.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Your situation</legend>
+          <div class="field">
+            <label for="baseline">Deductible you pay now</label>
+            <div class="input-wrap">
+              <select id="baseline" name="baseline">
+                <option value="0">$250 deductible</option>
+                <option value="1" selected>$500 deductible</option>
+                <option value="2">$1,000 deductible</option>
+                <option value="3">$2,000 deductible</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="claimsPer10">Claims per 10 years</label>
+              <div class="input-wrap">
+                <input id="claimsPer10" name="claimsPer10" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="1" />
+                <span class="unit">/ 10 yr</span>
+              </div>
+              <p class="hint">Collision and comprehensive claims you would file, not every scrape. 1 is one every ten years.</p>
+            </div>
+            <div class="field">
+              <label for="horizon">Look ahead</label>
+              <div class="input-wrap">
+                <select id="horizon" aria-label="Years to look ahead">
+                  <option value="3">3 years</option>
+                  <option value="5" selected>5 years</option>
+                  <option value="10">10 years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">What the raise costs and saves</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the deductibles and premiums from your quote.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Your deductible</span>
+            <span class="kpi__value" id="statBaseDed">—</span>
+            <span class="kpi__sub" id="statBasePrem">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Raise to</span>
+            <span class="kpi__value" id="statRaiseDed">—</span>
+            <span class="kpi__sub" id="statRaiseSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Break-even, no claims</span>
+            <span class="kpi__value" id="statBreakEven">—</span>
+            <span class="kpi__sub" id="statBreakEvenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Expected cost a year</span>
+            <span class="kpi__value" id="statExpected">—</span>
+            <span class="kpi__sub" id="statExpectedSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Chance you are ahead</span>
+            <span class="kpi__value" id="statChance">—</span>
+            <span class="kpi__sub" id="statChanceSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cash needed on a claim</span>
+            <span class="kpi__value" id="statCash">—</span>
+            <span class="kpi__sub" id="statCashSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Cheapest in expectation</span>
+            <span class="kpi__value" id="statBest">—</span>
+            <span class="kpi__sub" id="statBestSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Each rung against the one you hold, in premium order</p>
+        <div class="opts-wrap" role="region" aria-label="Deductible ladder" tabindex="0">
+        <table class="opts opts--ladder" id="ladderTable">
+          <thead>
+            <tr>
+              <th scope="col">Deductible</th>
+              <th scope="col">Premium</th>
+              <th scope="col">Saves</th>
+              <th scope="col">Per claim</th>
+              <th scope="col">Break-even</th>
+            </tr>
+          </thead>
+          <tbody id="ladderBody">
+            <tr><th scope="row">$500</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Premium</dt><dd id="detailSaving">—</dd></div>
+          <div><dt>Break-even</dt><dd id="detailBreakEven">—</dd></div>
+          <div><dt>Expected cost</dt><dd id="detailExpected">—</dd></div>
+          <div><dt>Odds</dt><dd id="detailChance">—</dd></div>
+          <div><dt>Behind after a claim</dt><dd id="detailRisk">—</dd></div>
+        </dl>
+
+        <p class="payback" id="noteBox" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, legal, or tax advice. Claim surcharges, lost
+          discounts, total losses and state rules are excluded — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="chart-section" aria-labelledby="chart-title">
+    <h2 id="chart-title">Ahead or behind, year by year</h2>
+    <p class="section__lede">
+      The premium comes back in a straight line. A claim is a step down. Where a line is above zero, the higher
+      deductible has already paid for itself.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--zero" aria-hidden="true"></span>No claims</li>
+        <li class="legend__item"><span class="legend__key legend__key--one" aria-hidden="true"></span>One claim, year 3</li>
+        <li class="legend__item"><span class="legend__key legend__key--two" aria-hidden="true"></span>Two claims, years 2 and 6</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="frequency" aria-labelledby="freq-title">
+    <h2 id="freq-title">Which deductible is cheapest, at each claim rate</h2>
+    <p class="section__lede">
+      The premium saving is fixed; the deductible is paid per claim. So the rung that wins in expectation slides down
+      the ladder as claims become more likely. The row you are on is highlighted.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Expected annual cost by claim frequency" tabindex="0">
+        <table class="opts opts--freq" id="freqTable">
+          <thead id="freqHead">
+            <tr><th scope="col">Claims</th><th scope="col">$500</th><th scope="col">Cheapest</th></tr>
+          </thead>
+          <tbody id="freqBody">
+            <tr><th scope="row">1 in 10 years</th><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">
+        Cost is premium plus the claim rate times the deductible. It is the average of what you would pay over many
+        years at that claim rate, not a forecast for a single year, and it ignores any surcharge a claim would add to
+        the next renewal.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Each rung of the table is a different split of the same risk. A higher deductible means the insurer pays less
+      when something happens, so it charges less every year; you pay the difference at the body shop. Three numbers
+      decide whether that is a good trade, and none of them is the premium alone.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Premium saved</p>
+        <p class="formula__math">premium<sub>now</sub> − premium<sub>higher</sub></p>
+        <p class="formula__alt">On the example, $1,260 at $500 against $1,195 at $1,000: $65 a year.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Claim-free break-even</p>
+        <p class="formula__math">extra deductible ÷ premium saved</p>
+        <p class="formula__alt">$500 ÷ $65 = 7.7 years of driving without a claim before the change has paid for itself.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Expected annual cost</p>
+        <p class="formula__math">premium + λ × deductible</p>
+        <p class="formula__alt">λ is claims per year. At one claim a decade the $1,000 rung is $1,195 + 0.1 × $1,000 = $1,295.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Chance of being ahead</p>
+        <p class="formula__math">P(K ≤ (saving × years) ÷ extra)</p>
+        <p class="formula__alt">K is the number of claims, Poisson with mean λ × years. Ahead means the claims cost less than the premium saved.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cumulative position</p>
+        <p class="formula__math">saving × t − extra × claims(t)</p>
+        <p class="formula__alt">What the chart draws. Every claim is a step down; the slope is the premium saving.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Worst first year</p>
+        <p class="formula__math">extra − saving</p>
+        <p class="formula__alt">The gap widens with each claim: two claims in one year cost twice the extra deductible.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default table</h3>
+    <p>
+      A full-coverage policy quoted at four deductibles: <strong>$250 for $1,330</strong>, <strong>$500 for
+      $1,260</strong>, <strong>$1,000 for $1,195</strong> and <strong>$2,000 for $1,115</strong> a year. You hold the
+      $500, and one claim every ten years is a fair description of your driving.
+    </p>
+    <p>
+      Dropping to $250 costs <strong>$70 more a year</strong> and saves you $250 at the counter, so it never pays for
+      itself: in expectation it is $45 a year worse than what you have. Going up to $1,000 saves
+      <strong>$65 a year</strong> and risks $500 more per claim, so it takes <strong>7.7 claim-free years</strong> to
+      recover. Going on to $2,000 saves <strong>$145 a year</strong> for another $1,000 of risk —
+      <strong>10.3 years</strong>, longer than the first step, because the second discount is a smaller share of the
+      deductible than the first.
+    </p>
+    <p>
+      In expectation, at one claim every ten years, the three cost <strong>$1,355</strong> ($250), <strong>$1,310</strong>
+      ($500), <strong>$1,295</strong> ($1,000) and <strong>$1,315</strong> ($2,000) a year. The $1,000 rung wins by
+      $15 a year, which is a real gain but a small one for a decision that hands $1,000 to a body shop instead of $500.
+      The $2,000 rung is actually $5 a year worse than doing nothing.
+    </p>
+    <p>
+      The odds tell a different story from the average. After five years at that claim rate, the $1,000 rung is ahead
+      if you file no claims at all, which happens about <strong>61%</strong> of the time. In the other 39% you are
+      behind by at least $435, and by $935 if the year brings two claims. A small frequent gain against a rare large
+      loss is what a deductible is; the average and the odds agreeing is a coincidence, not a rule.
+    </p>
+
+    <h3>Why the middle of the table usually wins</h3>
+    <p>
+      Insurers price each step of the ladder with a margin, so the discount for taking on another $500 or $1,000 of
+      risk usually comes out smaller than the expected cost of that risk at average claim frequency. That is why the cheapest rung tends
+      to sit in the middle: the first step up is priced generously, the last step is not. It also means the answer
+      moves with the driver — a household that claims twice a decade should be on the low deductible, and one that has
+      not claimed in fifteen years is paying for cover it keeps refusing.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Claims surcharges and lost claims-free discounts, which in most US states follow a claim for three to five years and can cost more than the deductible itself.</li>
+      <li>Total losses, diminished value and the insurer's right to repair with used parts — all of which change what a claim is worth.</li>
+      <li>Liability, uninsured-motorist and personal injury protection, which do not depend on the collision deductible at all.</li>
+      <li>Glass, roadside assistance and rental reimbursement, which are usually separate coverages with their own deductibles.</li>
+      <li>Any advice on which policy to buy. This page prices a ladder you were quoted; it does not tell you what cover to carry.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>How long does a higher deductible take to pay off?</summary>
+      <p>
+        Divide the extra deductible by the premium it saves each year. Going from $500 to $1,000 usually saves
+        somewhere around $50 to $90 a year on a full-coverage policy: on the example here it saves $65, so the $500 you
+        would risk takes 7.7 claim-free years to recover. From $1,000 to $2,000 the saving is $145 for another $1,000
+        of risk, which takes 10.3 years.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is a higher deductible cheaper in the long run?</summary>
+      <p>
+        Only up to a point, and the point depends on how often you claim. At one claim every ten years the $1,000
+        deductible costs $1,295 a year in expectation against $1,310 for the $500, so it is $15 better. The $2,000
+        deductible is $1,315, which is $5 worse than the $500. The discount an insurer gives for taking on more risk
+        usually comes out smaller than the expected cost of that risk, which is why the middle rung usually wins.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is the chance I come out ahead?</summary>
+      <p>
+        Higher than the expected-value arithmetic suggests. Raising $500 to $1,000 is ahead after five years as long
+        as you file no claims at all, which happens about 61% of the time at one claim every ten years. That is the
+        trade: you are ahead in most five-year stretches and behind in the ones where something happens, and when it
+        happens the loss is several times the gain.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does the cheapest deductible change with claim frequency?</summary>
+      <p>
+        Because the premium saving is fixed and the deductible is paid per claim. At half a claim per decade the $2,000
+        rung is cheapest; at one claim per decade the $1,000 rung is; at two claims per decade the $500 you already
+        hold is; at three or more the $250 rung wins. Each step up the ladder is a bet that you will not be one of the
+        drivers who claims.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does filing a claim raise my premium?</summary>
+      <p>
+        Often, yes, and this calculator does not model it. In most US states an at-fault claim follows the policy for
+        three to five years and can raise the renewal premium, and a claims-free or accident-free discount can be lost
+        at the same time. That surcharge is a second cost of using the policy and pushes the sensible claim threshold
+        well above the deductible itself.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is not counted?</summary>
+      <p>
+        Claims surcharges and lost discounts, the effect of a claim on future eligibility or non-renewal, total losses
+        and diminished value, liability and uninsured-motorist limits (which do not depend on the collision
+        deductible), glass and roadside coverage, state rules on deductible disclosure, and the possibility that an
+        insurer simply will not offer the highest deductible on your car. It also assumes you can pay the deductible
+        in cash on the day.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section related" id="related" aria-labelledby="related-title">
+    <h2 id="related-title">Related calculators</h2>
+    <p class="section__lede">Other tools on this site that answer the next question this one raises.</p>
+    <ul class="related-list">
+      <li class="related-item">
+        <a class="related-item__link" href="../ev-vs-hybrid-tco-calculator/">
+          <span class="related-item__title">EV vs. hybrid vs. gas, five-year cost</span>
+          <span class="related-item__desc">What the car costs to own once insurance and upkeep are in the total.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../car-buy-vs-lease-calculator/">
+          <span class="related-item__title">Buy vs. lease vs. cash</span>
+          <span class="related-item__desc">The other expensive decision that comes with the same car.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../commute-cost-calculator/">
+          <span class="related-item__title">Commute cost</span>
+          <span class="related-item__desc">Fuel, wear and hours, and what each day at home saves.</span>
+        </a>
+      </li>
+    </ul>
+    <p class="related-all"><a href="../">See all 17 calculators on Naekisa Tools</a></p>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Premiums: full-coverage US auto policies commonly run $1,200 to $2,000 a year for an adult driver with a clean record; the example's four rungs step down by about 5% and 7% of the premium, which is the shape most insurers quote.</li>
+      <li>Deductible steps: $250, $500, $1,000 and $2,000 are the four rungs nearly every US carrier offers; $2,500 and $3,000 exist on some policies.</li>
+      <li>Claim frequency: drivers file collision or comprehensive claims at roughly one every eight to twelve years on average, which is where the default of one per decade comes from.</li>
+      <li>Claim count: modelled as Poisson, the standard choice when events are rare and independent. Real claims cluster — a bad winter, a new driver in the household.</li>
+      <li>Everything is in today's money: no premium inflation, no interest on the money you keep, no tax.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not an insurer, broker
+      or agent, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h2l2-5h7l3 3h4v2"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        <span class="brand__text">Deductible Math</span>
+      </p>
+      <p class="muted">What a higher deductible costs, saves and risks. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Deductible Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

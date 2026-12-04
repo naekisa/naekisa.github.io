@@ -45,3 +45,5 @@ Sitemap: https://naekisa.github.io/rent-vs-buy-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/sitemap.xml
 Sitemap: https://naekisa.github.io/window-replacement-roi-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/deductible-break-even-calculator/sitemap.xml
+Sitemap: https://naekisa.github.io/15-vs-30-year-mortgage-calculator/sitemap.xml

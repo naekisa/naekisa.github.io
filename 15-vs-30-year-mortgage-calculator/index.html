@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>15-Year vs. 30-Year Mortgage Calculator — Payment and Break-Even</title>
+<meta name="description" content="Compare the 15-year and 30-year mortgage on the same loan: payment, total interest, and the return the monthly difference has to earn to make the longer loan win." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/15-vs-30-year-mortgage-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Mortgage Term Math" />
+<meta property="og:title" content="15-Year vs. 30-Year Mortgage Calculator — Payment and Break-Even" />
+<meta property="og:description" content="The payment, the interest and the break-even return on the difference between a 15-year and a 30-year fixed mortgage." />
+<meta property="og:url" content="https://naekisa.github.io/15-vs-30-year-mortgage-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="15-Year vs. 30-Year Mortgage — Payment and Break-Even" />
+<meta name="twitter:description" content="What the shorter term costs each month, what it saves in interest, and the return that closes the gap." />
+
+<meta property="og:image" content="https://naekisa.github.io/assets/og/15-vs-30-year-mortgage-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="15-Year vs. 30-Year Mortgage Calculator — Payment and Break-Even" />
+<meta name="twitter:image" content="https://naekisa.github.io/assets/og/15-vs-30-year-mortgage-calculator.png" />
+<meta name="twitter:image:alt" content="15-Year vs. 30-Year Mortgage Calculator — Payment and Break-Even" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M22 66V34l28-14 28 14v32' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/15-vs-30-year-mortgage-calculator/#app",
+      "name": "15-Year vs. 30-Year Mortgage Calculator",
+      "url": "https://naekisa.github.io/15-vs-30-year-mortgage-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compares a 15-year and a 30-year fixed mortgage on the same balance: the monthly principal and interest, the total interest over each term, what the 30-year costs if it is paid at the 15-year amount, and the annual return the monthly difference has to earn for the 30-year plus investing to finish ahead.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Monthly principal and interest for both terms, at their own rates",
+        "Total interest and total paid over 15 and 30 years",
+        "The 30-year loan paid at the 15-year amount, with the month it clears",
+        "Break-even return on the invested difference, solved by bisection",
+        "A table of who ends ahead at returns from 0% to 10%"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/15-vs-30-year-mortgage-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a 15-year mortgage cheaper than a 30-year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On interest, yes, by a wide margin. On a $400,000 loan at 6.00% over 15 years against 6.60% over 30 years, the short loan pays $207,577 of interest and the long one $519,669 — $312,092 less. The catch is the payment: $3,375 a month against $2,555, so $821 more every month for 180 months. The 15-year is cheaper only if you would not have put that $821 to better use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What return does the 30-year loan need to catch up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7.59% a year after tax on the example loan. That is what the $821 monthly difference has to earn, compounded for 30 years, to leave the 30-year borrower level with the 15-year borrower who paid the loan off and then invested the same $3,375 for the last 15 years. At 7% the 15-year path finishes $68,541 ahead; at 8% the 30-year path finishes $55,248 ahead. When both loans carry the same rate the break-even return is exactly that rate, because paying down the loan and investing are then the same trade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I take the 30-year and pay it like a 15-year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You clear it in 193 months — 16 years and 1 month — and pay $249,182 of interest, which is $270,487 less than the 30-year schedule and $41,605 more than an actual 15-year loan at 6.00%. In exchange you keep the right to drop back to the lower required payment in a bad month, which a 15-year loan does not allow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the mortgage interest deduction change the answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can, and it is not modeled here. US homeowners who itemise can deduct interest on up to $750,000 of acquisition debt, which lowers the effective cost of the loan and so lowers the return the difference must earn. Since the standard deduction rose, many households get no benefit at all from the deduction. The calculator shows the pre-tax arithmetic; apply your own marginal rate to the interest if you itemise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is not counted in the comparison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Closing costs and points, private mortgage insurance, property tax, homeowners insurance, HOA dues, prepayment penalties, the mortgage-interest deduction, taxes on investment returns, and the risk that the difference is not invested every month. Both loans are also assumed to run to term; selling or refinancing at year seven changes the arithmetic completely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the 30-year rate higher than the 15-year rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the lender carries the interest-rate and credit risk for twice as long. In recent US markets the gap has usually been a quarter to three-quarters of a point. That gap is also why the break-even return rises with rates: at 7.50% and 8.10% the difference is $745 a month and it has to earn 9.24% a year to level the two paths."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://naekisa.github.io/#organization",
+      "name": "Naekisa Tools",
+      "url": "https://naekisa.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://naekisa.github.io/assets/og/home.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naekisa.github.io/15-vs-30-year-mortgage-calculator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naekisa.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "15-Year vs. 30-Year Mortgage Calculator",
+          "item": "https://naekisa.github.io/15-vs-30-year-mortgage-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Mortgage Term Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </span>
+      <span class="brand__text">Mortgage Term Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works" class="nav-sm-hide">How it works</a>
+      <a href="#returns">Returns</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Fifteen years or thirty — and what the monthly difference is really worth</h1>
+      <p class="hero__lede">
+        The 15-year loan always saves interest. Whether it leaves you richer depends on what the money you are not
+        sending to the bank would have earned instead. Enter one loan, two rates, and see the payment, the interest
+        and the return the difference has to beat.
+      </p>
+      <ul class="hero__facts">
+        <li>Principal and interest, to the cent</li>
+        <li>Both terms at their own rate</li>
+        <li>Break-even return, solved not guessed</li>
+        <li>The 30-year paid like a 15</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">The loan</h2>
+        </div>
+
+        <div class="field">
+          <label for="preset">Start from an example</label>
+          <div class="input-wrap">
+            <select id="preset" name="preset">
+              <option value="typical" selected>Typical loan — $400,000</option>
+              <option value="starter">Starter home — $300,000</option>
+              <option value="expensive">High-cost metro — $650,000</option>
+              <option value="highrate">High-rate market — $400,000 at 7.5% / 8.1%</option>
+            </select>
+          </div>
+          <p class="hint">Loading an example replaces the figures below. Everything stays editable.</p>
+        </div>
+
+        <div class="field">
+          <label for="loan">Amount borrowed</label>
+          <div class="input-wrap">
+            <span class="prefix currency">$</span>
+            <input id="loan" name="loan" type="number" inputmode="decimal" min="0" step="5000" value="400000" />
+          </div>
+          <p class="hint">Purchase price minus your down payment. Not the price.</p>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Fixed rates</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="rate15">15-year rate</label>
+              <div class="input-wrap">
+                <input id="rate15" name="rate15" type="number" inputmode="decimal" min="0" max="25" step="0.01" value="6.00" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rate30">30-year rate</label>
+              <div class="input-wrap">
+                <input id="rate30" name="rate30" type="number" inputmode="decimal" min="0" max="25" step="0.01" value="6.60" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">Quotes for the same closing day. The 30-year normally carries the higher rate.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>The difference</legend>
+          <div class="field">
+            <label for="investReturn">Return on the difference</label>
+            <div class="input-wrap">
+              <input id="investReturn" name="investReturn" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="7.0" />
+              <span class="unit">% / yr</span>
+            </div>
+            <p class="hint">What you would actually earn on the money the 30-year frees up, after tax.</p>
+          </div>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <div class="input-wrap">
+              <select id="currency" aria-label="Currency">
+                <option value="USD" selected>USD — US dollar ($)</option>
+                <option value="EUR">EUR — euro (€)</option>
+                <option value="GBP">GBP — pound (£)</option>
+                <option value="CAD">CAD — Canadian dollar ($)</option>
+                <option value="AUD">AUD — Australian dollar ($)</option>
+                <option value="NZD">NZD — New Zealand dollar ($)</option>
+                <option value="INR">INR — Indian rupee (₹)</option>
+                <option value="KRW">KRW — won (₩)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Which term wins</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the loan to compare the two terms.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">15-year payment</span>
+            <span class="kpi__value" id="statPay15">—</span>
+            <span class="kpi__sub" id="statPay15Sub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">30-year payment</span>
+            <span class="kpi__value" id="statPay30">—</span>
+            <span class="kpi__sub" id="statPay30Sub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Difference a month</span>
+            <span class="kpi__value" id="statDiff">—</span>
+            <span class="kpi__sub" id="statDiffSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Interest, 15-year</span>
+            <span class="kpi__value" id="statInterest15">—</span>
+            <span class="kpi__sub" id="statInterest15Sub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Interest, 30-year</span>
+            <span class="kpi__value" id="statInterest30">—</span>
+            <span class="kpi__sub" id="statInterest30Sub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Interest saved</span>
+            <span class="kpi__value" id="statSaved">—</span>
+            <span class="kpi__sub" id="statSavedSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Break-even return</span>
+            <span class="kpi__value" id="statBreakEven">—</span>
+            <span class="kpi__sub" id="statBreakEvenSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">30-year paid like a 15</span>
+            <span class="kpi__value" id="statFaster">—</span>
+            <span class="kpi__sub" id="statFasterSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">15-year path, year 30</span>
+            <span class="kpi__value" id="statSide15">—</span>
+            <span class="kpi__sub" id="statSide15Sub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">30-year path, year 30</span>
+            <span class="kpi__value" id="statSide30">—</span>
+            <span class="kpi__sub" id="statSide30Sub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">The two loans, and the short payment on the long loan</p>
+        <div class="opts-wrap" role="region" aria-label="Loan comparison" tabindex="0">
+        <table class="opts opts--loans" id="loanTable">
+          <thead>
+            <tr>
+              <th scope="col">Loan</th>
+              <th scope="col">Rate</th>
+              <th scope="col">Payment</th>
+              <th scope="col">Interest</th>
+              <th scope="col">Total paid</th>
+            </tr>
+          </thead>
+          <tbody id="loanBody">
+            <tr><th scope="row">15-year</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Payment difference</dt><dd id="detailDifference">—</dd></div>
+          <div><dt>Interest</dt><dd id="detailSaved">—</dd></div>
+          <div><dt>Break-even return</dt><dd id="detailBreakEven">—</dd></div>
+          <div><dt>30-year paid at the 15-year amount</dt><dd id="detailFaster">—</dd></div>
+          <div><dt>The comparison assumes</dt><dd id="detailAssumption">—</dd></div>
+        </dl>
+
+        <p class="payback" id="noteBox" hidden></p>
+        <p class="disclaimer">
+          Estimate / Educational purposes only, not financial, legal, or tax advice. Closing costs, PMI, property
+          tax, insurance and the mortgage-interest deduction are excluded — see
+          <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="balance-chart" aria-labelledby="chart-title">
+    <h2 id="chart-title">What is still owed, month by month</h2>
+    <p class="section__lede">
+      A 15-year loan is not a 30-year loan paid faster — it amortises at a different pace from the first payment.
+      At the short loan's half-way point the balance is down to 61% of what was borrowed; at the same date the
+      30-year loan still owes 73%.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--b15" aria-hidden="true"></span>15-year</li>
+        <li class="legend__item"><span class="legend__key legend__key--b30" aria-hidden="true"></span>30-year</li>
+        <li class="legend__item"><span class="legend__key legend__key--bfaster" aria-hidden="true"></span>30-year paid at the 15-year amount</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="returns" aria-labelledby="returns-title">
+    <h2 id="returns-title">Who ends ahead, by return on the difference</h2>
+    <p class="section__lede">
+      Both columns assume the same money leaves your account every month for 30 years. On the left, the 15-year
+      borrower pays the loan off in 15 years and then invests the same payment. On the right, the 30-year borrower
+      invests the difference from month one. The row you are on is highlighted.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Return sensitivity" tabindex="0">
+        <table class="opts opts--returns" id="returnTable">
+          <thead>
+            <tr>
+              <th scope="col">Return</th>
+              <th scope="col">15-year, then invest</th>
+              <th scope="col">30-year + invest</th>
+              <th scope="col">Ahead</th>
+              <th scope="col">By</th>
+            </tr>
+          </thead>
+          <tbody id="returnBody">
+            <tr><th scope="row">7.0%</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">
+        At 0% the 15-year is ahead by the interest it never paid. The gap narrows as the return rises, because the
+        30-year side compounds for 360 months against 180, and it flips at the break-even return printed above.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Both loans are ordinary fixed-rate amortising mortgages. Interest is charged monthly on the balance
+      outstanding, the level payment is applied, and the balance falls. The payment is
+      <span class="math">L × i ÷ (1 − (1 + i)<sup>−n</sup>)</span>, where <em>L</em> is the amount borrowed,
+      <em>i</em> is the annual rate divided by twelve, and <em>n</em> is 180 or 360 months.
+    </p>
+    <p>
+      The part most calculators leave out is the comparison itself. Comparing two monthly payments says nothing,
+      because the 30-year frees up cash that has to go somewhere. So both paths are given the same money every
+      month for 30 years: the 15-year path pays the larger payment for 180 months and then invests that same
+      payment for the remaining 180; the 30-year path pays the smaller payment for 360 months and invests the
+      difference every month. Whichever path has more at the end of year 30 has made the better trade.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Monthly payment</p>
+        <p class="formula__math">L × i ÷ (1 − (1 + i)<sup>−n</sup>)</p>
+        <p class="formula__alt">One formula, two terms. On $400,000 at 6.00% it gives $3,375.43 over 180 months and $2,554.64 over 360 months at 6.60%.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Total interest</p>
+        <p class="formula__math">payment × months − L</p>
+        <p class="formula__alt">Interest is the difference between what you pay and what you borrowed. Nothing else is in it.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The invested difference</p>
+        <p class="formula__math">FV = d × ((1 + m)<sup>360</sup> − 1) ÷ m</p>
+        <p class="formula__alt">d is the payment difference, m the monthly return. The 15-year path compounds the payment for 180 months instead of 360.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Break-even return</p>
+        <p class="formula__math">solve FV<sub>30</sub>(r) = FV<sub>15</sub>(r) for r</p>
+        <p class="formula__alt">Bisection over 0% to 30%, eighty halvings — the return at which the two paths finish level, to a thousandth of a point.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The 30-year paid like a 15</p>
+        <p class="formula__math">amortise L at the 30-year rate with the 15-year payment</p>
+        <p class="formula__alt">Same payment as the short loan, but on the long loan's rate, so it clears slightly later than 180 months.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Half-way balance</p>
+        <p class="formula__math">L(1 + i)<sup>k</sup> − p × ((1 + i)<sup>k</sup> − 1) ÷ i</p>
+        <p class="formula__alt">Why the first years feel like nothing is happening: at month 60 the 30-year loan is still at $374,872.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default loan</h3>
+    <p>
+      <strong>$400,000</strong>, 15 years at <strong>6.00%</strong> against 30 years at <strong>6.60%</strong>.
+      The short loan costs <strong>$3,375.43</strong> a month and $207,577 of interest over its life. The long one
+      costs <strong>$2,554.64</strong> a month and $519,669 of interest — $312,092 more, which is more than three
+      quarters of the amount borrowed.
+    </p>
+    <p>
+      The difference is <strong>$820.79</strong> a month. Invested at 7% a year for 30 years it grows to
+      <strong>$1,001,342</strong>. The 15-year borrower, who has no payment after month 180, invests the whole
+      $3,375.43 for the last 15 years and ends with <strong>$1,069,883</strong> — $68,541 more. At 8% the ordering
+      reverses: $1,223,275 against $1,168,027, a $55,248 win for the long loan. The return at which the two are
+      exactly level is <strong>7.59%</strong>.
+    </p>
+    <p>
+      That number is the whole argument. A 15-year mortgage is a guaranteed, tax-free, risk-free return equal to
+      its interest rate, achieved by not paying it. For the 30-year plus investing to beat that, the portfolio has
+      to clear 7.59% a year after tax, every year, for three decades — while the difference is actually invested in
+      the months when the car needs brakes.
+    </p>
+
+    <h3>The third option nobody quotes you</h3>
+    <p>
+      Take the 30-year loan and pay it at the 15-year amount. On the example that clears the balance in
+      <strong>193 months</strong> — 16 years and 1 month, seven months later than the real 15-year loan because the
+      rate is 0.60 points higher — for <strong>$249,182</strong> of interest. That is $270,487 less than the
+      30-year schedule and $41,605 more than the 15-year loan would have cost. You pay a small premium for the
+      right to stop paying the extra in a bad month, which is not nothing in a household with one income.
+    </p>
+
+    <h3>Why the rate gap matters more than the term</h3>
+    <p>
+      At the high-rate preset the same $400,000 borrows at 7.50% over 15 years and 8.10% over 30. The payment
+      difference is $745 a month and the interest gap is $399,228, but the break-even return rises to
+      <strong>9.24%</strong> — because the 15-year is now avoiding interest at 7.50% instead of 6.00%. Higher rates
+      make the short loan harder to beat in the market. Lower rates make the difference smaller in both directions:
+      at 5.90% and 6.50% on a $300,000 loan, the break-even is 7.48%.
+    </p>
+    <p>
+      When both loans carry the same rate, the break-even return is exactly that rate, and that is a proof rather
+      than a coincidence: paying down a loan at 6.50% and earning 6.50% on an investment are the same transaction
+      with different paperwork. Any gap between the two rates moves the answer away from the mortgage rate in the
+      direction of the cheaper loan.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Closing costs, points and lender fees, which differ between products and can swamp a half-point of rate.</li>
+      <li>Private mortgage insurance, property tax, homeowners insurance and HOA dues — identical on both loans if the down payment is the same.</li>
+      <li>The mortgage-interest deduction, which lowers the effective cost of whichever loan you pick and is unavailable to most households now that the standard deduction is high.</li>
+      <li>Tax on the investment returns, which lowers the 30-year side and raises the required break-even return.</li>
+      <li>Selling or refinancing before year 30. Moving at year seven turns the comparison into a different question, and one this page does not answer.</li>
+      <li>Whether you would actually invest the difference. The 30-year's advantage exists only if the money is invested, not spent.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq-item" open>
+      <summary>Is a 15-year mortgage cheaper than a 30-year?</summary>
+      <p>
+        On interest, yes, by a wide margin. On a $400,000 loan at 6.00% over 15 years against 6.60% over 30 years,
+        the short loan pays $207,577 of interest and the long one $519,669 — $312,092 less. The catch is the
+        payment: $3,375 a month against $2,555, so $821 more every month for 180 months. The 15-year is cheaper
+        only if you would not have put that $821 to better use.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What return does the 30-year loan need to catch up?</summary>
+      <p>
+        7.59% a year after tax on the example loan. That is what the $821 monthly difference has to earn,
+        compounded for 30 years, to leave the 30-year borrower level with the 15-year borrower who paid the loan
+        off and then invested the same $3,375 for the last 15 years. At 7% the 15-year path finishes $68,541 ahead;
+        at 8% the 30-year path finishes $55,248 ahead. When both loans carry the same rate the break-even return is
+        exactly that rate, because paying down the loan and investing are then the same trade.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What if I take the 30-year and pay it like a 15-year?</summary>
+      <p>
+        You clear it in 193 months — 16 years and 1 month — and pay $249,182 of interest, which is $270,487 less
+        than the 30-year schedule and $41,605 more than an actual 15-year loan at 6.00%. In exchange you keep the
+        right to drop back to the lower required payment in a bad month, which a 15-year loan does not allow.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does the mortgage interest deduction change the answer?</summary>
+      <p>
+        It can, and it is not modeled here. US homeowners who itemise can deduct interest on up to $750,000 of
+        acquisition debt, which lowers the effective cost of the loan and so lowers the return the difference must
+        earn. Since the standard deduction rose, many households get no benefit at all from the deduction. The
+        calculator shows the pre-tax arithmetic; apply your own marginal rate to the interest if you itemise.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is not counted in the comparison?</summary>
+      <p>
+        Closing costs and points, private mortgage insurance, property tax, homeowners insurance, HOA dues,
+        prepayment penalties, the mortgage-interest deduction, taxes on investment returns, and the risk that the
+        difference is not invested every month. Both loans are also assumed to run to term; selling or refinancing
+        at year seven changes the arithmetic completely.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is the 30-year rate higher than the 15-year rate?</summary>
+      <p>
+        Because the lender carries the interest-rate and credit risk for twice as long. In recent US markets the gap
+        has usually been a quarter to three-quarters of a point. That gap is also why the break-even return rises
+        with rates: at 7.50% and 8.10% the difference is $745 a month and it has to earn 9.24% a year to level the
+        two paths.
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap section related" id="related" aria-labelledby="related-title">
+    <h2 id="related-title">Related calculators</h2>
+    <p class="section__lede">Other tools on this site that answer the next question this one raises.</p>
+    <ul class="related-list">
+      <li class="related-item">
+        <a class="related-item__link" href="../refinance-break-even-calculator/">
+          <span class="related-item__title">Mortgage refinance break-even</span>
+          <span class="related-item__desc">If a lower rate is on the table, this is the month the closing costs are repaid.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../home-equity-loan-vs-heloc-calculator/">
+          <span class="related-item__title">Home equity loan vs. HELOC</span>
+          <span class="related-item__desc">Borrowing against the equity a 15-year loan builds faster, and what it costs.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../rent-vs-buy-calculator/">
+          <span class="related-item__title">Rent vs. buy</span>
+          <span class="related-item__desc">Whether the mortgage is the right move before you argue about its length.</span>
+        </a>
+      </li>
+    </ul>
+    <p class="related-all"><a href="../">See all 17 calculators on Naekisa Tools</a></p>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Payment and amortisation: the standard fixed-rate mortgage formulas; every figure on this page comes from them, computed in the browser.</li>
+      <li>Rate gap: 0.60 points between a 15-year and a 30-year conforming loan is mid-range for recent US markets; quotes vary by lender, day and credit profile.</li>
+      <li>Conforming limit: $832,750 for a one-unit home in most of the US for 2026 (FHFA, announced November 2025); larger loans price as jumbo.</li>
+      <li>Investment return: 7% a year is a common planning figure for a diversified portfolio, not a promise. It is roughly the long-run real return of US equities — about 7% after inflation — so using it as a nominal figure is already on the optimistic side.</li>
+      <li>Compounding: monthly, with deposits at the end of each month. Annual rebalancing, fees and taxes are not modeled.</li>
+    </ul>
+    <p class="muted">
+      Estimate / Educational purposes only, not financial, legal, or tax advice. This site is not a lender, broker
+      or advisor, and the values you enter never leave your browser.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+        </span>
+        <span class="brand__text">Mortgage Term Math</span>
+      </p>
+      <p class="muted">Fifteen years or thirty, priced on the same loan. Free, no account, no tracking of your inputs.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Mortgage Term Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Naekisa Tools
 
-> Free, independent browser calculators for everyday money decisions in the United States: EV charging and fuel cost, buying vs. leasing a car, solar and battery payback, heat pumps, commuting, backup power, short-term rentals, roofs, refinancing, rent vs. buy, debt payoff, home equity and windows.
+> Free, independent browser calculators for everyday money decisions in the United States: EV charging and fuel cost, buying vs. leasing a car, auto insurance deductibles, solar and battery payback, heat pumps, windows, backup power, short-term rentals, roofs, 15- vs 30-year mortgages, refinancing, rent vs. buy, debt payoff and home equity.
 
 Key facts
 
@@ -12,7 +12,7 @@ Key facts
 
 ## Calculators
 
-The hub groups the fifteen tools into four categories: cars and driving; home energy and resilience; homes and property; borrowing and debt.
+The hub groups the seventeen tools into four categories: cars and driving; home energy and resilience; homes and property; borrowing and debt.
 
 ### Cars & driving
 
@@ -20,6 +20,7 @@ The hub groups the fifteen tools into four categories: cars and driving; home en
 - [Car Buy vs. Lease vs. Cash Calculator — True Cost Comparison](https://naekisa.github.io/car-buy-vs-lease-calculator/): Free calculator that compares paying cash, taking an auto loan and leasing a car over the same period: total paid, loan balance, resale value, opportunity cost and net cost per month and mile.
 - [EV vs. Hybrid vs. Gas 5-Year Total Cost Calculator](https://naekisa.github.io/ev-vs-hybrid-tco-calculator/): Free calculator comparing five-year total cost of ownership for an electric car, a hybrid and a gas car: price, resale value, electricity, gasoline and upkeep per mile.
 - [Commute vs. Remote Work Cost & Time Calculator](https://naekisa.github.io/commute-cost-calculator/): Free calculator for the real cost of commuting: fuel, wear, parking and tolls per year, plus the hours lost — and what each work-from-home day saves you.
+- [Auto Insurance Deductible Break-Even Calculator](https://naekisa.github.io/deductible-break-even-calculator/): Free calculator for a higher car insurance deductible: premium saved per year, claim-free break-even in years, expected annual cost at a given claim rate, the odds of being ahead over 3, 5 or 10 years, and the cheapest deductible at each claim frequency.
 
 ### Home energy & resilience
 
@@ -37,11 +38,12 @@ The hub groups the fifteen tools into four categories: cars and driving; home en
 
 ### Borrowing & debt
 
+- [15-Year vs. 30-Year Mortgage Calculator](https://naekisa.github.io/15-vs-30-year-mortgage-calculator/): Free calculator comparing a 15-year and a 30-year fixed mortgage: monthly principal and interest, total interest, the 30-year paid at the 15-year amount, and the annual return the monthly difference needs to make the longer loan win.
 - [Mortgage Refinance Break-Even & Total Cost Calculator](https://naekisa.github.io/refinance-break-even-calculator/): Work out when a mortgage refinance pays for itself: the new payment, the closing costs, the true break-even month and what you have paid plus still owe after any number of years.
 - [Home Equity Loan vs. HELOC Calculator — What Each Costs](https://naekisa.github.io/home-equity-loan-vs-heloc-calculator/): Compare a fixed home equity loan with a variable HELOC on the same amount: the payment in each phase, the interest, the fees and the true cost of credit at any year.
 - [Debt Avalanche vs. Snowball Calculator — Interest and Payoff Date](https://naekisa.github.io/debt-avalanche-vs-snowball-calculator/): Put your real balances, APRs and minimums in one place and see how much the payoff order is worth: avalanche against snowball, with the month each debt clears.
 
 ## Site
 
-- [Naekisa Tools hub](https://naekisa.github.io/): the index of all 15 calculators, grouped into four categories and cross-linked to each other.
+- [Naekisa Tools hub](https://naekisa.github.io/): the index of all 17 calculators, grouped into four categories and cross-linked to each other.
 - [Contact page](https://naekisa.github.io/ev-charge-calculator/contact.html) and [privacy policy](https://naekisa.github.io/ev-charge-calculator/privacy.html): every calculator carries its own pair, with the same address and policy.
