@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hot Tub Operating Cost Calculator — Monthly & Yearly Cost</title>
+<meta name="description" content="Work out what a hot tub costs to run: heat lost through the cover and the open surface, the kWh to hold 102 °F, monthly and yearly electricity cost, cover savings and heat pump against resistance." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/hot-tub-operating-cost-calculator/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Hot Tub Cost Math" />
+<meta property="og:title" content="Hot tub operating cost, month by month" />
+<meta property="og:description" content="Heat loss through the cover and the open lid, the kWh to hold 102 °F, and what a cover or a heat pump is worth." />
+<meta property="og:url" content="https://naekisa.github.io/hot-tub-operating-cost-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hot tub operating cost, month by month" />
+<meta name="twitter:description" content="Heat loss through the cover and the open lid, the kWh to hold 102 °F, and what a cover or a heat pump is worth." />
+<meta property="og:image" content="https://naekisa.github.io/assets/og/hot-tub-operating-cost-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Hot tub operating cost, month by month" />
+<meta name="twitter:image" content="https://naekisa.github.io/assets/og/hot-tub-operating-cost-calculator.png" />
+<meta name="twitter:image:alt" content="Hot tub operating cost, month by month" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M18 62h64v12H18z' fill='%23fff'/%3E%3Cpath d='M24 52h52l10 10H14z' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M34 44v-8M50 44v-8M66 44v-8' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/hot-tub-operating-cost-calculator/#app",
+      "name": "Hot Tub Operating Cost Calculator",
+      "url": "https://naekisa.github.io/hot-tub-operating-cost-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Work out what a hot tub costs to run: heat lost through the cover and the open surface, the kWh to hold 102 °F, monthly and yearly electricity cost, cover savings and heat pump against resistance.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Water volume in gallons or litres, and a surface area from the tub's length and width",
+        "Indoor or outdoor air temperature, in °F or °C, with the cover-on and cover-off losses separated",
+        "Cover choice from a 4-inch foam lid to no cover, and cabinet insulation from full foam to bare",
+        "Heat-up from the tap, monthly and yearly kWh, and the monthly and daily electricity cost",
+        "What a cover is worth, and what a heat pump would save against a resistance element",
+        "Monthly cost at each cover type and at air temperatures from 30 °F to 80 °F"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/hot-tub-operating-cost-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does a hot tub cost to run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About $59 a month, or $713 a year, at the defaults on this page: 350 gallons held at 102 °F in 40 °F air, a snug foam cover, five hours a week with the lid off, 17 cents a kWh and a resistance heater. Heat is $52 of the month; the circulation pump that runs all day is the other $7. On the heat alone the temperature table runs from $60 a month at 30 °F air to $18 at 80 °F."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a cover really save that much?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and it is the single largest number on the page. The same tub with no cover costs $4,364 a year to heat against $624 with one, so the cover is worth $3,740 a year — 86% of the heat bill. An open water surface loses heat about nine times faster than a foam-covered one at the same temperature, mostly by evaporating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a heat pump worth it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It cuts the heat bill hard: $178 a year against $624 for a resistance element, a saving of $446, with the pump's $44 unchanged. The catch is that a heat pump's efficiency falls with the air temperature, and below about 40 °F most models fall back to a resistance element. It also costs more to buy, and this page has no purchase price in it, so it cannot work out a payback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to heat a tub from cold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 40 kWh and $6.83 of electricity to take 350 gallons from 55 °F tap water to 102 °F, which takes 7.3 hours on a 5.5 kW element. That is 137,000 Btu, and it is a one-off: after that the bill is about holding the temperature, not raising it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does leaving the cover off matter so much?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because open water loses heat by evaporation, and evaporation is fast. Five hours a week with the lid off is 21% of all the heat this tub loses, even though the cover is on for the other 163. Set the open hours to 21 and the bill rises from $59 to $90 a month; that is the honest cost of a long soak with the lid off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is not included in the estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chemicals and test strips, draining and refilling, the jet pumps and blower while you are actually in the tub, lighting and audio, wind and shelter, heater cycling losses, heat-pump defrost cycles, and any demand charge or time-of-use tariff. It is an estimate of the electricity, not a quote from a manufacturer."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://naekisa.github.io/#organization",
+      "name": "Naekisa Tools",
+      "url": "https://naekisa.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://naekisa.github.io/assets/og/home.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naekisa.github.io/hot-tub-operating-cost-calculator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naekisa.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hot Tub Operating Cost Calculator",
+          "item": "https://naekisa.github.io/hot-tub-operating-cost-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Hot Tub Cost Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M6 16l2-6h8l2 6"/><path d="M9 10V7M15 10V7"/></svg>
+      </span>
+      <span class="brand__text">Hot Tub Cost Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#by-temperature">By temperature</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>Most of a hot tub's bill is heat leaving through the lid</h1>
+      <p class="hero__lede">
+        A tub holds 350 gallons at 102 °F against air that is often 40 °F. The heat that escapes has to be paid for
+        again and again, and where it escapes — through the cover, through an open lid, through a bare cabinet —
+        decides whether the bill is $20 a month or $200. Enter the tub and the weather, and see the split.
+      </p>
+      <ul class="hero__facts">
+        <li>Heat loss, not guesswork</li>
+        <li>Cover worth in dollars</li>
+        <li>Heat pump vs element</li>
+        <li>Cost per month and per day</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your tub</h2>
+          <div class="segmented" role="group" aria-label="Unit system">
+            <button type="button" class="seg is-active" data-units="us" aria-pressed="true">US</button>
+            <button type="button" class="seg" data-units="metric" aria-pressed="false">Metric</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="preset">Start from an example</label>
+          <div class="input-wrap">
+            <select id="preset" name="preset">
+              <option value="mid" selected>350 gallons, 7 × 7 ft</option>
+              <option value="large">500 gallons, 7 × 8 ft</option>
+              <option value="small">250 gallons, 6 × 6 ft</option>
+            </select>
+          </div>
+          <p class="hint">Loading an example replaces the volume and the two dimensions only.</p>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>The water</legend>
+          <div class="field">
+            <label for="volume">Water volume</label>
+            <div class="input-wrap">
+              <input id="volume" name="volume" type="number" inputmode="numeric" min="50" max="2000" step="10" value="350" />
+              <span class="unit" id="volumeUnit">gal</span>
+            </div>
+            <p class="hint" id="volumeHint">The manufacturer's figure is usually on the spec sheet, or inside the equipment door.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="length">Water surface length</label>
+              <div class="input-wrap">
+                <input id="length" name="length" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="7" />
+                <span class="unit" id="lengthUnit">ft</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="width">Surface width</label>
+              <div class="input-wrap">
+                <input id="width" name="width" type="number" inputmode="decimal" min="1" max="30" step="0.5" value="7" />
+                <span class="unit" id="widthUnit">ft</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="areaHint">49 sq ft of water surface — the area that loses the heat.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="setpoint">Water temperature</label>
+              <div class="input-wrap">
+                <input id="setpoint" name="setpoint" type="number" inputmode="numeric" min="60" max="110" step="1" value="102" />
+                <span class="unit" id="setpointUnit">°F</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ambient">Air temperature</label>
+              <div class="input-wrap">
+                <input id="ambient" name="ambient" type="number" inputmode="numeric" min="-20" max="100" step="1" value="40" />
+                <span class="unit" id="ambientUnit">°F</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="ambientHint">The average air temperature while the tub is running. 40 °F is a cold winter month; 70 °F is an indoor room.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Cover and insulation</legend>
+          <div class="field">
+            <label for="cover">What covers the water</label>
+            <div class="input-wrap">
+              <select id="cover" name="cover">
+                <option value="foam" selected>Foam cover, 4 in, snug — best case</option>
+                <option value="vinyl">Vinyl cover, thin or ill-fitting</option>
+                <option value="none">No cover</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="shell">Cabinet and shell</label>
+            <div class="input-wrap">
+              <select id="shell" name="shell">
+                <option value="full" selected>Full foam insulation</option>
+                <option value="partial">Partial or older insulation</option>
+                <option value="none">Bare cabinet, no insulation</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="openHours">Hours a week with the cover off</label>
+            <div class="input-wrap">
+              <input id="openHours" name="openHours" type="number" inputmode="numeric" min="0" max="168" step="1" value="5" />
+              <span class="unit">h / week</span>
+            </div>
+            <p class="hint">Every soak with the lid off, plus the time it stands open afterwards. Five hours a week is two or three soaks.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Heater and electricity</legend>
+          <div class="field">
+            <label for="heater">How the water is heated</label>
+            <div class="input-wrap">
+              <select id="heater" name="heater">
+                <option value="resistance" selected>Resistance element — COP 1</option>
+                <option value="heatpump">Heat pump — COP above 1</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row" id="fieldCop" hidden>
+            <div class="field">
+              <label for="hpCop">Heat pump COP</label>
+              <div class="input-wrap">
+                <input id="hpCop" name="hpCop" type="number" inputmode="decimal" min="1" max="6" step="0.1" value="3.5" />
+                <span class="unit">COP</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="heaterKw">Heater power</label>
+              <div class="input-wrap">
+                <input id="heaterKw" name="heaterKw" type="number" inputmode="decimal" min="0.5" max="30" step="0.5" value="5.5" />
+                <span class="unit">kW</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">A heat pump moves three or four units of heat per unit of electricity, but it moves less as the air gets colder.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="price">Electricity price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="price" name="price" type="number" inputmode="decimal" min="0" step="0.01" value="0.17" />
+                <span class="unit">/ kWh</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pumpWatts">Circulation pump</label>
+              <div class="input-wrap">
+                <input id="pumpWatts" name="pumpWatts" type="number" inputmode="numeric" min="0" max="1500" step="10" value="60" />
+                <span class="unit">W, 24 h</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">The all-in rate from your bill, delivery charges included. Set the pump to 0 if the tub has none.</p>
+
+          <div class="field">
+            <label for="fillTemp">Cold fill water</label>
+            <div class="input-wrap">
+              <input id="fillTemp" name="fillTemp" type="number" inputmode="numeric" min="33" max="90" step="1" value="55" />
+              <span class="unit" id="fillUnit">°F</span>
+            </div>
+            <p class="hint">Used only for the one-off heat-up cost when the tub is filled.</p>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <div class="input-wrap">
+            <select id="currency" aria-label="Currency">
+              <option value="USD" selected>USD — US dollar ($)</option>
+              <option value="EUR">EUR — euro (€)</option>
+              <option value="GBP">GBP — pound (£)</option>
+              <option value="CAD">CAD — Canadian dollar ($)</option>
+              <option value="AUD">AUD — Australian dollar ($)</option>
+              <option value="NZD">NZD — New Zealand dollar ($)</option>
+              <option value="INR">INR — Indian rupee (₹)</option>
+              <option value="KRW">KRW — won (₩)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">At these settings the tub costs</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the volume, the temperature and the tariff.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">A month</span>
+            <span class="kpi__value" id="statMonthly">—</span>
+            <span class="kpi__sub" id="statMonthlySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">A year</span>
+            <span class="kpi__value" id="statYearly">—</span>
+            <span class="kpi__sub" id="statYearlySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Electricity a month</span>
+            <span class="kpi__value" id="statKwh">—</span>
+            <span class="kpi__sub" id="statKwhSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">A day</span>
+            <span class="kpi__value" id="statDaily">—</span>
+            <span class="kpi__sub" id="statDailySub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">The cover is worth</span>
+            <span class="kpi__value" id="statCover">—</span>
+            <span class="kpi__sub" id="statCoverSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Heat-up from cold</span>
+            <span class="kpi__value" id="statHeatUp">—</span>
+            <span class="kpi__sub" id="statHeatUpSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Heat only, in the same tub, month by month</p>
+        <div class="opts-wrap" role="region" aria-label="Monthly cost by cover type" tabindex="0">
+        <table class="opts" id="coverTable">
+          <thead>
+            <tr>
+              <th scope="col">Cover</th>
+              <th scope="col">kWh</th>
+              <th scope="col">Month</th>
+              <th scope="col">Year</th>
+            </tr>
+          </thead>
+          <tbody id="coverBody">
+            <tr><th scope="row">Foam</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Heat, a month</dt><dd id="detailHeat">—</dd></div>
+          <div><dt>Circulation pump</dt><dd id="detailPump">—</dd></div>
+          <div><dt>Open-surface share</dt><dd id="detailOpen">—</dd></div>
+          <div><dt>Heat pump instead</dt><dd id="detailHp">—</dd></div>
+          <div><dt>Heat-up in hours</dt><dd id="detailHours">—</dd></div>
+        </dl>
+
+        <p class="payback" id="noteBox" hidden></p>
+        <p class="disclaimer">
+          Estimate only / Educational purposes only, not financial, legal or tax advice. Heat loss, the pump and
+          the heater are modelled from the assumptions listed below — see <a href="#how-it-works">how the math
+          works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="by-year" aria-labelledby="chart-title">
+    <h2 id="chart-title">What the air temperature does to the bill</h2>
+    <p class="section__lede">
+      The gap between the water and the air is what drives the whole bill. Every plot below is the same tub, the
+      same cover and the same tariff — only the outdoor temperature changes.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--current" aria-hidden="true"></span>Your heater</li>
+        <li class="legend__item" id="legendResistance"><span class="legend__key legend__key--resistance" aria-hidden="true"></span>Resistance element</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="by-temperature" aria-labelledby="temp-title">
+    <h2 id="temp-title">The same tub at six outdoor temperatures</h2>
+    <p class="section__lede">
+      Heat only: the circulation pump costs the same at every temperature, so it is left out of this table.
+    </p>
+    <div class="panel">
+      <div class="opts-wrap" role="region" aria-label="Monthly cost by outdoor temperature" tabindex="0">
+        <table class="opts" id="tempTable">
+          <thead>
+            <tr><th scope="col">Outdoor air</th><th scope="col">Gap</th><th scope="col">kWh</th><th scope="col">Month</th></tr>
+          </thead>
+          <tbody id="tempBody">
+            <tr><th scope="row">40 °F</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">
+        A tub kept indoors sees room air all year; one outdoors sees the season. Wind, rain and a lid left off in
+        a gale all make it worse than this.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the estimate is built</h2>
+    <p>
+      A hot tub does not lose heat in one way. Heat leaves through the cover all the time, through the open water
+      every hour the lid is off, and through the cabinet and plumbing around both. Each of those is a
+      coefficient times an area times a temperature difference, and each one can be named.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Heat lost through the cover</p>
+        <p class="formula__math">0.35 × area × (water − air) × covered hours</p>
+        <p class="formula__alt">49 sq ft, a 62 °F gap, 163 hours a week: 173,000 Btu a week.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Heat lost through the open lid</p>
+        <p class="formula__math">3.0 × area × (water − air) × open hours</p>
+        <p class="formula__alt">The same 49 sq ft for 5 hours: 45,600 Btu, a fifth of the week's loss.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Cabinet and plumbing</p>
+        <p class="formula__math">total × 1.10</p>
+        <p class="formula__alt">Full foam adds 10%; a bare cabinet adds 40% instead.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Electricity to put it back</p>
+        <p class="formula__math">Btu ÷ 3,412 ÷ COP</p>
+        <p class="formula__alt">240,800 Btu a week is 71 kWh of heat, and 71 kWh of electricity on a resistance element.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">The circulation pump</p>
+        <p class="formula__math">watts ÷ 1000 × 24 × 30.4</p>
+        <p class="formula__alt">60 W running all month is 44 kWh, whatever the weather does.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Heating from the tap</p>
+        <p class="formula__math">gallons × 8.33 × rise ÷ 3,412 ÷ COP</p>
+        <p class="formula__alt">350 gallons raised 47 °F is 40 kWh, once, on fill day.</p>
+      </div>
+    </div>
+
+    <h3>The tub on the defaults</h3>
+    <p>
+      A 350-gallon tub with 49 sq ft of water surface, held at 102 °F while the air sits at 40 °F. Under a 4-inch
+      foam cover it loses about <strong>241,000 Btu a week</strong> through the water surface and the cabinet,
+      which is 71 kWh of heat, and a resistance element needs 71 kWh of electricity to replace it.
+      <strong>306 kWh a month</strong> of heat, or $52, plus the circulation pump's 44 kWh and $7: the tub costs
+      about <strong>$59 a month</strong> and <strong>$713 a year</strong>, or $1.95 a day.
+    </p>
+    <p>
+      Take the cover off and the same tub needs <strong>2,139 kWh a month</strong> and costs
+      <strong>$4,364 a year</strong> to heat. The cover is therefore worth <strong>$3,740 a year</strong>, or 86% of
+      the heat bill — the single most valuable thing about a hot tub that people routinely leave lying on the
+      deck. A thin, warped vinyl cover is halfway back to no cover at all: $105 a month of heat instead of $52.
+    </p>
+    <p>
+      A heat pump changes the other number. At a COP of 3.5 it delivers the same heat for 1,048 kWh a year instead
+      of 3,670, so the heat bill falls from <strong>$624</strong> to <strong>$178</strong> and the tub's total from
+      $713 to about $268. The COP is not a constant: it falls as the air cools, and below about 40 °F many units switch
+      to a resistance element, which is why the default sits at a mild-winter figure rather than a laboratory one.
+    </p>
+    <p>
+      Filling the tub is a separate, one-off bill. Raising 350 gallons from 55 °F to 102 °F is 137,000 Btu, about
+      <strong>40 kWh</strong> and <strong>$6.83</strong>, and it takes <strong>7.3 hours</strong> on a 5.5 kW
+      element — two hours on a heat pump at the same power draw, which is one of the few places the two heaters feel
+      different.
+    </p>
+
+    <h3>What the estimate assumes</h3>
+    <ul class="plain-list">
+      <li><strong>Surface loss coefficients:</strong> 0.35 Btu/h·ft²·°F for a snug 4-inch foam cover, 0.8 for a thin or ill-fitting vinyl one, 3.0 for open water where evaporation does most of the work.</li>
+      <li><strong>Insulation:</strong> 10% added to the surface loss for full foam, 22% for partial, 40% for a bare cabinet.</li>
+      <li><strong>Use:</strong> five hours a week with the lid off, spread over two or three soaks, and no allowance for the jet pumps while you are in the tub.</li>
+      <li><strong>Heater:</strong> a resistance element at COP 1, or a heat pump at the COP you enter; the pump's 60 W runs 24 hours a day.</li>
+      <li><strong>Weather:</strong> one average air temperature for the whole period. Real winters are colder than their average, and a windy site loses more than a sheltered one.</li>
+    </ul>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Chemicals, test strips, filters and the water you drain and replace — often $20 to $40 a month on their own.</li>
+      <li>Jet pumps and the blower while soaking, and any ozonator or UV unit.</li>
+      <li>Heater cycling losses, heat-pump defrost cycles, and the standby draw of the control pack.</li>
+      <li>Time-of-use tariffs, demand charges and solar self-consumption, which can move the price per kWh by a factor of three.</li>
+      <li>Any recommendation about which tub, cover or heater to buy. This page prices the tub you described.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item" open>
+      <summary>How much does a hot tub cost to run?</summary>
+      <p>About $59 a month, or $713 a year, at the defaults on this page: 350 gallons held at 102 °F in 40 °F air, a snug foam cover, five hours a week with the lid off, 17 cents a kWh and a resistance heater. Heat is $52 of the month; the circulation pump that runs all day is the other $7. On the heat alone the temperature table runs from $60 a month at 30 °F air to $18 at 80 °F.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does a cover really save that much?</summary>
+      <p>Yes, and it is the single largest number on the page. The same tub with no cover costs $4,364 a year to heat against $624 with one, so the cover is worth $3,740 a year — 86% of the heat bill. An open water surface loses heat about nine times faster than a foam-covered one at the same temperature, mostly by evaporating.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is a heat pump worth it?</summary>
+      <p>It cuts the heat bill hard: $178 a year against $624 for a resistance element, a saving of $446, with the pump's $44 unchanged. The catch is that a heat pump's efficiency falls with the air temperature, and below about 40 °F most models fall back to a resistance element. It also costs more to buy, and this page has no purchase price in it, so it cannot work out a payback.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How much does it cost to heat a tub from cold?</summary>
+      <p>About 40 kWh and $6.83 of electricity to take 350 gallons from 55 °F tap water to 102 °F, which takes 7.3 hours on a 5.5 kW element. That is 137,000 Btu, and it is a one-off: after that the bill is about holding the temperature, not raising it.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why does leaving the cover off matter so much?</summary>
+      <p>Because open water loses heat by evaporation, and evaporation is fast. Five hours a week with the lid off is 21% of all the heat this tub loses, even though the cover is on for the other 163. Set the open hours to 21 and the bill rises from $59 to $90 a month; that is the honest cost of a long soak with the lid off.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is not included in the estimate?</summary>
+      <p>Chemicals and test strips, draining and refilling, the jet pumps and blower while you are actually in the tub, lighting and audio, wind and shelter, heater cycling losses, heat-pump defrost cycles, and any demand charge or time-of-use tariff. It is an estimate of the electricity, not a quote from a manufacturer.</p>
+    </details>
+  </section>
+
+  <section class="wrap section related" id="related" aria-labelledby="related-title">
+    <h2 id="related-title">Related calculators</h2>
+    <p class="section__lede">Other tools on this site that answer the next question this one raises.</p>
+    <ul class="related-list">
+      <li class="related-item">
+        <a class="related-item__link" href="../heat-pump-vs-gas-furnace-calculator/">
+          <span class="related-item__title">Heat pump vs. gas furnace</span>
+          <span class="related-item__desc">The same COP question at the scale of a whole house.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../tankless-vs-tank-water-heater-calculator/">
+          <span class="related-item__title">Tankless vs. tank water heater</span>
+          <span class="related-item__desc">What it costs to keep a body of hot water ready for the next user.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../concrete-vs-asphalt-driveway-cost/">
+          <span class="related-item__title">Concrete vs. asphalt driveway</span>
+          <span class="related-item__desc">The other outdoor addition with a long bill attached: thirty years of upkeep.</span>
+        </a>
+      </li>
+    </ul>
+    <p class="related-all"><a href="../">See all 19 calculators on Naekisa Tools</a></p>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Water: 8.33 lb a gallon, 1 Btu per pound per °F, 3,412 Btu a kWh — the standard US customary figures.</li>
+      <li>Cover: a 4-inch closed-cell foam lid is rated around R-12 to R-14, which corresponds to a U-factor near 0.07; the 0.35 used here is the whole surface including the seams, the edges and the hinge.</li>
+      <li>Open water: about 3 Btu/h·ft²·°F in still air at a 60 °F gap, with evaporation responsible for most of it. Wind and dry air make it worse.</li>
+      <li>Typical use: a 350-gallon tub with a good cover runs 4 to 10 kWh a day in cool weather, which is the range these coefficients reproduce.</li>
+      <li>Heat pumps: COP 3 to 5 at mild air temperatures, falling towards 2 as the air approaches freezing.</li>
+      <li>Everything is in today's money at one electricity price: no escalation, no seasonal tariff, no solar.</li>
+    </ul>
+    <p class="muted">
+      Estimate only / Educational purposes only, not financial, legal or tax advice. The values you enter never
+      leave your browser, and nothing here is a quote from a manufacturer.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M6 16l2-6h8l2 6"/><path d="M9 10V7M15 10V7"/></svg>
+        </span>
+        <span class="brand__text">Hot Tub Cost Math</span>
+      </p>
+      <p class="muted">What a hot tub costs to heat, month by month.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Hot Tub Cost Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

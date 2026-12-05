@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concrete vs. Asphalt Driveway Cost Calculator — 30-Year Total</title>
+<meta name="description" content="Compare a concrete and an asphalt driveway over 30 years: installed price, sealcoating, joint filling, rebuilds, total cost and the yearly equivalent for your area and climate." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/concrete-vs-asphalt-driveway-cost/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Driveway Cost Math" />
+<meta property="og:title" content="Concrete vs. asphalt driveway, thirty years of cost" />
+<meta property="og:description" content="Installed price, resealing, joint filling and rebuilds for both materials, with the total and the yearly equivalent." />
+<meta property="og:url" content="https://naekisa.github.io/concrete-vs-asphalt-driveway-cost/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Concrete vs. asphalt driveway, thirty years of cost" />
+<meta name="twitter:description" content="Installed price, resealing, joint filling and rebuilds for both materials, with the total and the yearly equivalent." />
+<meta property="og:image" content="https://naekisa.github.io/assets/og/concrete-vs-asphalt-driveway-cost.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Concrete vs. asphalt driveway, thirty years of cost" />
+<meta name="twitter:image" content="https://naekisa.github.io/assets/og/concrete-vs-asphalt-driveway-cost.png" />
+<meta name="twitter:image:alt" content="Concrete vs. asphalt driveway, thirty years of cost" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M18 62h64v12H18z' fill='%23fff'/%3E%3Cpath d='M24 52h52l10 10H14z' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M34 44v-8M50 44v-8M66 44v-8' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://naekisa.github.io/concrete-vs-asphalt-driveway-cost/#app",
+      "name": "Concrete vs. Asphalt Driveway Cost Calculator",
+      "url": "https://naekisa.github.io/concrete-vs-asphalt-driveway-cost/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in the browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compare a concrete and an asphalt driveway over 30 years: installed price, sealcoating, joint filling, rebuilds, total cost and the yearly equivalent for your area and climate.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Length and width in feet or metres, with 4- and 6-inch concrete and 2- and 3-inch asphalt",
+        "Concrete priced by the square foot installed, or by the cubic yard from the plant plus labour",
+        "Concrete life of 30, 35 or 40 years and asphalt life of 15, 18 or 20",
+        "Sealcoat and joint-filling cycles that shorten in a freeze-thaw climate",
+        "Thirty-year total, yearly equivalent and the two-material difference",
+        "Cumulative cost by year, with every rebuild and reseal marked"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://naekisa.github.io/concrete-vs-asphalt-driveway-cost/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is concrete or asphalt cheaper for a driveway?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the example here — 576 sq ft, 4 inches of concrete and 2 inches of asphalt at typical US prices — asphalt is $691 cheaper over thirty years: $5,357 against $6,048. Asphalt starts at less than half the price but needs resealing every three years and a fresh layer around year 18. Move the same driveway to a freeze-thaw climate and the gap shrinks to $317, because both sealants are applied more often."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a concrete driveway last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Thirty to forty years is normal for a 4-inch slab on a good base, which is why the default is 35. Asphalt is rated at 15 to 20 years before it is overlaid or replaced. Set concrete to 30 and the 30-year window has to pay for a rebuild at the end; the concrete total jumps to $10,454 and asphalt wins by a wide margin. The comparison is far more sensitive to the rated life than to the price per square foot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should a driveway be sealed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Asphalt sealcoat every two to three years, and every two in a climate with hard freezes. Concrete is not sealed the same way: the joints and any cracks are filled every four to six years, more often where water freezes in them. Skipping the schedule is the single fastest way to turn a cheap driveway into an expensive one, and this calculator cannot show a crack that was never filled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there an asphalt rebuild in year 18 but none for concrete?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because that is what the rated lives say. An 18-year asphalt driveway inside a 30-year window is replaced once, at 70% of the new price for an overlay; concrete rated at 35 years is not replaced at all. A rebuild that falls on the last year of the window is counted, so a 30-year concrete slab in a 30-year window does pay for one at the end."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the price per cubic yard give a different answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and it is a check on the quote. Priced as 7.1 cubic yards of ready-mix at $185 plus $5.50 a square foot of labour and finishing, the same concrete pad costs $4,484 instead of $5,184 — and concrete comes out $9 cheaper over thirty years. The two ways of pricing concrete differ by $700 here, which is a good reason to ask a contractor which one the quote is using."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is not included in the estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Permits and inspections, removing or hauling away an old driveway, base repair and drainage, grading and slope, a minimum job charge on small pads, snow-plough and salt damage, tree roots, price inflation over the thirty years, interest on the money, and any effect on the value of the house. Nothing here is a quote or financial advice."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://naekisa.github.io/#organization",
+      "name": "Naekisa Tools",
+      "url": "https://naekisa.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://naekisa.github.io/assets/og/home.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://naekisa.github.io/concrete-vs-asphalt-driveway-cost/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://naekisa.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Concrete vs. Asphalt Driveway Cost Calculator",
+          "item": "https://naekisa.github.io/concrete-vs-asphalt-driveway-cost/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Driveway Cost Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M6 16l2-6h8l2 6"/><path d="M9 10V7M15 10V7"/></svg>
+      </span>
+      <span class="brand__text">Driveway Cost Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#by-year">By year</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Free · No sign-up · Nothing leaves your browser</p>
+      <h1>A concrete driveway costs more on the day. Thirty years decide the rest.</h1>
+      <p class="hero__lede">
+        Asphalt usually arrives at half the price of concrete and leaves on the back of a sealcoat truck every
+        three years. Concrete arrives dear and then asks for almost nothing. Enter the size, the thickness and
+        the prices you were quoted, and see which one is cheaper by the time the driveway is old.
+      </p>
+      <ul class="hero__facts">
+        <li>Thirty-year total</li>
+        <li>Rebuilds scheduled</li>
+        <li>Climate-aware upkeep</li>
+        <li>Cost per square foot</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-grid">
+      <!-- ======================= INPUTS ======================= -->
+      <form class="panel panel--inputs" id="calcForm" novalidate>
+        <div class="panel__head">
+          <h2 id="calc-title">Your driveway</h2>
+          <div class="segmented" role="group" aria-label="Unit system">
+            <button type="button" class="seg is-active" data-units="us" aria-pressed="true">US</button>
+            <button type="button" class="seg" data-units="metric" aria-pressed="false">Metric</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="preset">Start from an example</label>
+          <div class="input-wrap">
+            <select id="preset" name="preset">
+              <option value="twocar" selected>Two-car driveway, 24 × 24 ft</option>
+              <option value="long">Long single lane, 12 × 60 ft</option>
+              <option value="short">Short city pad, 20 × 18 ft</option>
+            </select>
+          </div>
+          <p class="hint">Loading an example replaces the length and width only. Everything stays editable.</p>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Size and depth</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="length">Length</label>
+              <div class="input-wrap">
+                <input id="length" name="length" type="number" inputmode="decimal" min="1" max="400" step="1" value="24" />
+                <span class="unit" id="lengthUnit">ft</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="width">Width</label>
+              <div class="input-wrap">
+                <input id="width" name="width" type="number" inputmode="decimal" min="1" max="400" step="1" value="24" />
+                <span class="unit" id="widthUnit">ft</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="areaHint">576 sq ft — a two-car driveway with room to open the doors.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="concThick">Concrete thickness</label>
+              <div class="input-wrap">
+                <select id="concThick" name="concThick">
+                  <option value="4" selected>4 in — cars and light trucks</option>
+                  <option value="5">5 in — occasional heavy vehicle</option>
+                  <option value="6">6 in — RVs and trailers</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="asphThick">Asphalt thickness</label>
+              <div class="input-wrap">
+                <select id="asphThick" name="asphThick">
+                  <option value="2" selected>2 in — residential standard</option>
+                  <option value="3">3 in — heavier use or weak base</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>What each one costs</legend>
+
+          <div class="field">
+            <label for="concBasis">How concrete is priced</label>
+            <div class="input-wrap">
+              <select id="concBasis" name="concBasis">
+                <option value="sqft" selected>Installed price per square foot</option>
+                <option value="cubic">Ready-mix per cubic yard, plus labour</option>
+              </select>
+            </div>
+            <p class="hint">Most residential quotes are all-in per square foot. A plant quote is by the yard and leaves labour separate.</p>
+          </div>
+
+          <div class="field" id="fieldConcSqft">
+            <label for="concRate">Concrete, installed</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="concRate" name="concRate" type="number" inputmode="decimal" min="0" step="0.25" value="9" />
+              <span class="unit">/ sq ft</span>
+            </div>
+            <p class="hint">A 4-inch slab with base, forms, rebar and finishing runs $7 to $12 a sq ft in most US markets.</p>
+          </div>
+
+          <div class="field-row" id="fieldConcCubic" hidden>
+            <div class="field">
+              <label for="concYd">Ready-mix concrete</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="concYd" name="concYd" type="number" inputmode="decimal" min="0" step="5" value="185" />
+                <span class="unit">/ cu yd</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="concLabor">Labour and finishing</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="concLabor" name="concLabor" type="number" inputmode="decimal" min="0" step="0.25" value="5.5" />
+                <span class="unit">/ sq ft</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="cubicHint" hidden>This route leaves out base preparation and rebar unless you add them to the labour rate.</p>
+
+          <div class="field">
+            <label for="asphRate">Asphalt, installed</label>
+            <div class="input-wrap">
+              <span class="prefix currency">$</span>
+              <input id="asphRate" name="asphRate" type="number" inputmode="decimal" min="0" step="0.25" value="4" />
+              <span class="unit">/ sq ft</span>
+            </div>
+            <p class="hint">At the thickness chosen above. Two inches of new asphalt on a prepared base is $3 to $7 a sq ft.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>How long it lasts</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="concLife">Concrete life</label>
+              <div class="input-wrap">
+                <select id="concLife" name="concLife">
+                  <option value="30">30 years</option>
+                  <option value="35" selected>35 years</option>
+                  <option value="40">40 years</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="asphLife">Asphalt life</label>
+              <div class="input-wrap">
+                <select id="asphLife" name="asphLife">
+                  <option value="15">15 years</option>
+                  <option value="18" selected>18 years</option>
+                  <option value="20">20 years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="concReplace">Concrete rebuild</label>
+              <div class="input-wrap">
+                <input id="concReplace" name="concReplace" type="number" inputmode="numeric" min="0" max="150" step="5" value="85" />
+                <span class="unit">% of new</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="asphReplace">Asphalt overlay</label>
+              <div class="input-wrap">
+                <input id="asphReplace" name="asphReplace" type="number" inputmode="numeric" min="0" max="150" step="5" value="70" />
+                <span class="unit">% of new</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">An overlay reuses the base and costs less than new asphalt. A concrete rebuild often reuses the base too.</p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Upkeep in your climate</legend>
+          <div class="field">
+            <label for="climate">Winters</label>
+            <div class="input-wrap">
+              <select id="climate" name="climate">
+                <option value="south" selected>Mild — few hard freezes</option>
+                <option value="north">Freeze-thaw — salt and ice</option>
+              </select>
+            </div>
+            <p class="hint">Choosing a climate resets the two upkeep cycles below. Both stay editable.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sealEvery">Sealcoat every</label>
+              <div class="input-wrap">
+                <input id="sealEvery" name="sealEvery" type="number" inputmode="numeric" min="1" max="15" step="1" value="3" />
+                <span class="unit">years</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sealRate">Sealcoat price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="sealRate" name="sealRate" type="number" inputmode="decimal" min="0" step="0.05" value="0.25" />
+                <span class="unit">/ sq ft</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="jointEvery">Fill joints every</label>
+              <div class="input-wrap">
+                <input id="jointEvery" name="jointEvery" type="number" inputmode="numeric" min="1" max="20" step="1" value="6" />
+                <span class="unit">years</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="jointRate">Joint filling price</label>
+              <div class="input-wrap">
+                <span class="prefix currency">$</span>
+                <input id="jointRate" name="jointRate" type="number" inputmode="decimal" min="0" step="0.05" value="0.3" />
+                <span class="unit">/ sq ft</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">Crack filling is priced per square foot of driveway so the two can be compared directly.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <div class="input-wrap">
+            <select id="currency" aria-label="Currency">
+              <option value="USD" selected>USD — US dollar ($)</option>
+              <option value="EUR">EUR — euro (€)</option>
+              <option value="GBP">GBP — pound (£)</option>
+              <option value="CAD">CAD — Canadian dollar ($)</option>
+              <option value="AUD">AUD — Australian dollar ($)</option>
+              <option value="NZD">NZD — New Zealand dollar ($)</option>
+              <option value="INR">INR — Indian rupee (₹)</option>
+              <option value="KRW">KRW — won (₩)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="resetBtn">Reset to defaults</button>
+          <button type="button" class="btn btn--ghost" id="copyBtn">Copy summary</button>
+        </div>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ======================= RESULTS ======================= -->
+      <div class="panel panel--results" id="results">
+        <div class="verdict" id="verdict">
+          <p class="verdict__label" id="verdictLabel">Over thirty years</p>
+          <p class="verdict__value" id="verdictValue">—</p>
+          <p class="verdict__sub" id="verdictSub">Enter the size and the two prices.</p>
+        </div>
+
+        <div id="warningBox" class="warning" hidden></div>
+
+        <div class="kpis" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi__label">Driveway area</span>
+            <span class="kpi__value" id="statArea">—</span>
+            <span class="kpi__sub" id="statAreaSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Concrete, installed</span>
+            <span class="kpi__value" id="statConcInstall">—</span>
+            <span class="kpi__sub" id="statConcInstallSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Asphalt, installed</span>
+            <span class="kpi__value" id="statAsphInstall">—</span>
+            <span class="kpi__sub" id="statAsphInstallSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Concrete, 30 years</span>
+            <span class="kpi__value" id="statConcTotal">—</span>
+            <span class="kpi__sub" id="statConcTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">Asphalt, 30 years</span>
+            <span class="kpi__value" id="statAsphTotal">—</span>
+            <span class="kpi__sub" id="statAsphTotalSub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi__label">The difference</span>
+            <span class="kpi__value" id="statDiff">—</span>
+            <span class="kpi__sub" id="statDiffSub">—</span>
+          </div>
+        </div>
+
+        <p class="opts-cap">Cumulative spend, both materials on the same driveway</p>
+        <div class="opts-wrap" role="region" aria-label="Cost by year" tabindex="0">
+        <table class="opts" id="yearTable">
+          <thead>
+            <tr>
+              <th scope="col">By year</th>
+              <th scope="col">Concrete</th>
+              <th scope="col">Asphalt</th>
+              <th scope="col">Ahead</th>
+            </tr>
+          </thead>
+          <tbody id="yearBody">
+            <tr><th scope="row">10</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Concrete upkeep</dt><dd id="detailUpkeepConc">—</dd></div>
+          <div><dt>Asphalt upkeep</dt><dd id="detailUpkeepAsph">—</dd></div>
+          <div><dt>Concrete rebuilds</dt><dd id="detailRebuildConc">—</dd></div>
+          <div><dt>Asphalt rebuilds</dt><dd id="detailRebuildAsph">—</dd></div>
+          <div><dt>Cost per sq ft</dt><dd id="detailPerSqft">—</dd></div>
+        </dl>
+
+        <p class="payback" id="noteBox" hidden></p>
+        <p class="disclaimer">
+          Estimate only / Educational purposes only, not financial, legal or tax advice. Prices exclude permits,
+          drainage, base repair and the removal of an old driveway — see <a href="#how-it-works">how the math works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wrap ad-slot" aria-label="Advertisement">
+    <!-- Google AdSense: replace this block with your ad unit code after approval. -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="wrap section" id="by-year" aria-labelledby="chart-title">
+    <h2 id="chart-title">When the cheap one stops being cheap</h2>
+    <p class="section__lede">
+      The lines start far apart and close slowly. Every step in a line is a reseal, a joint fill or a rebuild —
+      and the flat stretches are the years nothing is due.
+    </p>
+    <div class="panel chart-panel">
+      <ul class="legend">
+        <li class="legend__item"><span class="legend__key legend__key--concrete" aria-hidden="true"></span>Concrete</li>
+        <li class="legend__item"><span class="legend__key legend__key--asphalt" aria-hidden="true"></span>Asphalt</li>
+      </ul>
+      <div id="costChart" class="chart-host"></div>
+      <p class="chart-note" id="chartNote">—</p>
+    </div>
+  </section>
+
+  <section class="wrap section prose" id="how-it-works">
+    <h2>How the comparison is calculated</h2>
+    <p>
+      Two driveways are only comparable if both are priced over the same years, with every reseal, every joint
+      fill and every rebuild in place. That is the whole method: put both materials on one calendar and add up
+      what each one spends.
+    </p>
+
+    <h3>The arithmetic</h3>
+    <div class="formula-table">
+      <div class="formula">
+        <p class="formula__name">Area</p>
+        <p class="formula__math">length × width</p>
+        <p class="formula__alt">24 ft × 24 ft = 576 sq ft. Everything else is priced on this number.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Concrete volume</p>
+        <p class="formula__math">area × thickness ÷ 12 ÷ 27</p>
+        <p class="formula__alt">576 × 4 ÷ 12 = 192 cu ft = 7.1 cubic yards of ready-mix.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Concrete from the plant</p>
+        <p class="formula__math">cubic yards × price + area × labour</p>
+        <p class="formula__alt">7.1 × $185 + 576 × $5.50 = $4,484, against $5,184 all-in at $9 a sq ft.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Upkeep</p>
+        <p class="formula__math">area × rate × times inside the window</p>
+        <p class="formula__alt">Asphalt at $0.25 a sq ft, ten sealcoats in thirty years: $1,440.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Rebuild</p>
+        <p class="formula__math">installation × share of new</p>
+        <p class="formula__alt">Asphalt overlaid once at 70%: $2,304 × 0.70 = $1,613 in year 18.</p>
+      </div>
+      <div class="formula">
+        <p class="formula__name">Thirty-year total</p>
+        <p class="formula__math">install + upkeep + rebuilds</p>
+        <p class="formula__alt">Divided by 30 it gives the yearly figure: $202 for concrete, $179 for asphalt.</p>
+      </div>
+    </div>
+
+    <h3>A worked example, with the default numbers</h3>
+    <p>
+      A 576 sq ft two-car driveway, 4 inches of concrete at <strong>$9 a sq ft</strong> and 2 inches of asphalt at
+      <strong>$4 a sq ft</strong>. Concrete arrives at <strong>$5,184</strong>; asphalt at <strong>$2,304</strong>.
+      On the day, asphalt is $2,880 cheaper and there is no argument about it.
+    </p>
+    <p>
+      Then the calendar starts. Concrete joints are filled every six years at $0.30 a sq ft — <strong>$173</strong>
+      a time, five times inside the window, <strong>$864</strong>. Asphalt is sealcoated every three years at
+      $0.25 a sq ft — <strong>$144</strong> a time, ten times, <strong>$1,440</strong> — and overlaid once at year
+      18 for <strong>$1,613</strong>. The totals come out at <strong>$6,048</strong> for concrete and
+      <strong>$5,357</strong> for asphalt: <strong>$691</strong> apart, or $23 a year, over thirty years.
+    </p>
+    <p>
+      By year ten the asphalt is <strong>$2,621</strong> ahead — more than its whole installation price — and on
+      these numbers the concrete never catches up. That is not the landslide the installation prices suggest. Asphalt's advantage survives by about 11% of its
+      own total, and it survives only because the concrete here is never rebuilt. Set the concrete life to 30 and
+      the window has to pay for a rebuild at the end — $4,406 at 85% — and the concrete total jumps to
+      <strong>$10,454</strong>. The rated life matters more than either price.
+    </p>
+    <p>
+      Climate moves it too. In a freeze-thaw climate the sealcoat goes on every two years and the joints every
+      four: concrete reaches <strong>$6,394</strong> and asphalt <strong>$6,077</strong>, and the gap is down to
+      <strong>$317</strong>. Salt, ploughs and water freezing in cracks are exactly the costs a mild climate does
+      not charge.
+    </p>
+
+    <h3>Where asphalt's money goes</h3>
+    <p>
+      Asphalt spends more on upkeep than on the pavement itself: $1,440 of sealcoat and $1,613 of overlay against
+      a $2,304 installation. Skip the sealcoat and the overlay arrives years early at full price, which is why the
+      sealcoat is not really optional. Concrete's equivalent is smaller and less frequent — five joint fills,
+      $864 — but concrete has no cheap repair once a slab cracks through: a broken panel is cut out and replaced
+      at close to new prices.
+    </p>
+
+    <h3>What is deliberately excluded</h3>
+    <ul class="plain-list">
+      <li>Permits, inspections and engineering, which some municipalities require for a new approach.</li>
+      <li>Removing and hauling away an existing driveway, and any base repair, grading or drainage work.</li>
+      <li>Minimum job charges, which dominate a pad under a few hundred square feet.</li>
+      <li>Snow-plough gouges, de-icing salt, tree roots and the cracks that follow them.</li>
+      <li>Price inflation over the thirty years, interest on the money, and any effect on the value of the house.</li>
+      <li>Any recommendation about which material to buy. This page prices two driveways you described.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section prose" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item" open>
+      <summary>Is concrete or asphalt cheaper for a driveway?</summary>
+      <p>On the example here — 576 sq ft, 4 inches of concrete and 2 inches of asphalt at typical US prices — asphalt is $691 cheaper over thirty years: $5,357 against $6,048. Asphalt starts at less than half the price but needs resealing every three years and a fresh layer around year 18. Move the same driveway to a freeze-thaw climate and the gap shrinks to $317, because both sealants are applied more often.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How long does a concrete driveway last?</summary>
+      <p>Thirty to forty years is normal for a 4-inch slab on a good base, which is why the default is 35. Asphalt is rated at 15 to 20 years before it is overlaid or replaced. Set concrete to 30 and the 30-year window has to pay for a rebuild at the end; the concrete total jumps to $10,454 and asphalt wins by a wide margin. The comparison is far more sensitive to the rated life than to the price per square foot.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How often should a driveway be sealed?</summary>
+      <p>Asphalt sealcoat every two to three years, and every two in a climate with hard freezes. Concrete is not sealed the same way: the joints and any cracks are filled every four to six years, more often where water freezes in them. Skipping the schedule is the single fastest way to turn a cheap driveway into an expensive one, and this calculator cannot show a crack that was never filled.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why is there an asphalt rebuild in year 18 but none for concrete?</summary>
+      <p>Because that is what the rated lives say. An 18-year asphalt driveway inside a 30-year window is replaced once, at 70% of the new price for an overlay; concrete rated at 35 years is not replaced at all. A rebuild that falls on the last year of the window is counted, so a 30-year concrete slab in a 30-year window does pay for one at the end.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the price per cubic yard give a different answer?</summary>
+      <p>Yes, and it is a check on the quote. Priced as 7.1 cubic yards of ready-mix at $185 plus $5.50 a square foot of labour and finishing, the same concrete pad costs $4,484 instead of $5,184 — and concrete comes out $9 cheaper over thirty years. The two ways of pricing concrete differ by $700 here, which is a good reason to ask a contractor which one the quote is using.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is not included in the estimate?</summary>
+      <p>Permits and inspections, removing or hauling away an old driveway, base repair and drainage, grading and slope, a minimum job charge on small pads, snow-plough and salt damage, tree roots, price inflation over the thirty years, interest on the money, and any effect on the value of the house. Nothing here is a quote or financial advice.</p>
+    </details>
+  </section>
+
+  <section class="wrap section related" id="related" aria-labelledby="related-title">
+    <h2 id="related-title">Related calculators</h2>
+    <p class="section__lede">Other tools on this site that answer the next question this one raises.</p>
+    <ul class="related-list">
+      <li class="related-item">
+        <a class="related-item__link" href="../metal-vs-shingle-roof-calculator/">
+          <span class="related-item__title">Metal vs. asphalt shingle roof</span>
+          <span class="related-item__desc">The same two-material question, one storey up, with the same lifespan arithmetic.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../window-replacement-roi-calculator/">
+          <span class="related-item__title">Window replacement payback</span>
+          <span class="related-item__desc">What a home upgrade saves each year, and how long it takes to repay itself.</span>
+        </a>
+      </li>
+      <li class="related-item">
+        <a class="related-item__link" href="../hot-tub-operating-cost-calculator/">
+          <span class="related-item__title">Hot tub running cost</span>
+          <span class="related-item__desc">The other outdoor addition with a monthly bill attached: heat loss, covers and heaters.</span>
+        </a>
+      </li>
+    </ul>
+    <p class="related-all"><a href="../">See all 19 calculators on Naekisa Tools</a></p>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>Sources and assumptions</h2>
+    <ul class="plain-list">
+      <li>Concrete: $7 to $12 a sq ft installed for a 4-inch residential slab in 2026 US markets, with base, forms, reinforcement and finishing. Six inches runs to $14 and beyond.</li>
+      <li>Ready-mix: $150 to $220 a cubic yard delivered for a short load in 2026; $185 is used here, before labour.</li>
+      <li>Asphalt: $3 to $7 a sq ft installed for two inches over a prepared base; an overlay reuses the base and costs 60% to 75% of new.</li>
+      <li>Sealcoat: $0.15 to $0.35 a sq ft, every two to three years; joint and crack filling $0.25 to $0.50 a sq ft every four to six years.</li>
+      <li>Life: 30 to 40 years for a 4-inch concrete slab on a good base, 15 to 20 years for asphalt before an overlay or replacement.</li>
+      <li>Everything is in today's money: no inflation, no interest, no resale value. A job due on the last year of the window is counted.</li>
+    </ul>
+    <p class="muted">
+      Estimate only / Educational purposes only, not financial, legal or tax advice. The values you enter never
+      leave your browser, and nothing here is a quote or a recommendation about which material to buy.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M6 16l2-6h8l2 6"/><path d="M9 10V7M15 10V7"/></svg>
+        </span>
+        <span class="brand__text">Driveway Cost Math</span>
+      </p>
+      <p class="muted">What a driveway costs over thirty years, in concrete or asphalt.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Driveway Cost Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script src="calc.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

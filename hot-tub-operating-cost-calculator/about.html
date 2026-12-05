@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G8QQCY7FJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G8QQCY7FJ4');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Hot Tub Cost Math</title>
+<meta name="description" content="What the hot tub operating cost calculator models: surface and cabinet heat loss, covered and open hours, the heater's COP, the circulation pump and the heat-up from cold." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://naekisa.github.io/hot-tub-operating-cost-calculator/about.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Hot Tub Cost Math" />
+<meta property="og:title" content="About — Hot Tub Cost Math" />
+<meta property="og:description" content="Why the cover decides the bill, and what the estimate assumes." />
+<meta property="og:url" content="https://naekisa.github.io/hot-tub-operating-cost-calculator/about.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About — Hot Tub Cost Math" />
+<meta name="twitter:description" content="Why the cover decides the bill, and what the estimate assumes." />
+<meta property="og:image" content="https://naekisa.github.io/assets/og/hot-tub-operating-cost-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="About — Hot Tub Cost Math" />
+<meta name="twitter:image" content="https://naekisa.github.io/assets/og/hot-tub-operating-cost-calculator.png" />
+<meta name="twitter:image:alt" content="About — Hot Tub Cost Math" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M18 62h64v12H18z' fill='%23fff'/%3E%3Cpath d='M24 52h52l10 10H14z' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M34 44v-8M50 44v-8M66 44v-8' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Hot Tub Cost Math — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M6 16l2-6h8l2 6"/><path d="M9 10V7M15 10V7"/></svg>
+      </span>
+      <span class="brand__text">Hot Tub Cost Math</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#calculator">Calculator</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#by-temperature">By temperature</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <p class="eyebrow">About</p>
+    <h1>A hot tub is a small pool kept at 102 °F on purpose</h1>
+    <p class="hero__lede">
+      Hot Tub Cost Math prices the heat a tub loses — through the cover, through the open lid, through the cabinet
+      — and adds the electricity to put it back.
+    </p>
+  </section>
+
+  <section class="wrap page-body prose">
+    <h2>What this site does</h2>
+    <p>
+      Enter the volume, the water surface and the temperature the tub is held at, then the air around it, the kind
+      of cover and insulation it has, how long the lid is off in a week, the heater and the electricity price. The
+      calculator reports the monthly and yearly electricity, the kWh behind it, the cost of a cover and of a heat
+      pump, the one-off heat-up from the tap, and what the bill would be at six different outdoor temperatures.
+    </p>
+
+    <h2>How the numbers are built</h2>
+    <p>The formulas are printed on the <a href="index.html#how-it-works">main page</a>:</p>
+    <ul>
+      <li><strong>Cover loss:</strong> U-factor × water surface × (water − air) × covered hours.</li>
+      <li><strong>Open loss:</strong> the open-surface coefficient times the same area, for the hours the lid is off.</li>
+      <li><strong>Insulation:</strong> a multiplier of 1.10 to 1.40 on the surface figure.</li>
+      <li><strong>Electricity:</strong> Btu ÷ 3,412 ÷ COP, plus the circulation pump's watts × 24 hours.</li>
+      <li><strong>Heat-up:</strong> gallons × 8.33 × the temperature rise, once, on fill day.</li>
+    </ul>
+
+    <h2>Why the cover dominates</h2>
+    <p>
+      Open water loses heat by evaporation, which is a much faster route than conduction through a foam lid — about
+      nine times faster per square foot at the same temperature gap. That is why a missing or warped cover is the
+      difference between $52 and $364 a month here, and why the open hours matter out of proportion to their share
+      of the week: five hours out of 168 carries a fifth of the heat.
+    </p>
+    <p>
+      The second-largest lever is the heater. A resistance element turns one kilowatt-hour into 3,412 Btu; a heat
+      pump at COP 3.5 moves three and a half times as much. On the default tub that is $624 a year against $178.
+      What the page cannot tell you is whether the heat pump's purchase price is worth it — it has no price input
+      and does not pretend to.
+    </p>
+
+    <div class="callout">
+      <strong>What is deliberately excluded:</strong> chemicals, filters, water changes, the jet pumps and blower
+      while soaking, ozonators, heater cycling and defrost losses, wind and shelter, time-of-use and demand
+      charges, and the cost of buying the tub. It is an electricity estimate, not a quote.
+    </div>
+
+    <h2>Defaults and where they come from</h2>
+    <ul>
+      <li><strong>Tub:</strong> 350 gallons with 49 sq ft of surface — a common six-person size.</li>
+      <li><strong>Temperatures:</strong> water at 102 °F, the usual comfortable setting, and air at 40 °F, a cold but not extreme winter month.</li>
+      <li><strong>Cover and insulation:</strong> a snug 4-inch foam lid and a fully foamed cabinet, which is what most tubs sold today have.</li>
+      <li><strong>Use:</strong> five hours a week with the lid off, and a 60 W circulation pump running continuously.</li>
+      <li><strong>Price:</strong> 17 cents a kWh, close to the 2026 US residential average including delivery.</li>
+    </ul>
+    <p>Your own spec sheet and bill beat every one of these. The defaults exist to give you something to correct.</p>
+
+    <h2>Editorial independence</h2>
+    <p>
+      The site is not a dealer, manufacturer or installer, no company pays for a particular result, and nothing
+      here is a recommendation to buy one tub, cover or heater over another. Advertising funds hosting and is kept
+      out of the numbers.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If a coefficient, a default or a price looks wrong, write with the figure and a source. The content of this
+      calculator was checked in December 2026.
+    </p>
+
+    <p class="muted">
+      Estimate only / Educational purposes only, not financial, legal or tax advice. The values you enter never
+      leave your browser, and nothing on this site is a quote.
+    </p>
+
+    <p><a class="btn" href="index.html">Open the calculator</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18"/><path d="M6 16l2-6h8l2 6"/><path d="M9 10V7M15 10V7"/></svg>
+        </span>
+        <span class="brand__text">Hot Tub Cost Math</span>
+      </p>
+      <p class="muted">What a hot tub costs to heat, month by month.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../">All tools</a>
+      <a href="index.html">Calculator</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="muted small">© <span id="footerYear">2026</span> Hot Tub Cost Math. Estimates only, no warranty.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById("footerYear");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
