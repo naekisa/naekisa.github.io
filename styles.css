@@ -324,3 +324,41 @@ a:hover { color: var(--teal-2); }
   .site-header, .site-footer, .ad-slot, .skip-link { display: none !important; }
   body { background: #fff; }
 }
+
+/* BrixSheets toolkit promo (spreadsheet companion to the calculators) */
+.toolkit-promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 26px;
+  flex-wrap: wrap;
+  padding: 20px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.toolkit-promo__text { flex: 1 1 340px; min-width: 0; }
+.toolkit-promo__eyebrow {
+  margin: 0 0 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.toolkit-promo__title {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  letter-spacing: -0.012em;
+}
+.toolkit-promo__desc {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  max-width: 60ch;
+}
+.toolkit-promo__cta { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 520px) {
+  .toolkit-promo { padding: 18px; }
+  .toolkit-promo__cta { width: 100%; text-align: center; white-space: normal; }
+}
