@@ -358,6 +358,8 @@ a:hover { color: var(--teal-2); }
   max-width: 60ch;
 }
 .toolkit-promo__cta { flex: 0 0 auto; white-space: nowrap; }
+.toolkit-promo__alt { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-2); }
+.toolkit-promo__alt a { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 520px) {
   .toolkit-promo { padding: 18px; }
   .toolkit-promo__cta { width: 100%; text-align: center; white-space: normal; }
